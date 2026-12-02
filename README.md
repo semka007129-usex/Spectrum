@@ -1,4 +1,4 @@
-<img width="1920" height="1080" alt="Снимок экрана (357)" src="https://github.com/user-attachments/assets/24c471e4-89a0-43a8-96ba-c850c358e00a" />
+<img width="1903" height="999" alt="Скриншот_2026-12-02_12-57-46" src="https://github.com/user-attachments/assets/2182ac70-b921-4021-97f8-c5090498cd9a" />
 
 **Актуальная версия: 1.8.0** 
 
