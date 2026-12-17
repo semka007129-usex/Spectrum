@@ -2,7 +2,7 @@
 
 [English version](#spectrum-education-privacy-policy)
 
-Дата вступления в силу — 3 декабря 2026 г. Издатель — **mrsemkaz (Semka Z)**. Политика распространяется на Spectrum Education для Windows, включая версию 1.8.0 из Microsoft Store и отдельный установщик.
+Дата вступления в силу — 3 декабря 2026 г. Издатель — **mrsemkaz (Semka Z)**. Политика распространяется на Spectrum Education 1.9.0 для Windows, включая пакет для Microsoft Store и отдельный установщик.
 
 ## Данные в приложении
 
@@ -31,7 +31,7 @@ Spectrum работает локально и не требует аккаунт
 
 # Spectrum Education Privacy Policy
 
-Effective December 3, 2026. Publisher: **mrsemkaz (Semka Z)**. This policy covers Spectrum Education for Windows, including version 1.8.0 from the Microsoft Store and the standalone installer.
+Effective December 3, 2026. Publisher: **mrsemkaz (Semka Z)**. This policy applies to Spectrum Education 1.9.0 for Windows, including the Microsoft Store package and the standalone installer.
 
 ## Data in the app
 
