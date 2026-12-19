@@ -137,4 +137,4 @@ Spectrum — бесплатная образовательная програм�
 
 Если вам нравится Spectrum, вы можете поддержать его развитие.
 
-[Поддержать Spectrum на Boosty](https://boosty.to/mrsemkaz) · [Поддержать разработчика напрямую](https://pay.cloudtips.ru/p/22fc577e)
+[Поддержать напрямую через СБП](https://c2c.cbrpay.ru/AS1I005K18VR8IPC8559S0M52S6E5JLS)
