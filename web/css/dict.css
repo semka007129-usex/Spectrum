@@ -1,0 +1,194 @@
+/* ==========================================================================
+   1.7 · Словари Справочника: книга со страницами (js/dict.js).
+   Размер страницы — SP.DICT_PAGE (440 × 580): поменял здесь — поменяй и там.
+   ========================================================================== */
+.dc-root, .dc-measure { --dc: #4c5fd5; --pw: 440px; --ph: 580px; --page: #fffdf8; }
+.dc-root { position: relative; }
+
+/* загрузка */
+.dc-loading { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 360px; color: var(--muted); font-weight: 700; }
+.dc-spin { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--dc); animation: dcSpin .8s linear infinite; }
+@keyframes dcSpin { to { transform: rotate(360deg); } }
+
+/* ---------- поиск над книгой ---------- */
+.dc-bar { display: flex; align-items: stretch; gap: 10px; max-width: 900px; margin: 0 auto 10px; position: relative; z-index: 6; }
+.dc-search { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; height: 46px; border: 1.5px solid var(--frame); border-radius: 12px; background: var(--card); padding: 0 6px 0 14px; transition: box-shadow .15s; }
+.dc-search:focus-within { box-shadow: 0 0 0 4px var(--accent-soft); }
+.dc-sic { width: 18px; height: 18px; flex: none; color: var(--muted); }
+.dc-q { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; font-size: 15.5px; font-weight: 600; padding: 0 10px; color: var(--ink); }
+.dc-q::placeholder { color: #9a9daa; font-weight: 500; }
+.dc-clear { flex: none; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; }
+.dc-clear:hover { background: var(--paper-2); color: var(--ink); }
+.dc-go { min-height: 46px; flex: none; }
+.dc-bar.has-back { max-width: 1120px; }
+.dc-back { min-height: 46px; flex: none; }
+.dc-back svg { width: 18px; height: 18px; }
+.dc-go svg { width: 17px; height: 17px; }
+
+/* выбор: что вписывать (справа от поиска) */
+.dc-mode { position: relative; flex: none; }
+.dc-mode-btn { height: 46px; display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; border: 1.5px solid var(--frame); border-radius: 12px; background: var(--card); cursor: pointer; font-size: 14px; white-space: nowrap; transition: .15s; }
+.dc-mode-btn:hover { box-shadow: var(--shadow-h); }
+.dc-mode-l { color: var(--muted); font-weight: 600; }
+.dc-mode-btn b { color: var(--dc); }
+.dc-chev { color: var(--muted); font-size: 12px; }
+.dc-menu { position: absolute; right: 0; top: calc(100% + 6px); width: 300px; background: var(--card); border: 1.5px solid var(--frame); border-radius: 14px; box-shadow: var(--shadow-h); padding: 6px; display: none; z-index: 20; }
+.dc-menu.on { display: block; animation: pageIn .15s ease both; }
+.dc-mi { display: block; width: 100%; text-align: left; border: 0; background: transparent; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.dc-mi:hover { background: var(--paper-2); }
+.dc-mi.active { background: var(--accent-soft); }
+.dc-mi b { display: block; font-size: 14px; }
+.dc-mi.active b { color: var(--dc); }
+.dc-mi small { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+/* подсказки */
+.dc-sugg { position: absolute; left: -1.5px; right: -1.5px; top: calc(100% + 6px); background: var(--card); border: 1.5px solid var(--frame); border-radius: 14px; box-shadow: var(--shadow-h); padding: 6px; display: none; z-index: 20; }
+.dc-sugg.on { display: block; }
+.dc-si { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 10px; width: 100%; text-align: left; border: 0; background: transparent; border-radius: 9px; padding: 7px 10px; cursor: pointer; }
+.dc-si:hover, .dc-si.on { background: var(--paper-2); }
+.dc-si b { font-family: var(--serif); font-size: 15px; }
+.dc-si span { color: var(--ink-2); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.dc-si small { color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+/* ---------- сцена: стрелки по бокам и книга ---------- */
+.dc-stage { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 300px; user-select: none; }
+.dc-holder { position: relative; flex: none; }
+.dc-arrow { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--frame); background: var(--card); cursor: pointer; display: grid; place-items: center; transition: .15s; box-shadow: var(--shadow); }
+.dc-arrow svg { width: 22px; height: 22px; }
+.dc-arrow:hover:not([disabled]) { transform: scale(1.08); box-shadow: var(--shadow-h); }
+.dc-arrow[disabled] { opacity: .3; cursor: default; box-shadow: none; }
+
+.dc-book { position: absolute; left: 0; top: 0; width: var(--pw); height: var(--ph); transform-origin: 0 0; perspective: 2600px; }
+.dc-book.two { width: calc(var(--pw) * 2); }
+.dc-slot { position: absolute; top: 0; width: var(--pw); height: var(--ph); }
+.dc-slot.left { left: 0; }
+.dc-slot.right { left: var(--pw); display: none; }
+.dc-book.two .dc-slot.right { display: block; }
+/* стопки страниц: толщина зависит от того, сколько уже пролистано */
+.dc-slot.left .dc-page { box-shadow: var(--edge-l, none), 0 10px 26px rgba(30, 34, 48, .16); }
+.dc-slot.right .dc-page { box-shadow: var(--edge-r, none), 0 10px 26px rgba(30, 34, 48, .16); }
+.dc-book:not(.two) .dc-slot.left .dc-page { box-shadow: var(--edge-r, none), 0 10px 26px rgba(30, 34, 48, .16); }
+.dc-spine { position: absolute; top: 0; bottom: 0; left: var(--pw); width: 0; display: none; z-index: 3; pointer-events: none; }
+.dc-book.two .dc-spine { display: block; }
+.dc-spine::before { content: ""; position: absolute; top: 0; bottom: 0; left: -26px; width: 52px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(60, 50, 30, .10) 40%, rgba(60, 50, 30, .22) 50%, rgba(60, 50, 30, .10) 60%, rgba(0, 0, 0, 0) 100%); }
+
+/* ---------- страница ---------- */
+.dc-page { position: absolute; inset: 0; background: var(--page); border: 1px solid #e3dccb; display: flex; flex-direction: column; padding: 14px 28px 0; overflow: hidden; color: var(--ink); }
+.dc-page.left { border-radius: 14px 3px 3px 14px; border-right-color: #ece6d6; }
+.dc-page.right { border-radius: 3px 14px 14px 3px; border-left-color: #ece6d6; }
+.dc-page.single { border-radius: 6px 14px 14px 6px; }
+.dc-page.left::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 34px; background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(60, 50, 30, .07)); pointer-events: none; }
+.dc-page.right::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 34px; background: linear-gradient(270deg, rgba(0, 0, 0, 0), rgba(60, 50, 30, .07)); pointer-events: none; }
+.dc-ph { height: 28px; flex: none; display: flex; align-items: center; gap: 10px; border-bottom: 1.5px solid var(--line); font-family: var(--serif); font-size: 12.5px; font-weight: 700; color: var(--ink-2); letter-spacing: .02em; }
+.dc-page.left .dc-ph { flex-direction: row; }
+.dc-page.right .dc-ph { flex-direction: row-reverse; }
+.dc-ph-l { flex: none; width: 22px; height: 22px; border-radius: 6px; color: #fff; display: grid; place-items: center; font-size: 13px; font-family: var(--serif); }
+.dc-ph-w { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.dc-pc { flex: 1; min-height: 0; padding-top: 8px; overflow: hidden; font-size: 13.5px; }
+.dc-pf { height: 34px; flex: none; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 13px; font-weight: 700; color: var(--muted); border-top: 1px solid #efe9da; }
+.dc-page.left .dc-pf { justify-content: flex-start; }
+.dc-page.right .dc-pf { justify-content: flex-end; }
+
+/* статья: все строки страницы ровно по 19px (вложенные элементы — line-height: 1), поэтому длинную статью можно
+   разрезать по строке и продолжить на следующей странице (js/dict.js, SP.DICT_LINE). Отступ — «висячая строка», как в словарях. */
+.dc-pc { line-height: 19px; }
+.dc-e { padding: 0 6px 0 20px; margin: 0 -6px; text-indent: -14px; border-radius: 5px; overflow-wrap: anywhere; }
+.dc-e > *, .dc-e i, .dc-e b { line-height: 1; }
+.dc-cut { overflow: hidden; margin: 0 -6px; padding: 0 6px; }
+.dc-cut > .dc-e { margin-left: -6px; margin-right: -6px; }
+.dc-w { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--ink); }
+.dc-tr { margin-left: 6px; color: var(--muted); font-size: 12.5px; }
+.dc-say { display: inline-grid; place-items: center; width: 20px; height: 16px; margin: 0 2px 0 3px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: #a3a6b2; cursor: pointer; vertical-align: -2px; text-indent: 0; }
+.dc-say svg { width: 14px; height: 14px; }
+button.dc-say:hover { color: var(--dc); background: var(--paper-2); }
+.dc-pos { color: var(--dc); font-size: 12.5px; margin-left: 2px; }
+.dc-n { color: var(--ink-2); }
+.dc-lab { color: var(--muted); font-size: 12.5px; }
+.dc-sep { color: var(--dc); font-size: 10px; margin: 0 4px; }
+.dc-ex { color: var(--ink-2); }
+.dc-ex i { color: #5b5f6e; }
+.dc-letter { display: flex; align-items: center; gap: 12px; height: 38px; margin: 0; font-family: var(--serif); font-size: 30px; font-weight: 700; line-height: 1; color: var(--dc); }
+.dc-letter::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: currentColor; opacity: .25; }
+.dc-e.dc-hit { animation: dcHit 2.6s ease both; }
+.dc-e.dc-near { box-shadow: inset 3px 0 0 var(--dc); background: color-mix(in srgb, var(--dc) 7%, transparent); }
+@keyframes dcHit { 0%, 55% { background: var(--mark); } 100% { background: color-mix(in srgb, var(--mark) 35%, transparent); } }
+
+/* титульная страница */
+.dc-page.title .dc-ph { border-bottom-color: transparent; }
+.dc-page.title .dc-pc { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 18px; }
+.dc-t-top { font-size: 11px; font-weight: 800; letter-spacing: .18em; }
+.dc-t-h { font-family: var(--serif); font-size: 34px; line-height: 1.12; margin: 14px 0 6px; }
+.dc-t-k { color: var(--ink-2); font-size: 13.5px; }
+.dc-t-line { width: 64px; height: 3px; border-radius: 3px; margin: 16px 0 12px; }
+.dc-t-n { font-size: 14px; color: var(--ink-2); }
+.dc-t-sub { margin: 16px 0 8px; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.dc-t-abc { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; max-width: 360px; }
+.dc-t-abc button { width: 30px; height: 30px; border: 1.5px solid var(--frame); border-radius: 8px; background: var(--card); font-family: var(--serif); font-weight: 700; font-size: 14px; cursor: pointer; transition: .12s; }
+.dc-t-abc button:hover { background: var(--dc); border-color: var(--dc); color: #fff; }
+.dc-t-help { margin-top: 16px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; max-width: 350px; }
+.dc-t-help kbd { font-size: 11px; }
+.dc-t-src { margin-top: auto; padding-bottom: 6px; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+
+/* ---------- переворот страницы ---------- */
+.dc-leaf { position: absolute; top: 0; width: var(--pw); height: var(--ph); transform-style: preserve-3d; z-index: 5; transition: transform .6s cubic-bezier(.45, .05, .3, 1); pointer-events: none; }
+.dc-leaf .dc-page { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.dc-leaf .back { transform: rotateY(180deg); }
+.dc-leaf .dc-page::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .6s; }
+.dc-leaf .front::before { background: linear-gradient(90deg, rgba(40, 30, 10, .0), rgba(40, 30, 10, .22)); }
+.dc-leaf .back::before { background: linear-gradient(270deg, rgba(40, 30, 10, .0), rgba(40, 30, 10, .22)); opacity: .9; }
+.dc-leaf.go .front::before { opacity: 1; }
+.dc-leaf.go .back::before { opacity: 0; }
+.dc-leaf.fwd { left: var(--pw); transform-origin: 0 50%; }
+.dc-leaf.fwd.go { transform: rotateY(-180deg); }
+.dc-leaf.bwd { left: 0; transform-origin: 100% 50%; }
+.dc-leaf.bwd.go { transform: rotateY(180deg); }
+.dc-leaf.one { left: 0; transform-origin: 0 50%; }
+.dc-leaf.one.fwd.go { transform: rotateY(-120deg); opacity: 0; transition: transform .55s cubic-bezier(.45, .05, .3, 1), opacity .55s ease-in; }
+.dc-leaf.one.bwd { transform: rotateY(-120deg); opacity: 0; }
+.dc-leaf.one.bwd.go { transform: none; opacity: 1; transition: transform .55s cubic-bezier(.45, .05, .3, 1), opacity .3s ease-out; }
+
+/* ---------- низ: страницы и алфавит ---------- */
+.dc-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; margin-top: 10px; }
+.dc-cnt { display: flex; align-items: center; gap: 10px; }
+.dc-count { font-size: 14px; color: var(--ink-2); min-width: 190px; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dc-count b { color: var(--ink); }
+.dc-of { color: var(--muted); }
+.dc-nb { width: 34px; height: 30px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--card); cursor: pointer; font-size: 12px; color: var(--ink-2); }
+.dc-nb:hover:not([disabled]) { border-color: var(--frame); }
+.dc-nb[disabled] { opacity: .35; cursor: default; }
+.dc-abc { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 100%; }
+.dc-L { min-width: 23px; height: 28px; padding: 0 3px; border: 1px solid transparent; border-radius: 7px; background: transparent; font-family: var(--serif); font-weight: 700; font-size: 14px; color: var(--ink-2); cursor: pointer; transition: .12s; }
+.dc-L:hover:not([disabled]) { background: var(--card); border-color: var(--line); color: var(--dc); }
+.dc-L.active { background: var(--dc); color: #fff; }
+.dc-L[disabled] { opacity: .25; cursor: default; }
+
+/* широкое окно: счётчик страниц — слева от книги, алфавит — справа (js/dict.js, setSide) */
+.dc-side { flex: none; width: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: stretch; }
+.dc-side .dc-cnt { flex-direction: column; gap: 8px; }
+.dc-side .dc-count { min-width: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.3; white-space: normal; }
+.dc-side .dc-count b { font-size: 18px; font-family: var(--serif); }
+.dc-side .dc-count > span:first-child { display: flex; flex-direction: column; align-items: center; }
+.dc-side .dc-cnt { display: grid; grid-template-columns: auto auto; grid-template-areas: "c c" "f l"; justify-items: center; }
+.dc-side .dc-count { grid-area: c; }
+.dc-side .dc-nb:first-child { grid-area: f; }
+.dc-side .dc-nb:last-child { grid-area: l; }
+.dc-side .dc-abc { display: grid; grid-template-columns: repeat(5, 26px); gap: 3px; }
+.dc-side .dc-L { min-width: 0; width: 26px; height: 26px; padding: 0; }
+
+/* скрытая колонка для измерения статей (разбивка на страницы) */
+.dc-measure { position: absolute; left: -10000px; top: 0; visibility: hidden; pointer-events: none; }
+.dc-measure .dc-page { position: relative; width: var(--pw); height: var(--ph); }
+
+/* ---------- Справочник с открытым словарём: шапка и вкладки — как на других вкладках (страницу можно прокрутить),
+   а поиск + книга + алфавит по высоте помещаются в окно (js/dict.js, layout) ---------- */
+body #view .ref-dict .wrap.abbr-page { padding-bottom: 24px; }   /* место под Иннокентия не нужно: на словаре он скрыт */
+body.dc-open:not(:has(.inno-veil)) .inno { opacity: 0; pointer-events: none; transition: opacity .3s; }
+
+/* кнопки в уроке (над «МАТЕРИАЛ») и «Вернуться к уроку» в словаре — js/lesson.js, js/reference.js */
+.lesson-tools .btn.dict-btn { border-color: var(--frame); }
+.lesson-tools .btn.dict-btn .ico-d { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: #fff; font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: -.02em; flex: none; }
+.dict-back { position: fixed; left: 24px; bottom: 22px; z-index: 40; }
+.ref-dict .dict-back { display: none; }   /* на вкладке словаря кнопка стоит слева от поиска */
+.dict-back .btn { background: var(--card); box-shadow: var(--shadow); }
+.dict-back .btn svg { width: 18px; height: 18px; }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<path d="M168 153L360 153" stroke="#93a6c1" stroke-width="8" fill="none"/>
+<ellipse cx="168" cy="153" rx="64" ry="64" fill="#ffdee2" stroke="#cc365c" stroke-width="4"/>
+<ellipse cx="168" cy="153" rx="18" ry="18" fill="#cc365c" stroke="#ffffff" stroke-width="2"/>
+<text x="168" y="159.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<path d="M360 153L552 153" stroke="#93a6c1" stroke-width="8" fill="none"/>
+<path d="M360 77 L435 136 L407 220 H313 L285 136Z" stroke="#008379" stroke-width="4" fill="#ccf3e7"/>
+<ellipse cx="360" cy="153" rx="18" ry="18" fill="#008379" stroke="#ffffff" stroke-width="2"/>
+<text x="360" y="159.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<rect x="480" y="96" width="144" height="114" fill="#dfe8ff" stroke="#3958cd" stroke-width="4" rx="10"/>
+<ellipse cx="552" cy="153" rx="18" ry="18" fill="#3958cd" stroke="#ffffff" stroke-width="2"/>
+<text x="552" y="159.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+</g></svg>

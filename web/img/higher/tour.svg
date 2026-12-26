@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<path d="M82 153L223 61" stroke="#008379" stroke-width="9" fill="none"/>
+<path d="M82 153L223 239" stroke="#008379" stroke-width="9" fill="none"/>
+<path d="M223 61L364 149" stroke="#008379" stroke-width="9" fill="none"/>
+<path d="M223 239L364 149" stroke="#008379" stroke-width="9" fill="none"/>
+<path d="M364 149L495 61" stroke="#008379" stroke-width="9" fill="none"/>
+<path d="M364 149L495 239" stroke="#008379" stroke-width="9" fill="none"/>
+<path d="M495 61L634 150" stroke="#008379" stroke-width="9" fill="none"/>
+<path d="M495 239L634 150" stroke="#008379" stroke-width="9" fill="none"/>
+<ellipse cx="82" cy="153" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="82" y="159.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">A</text>
+<ellipse cx="223" cy="61" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="223" y="67.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">B</text>
+<ellipse cx="223" cy="239" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="223" y="245.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">C</text>
+<ellipse cx="364" cy="149" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="364" y="155.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">D</text>
+<ellipse cx="495" cy="61" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="495" y="67.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">E</text>
+<ellipse cx="495" cy="239" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="495" y="245.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">F</text>
+<ellipse cx="634" cy="150" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="634" y="156.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">G</text>
+</g></svg>

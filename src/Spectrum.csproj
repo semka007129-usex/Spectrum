@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Для AnyCPU все загрузчики WebView2 поставляются в папке runtimes. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AssemblyName>Spectrum</AssemblyName>
+    <RootNamespace>Spectrum</RootNamespace>
+    <ApplicationIcon>..\assets\spectrum.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>2.0.0</Version>
+    <Product>Spectrum</Product>
+    <Company>mrsemkaz</Company>
+    <Authors>mrsemkaz</Authors>
+    <Copyright>© 2026 mrsemkaz. Все права защищены.</Copyright>
+    <Description>Spectrum — интерактивные образовательные курсы</Description>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+</Project>

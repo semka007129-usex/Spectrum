@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<rect x="112" y="47" width="66" height="64" fill="#ffffff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="145" y="89.2" font-family="Arial,sans-serif" font-size="30" fill="#3958cd" text-anchor="middle" font-weight="bold">A</text>
+<rect x="112" y="186" width="66" height="64" fill="#ffffff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="145" y="228.2" font-family="Arial,sans-serif" font-size="30" fill="#3958cd" text-anchor="middle" font-weight="bold">T</text>
+<path d="M138 116L138 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<path d="M152 116L152 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<rect x="199" y="47" width="66" height="64" fill="#ffffff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="232" y="89.2" font-family="Arial,sans-serif" font-size="30" fill="#3958cd" text-anchor="middle" font-weight="bold">A</text>
+<rect x="199" y="186" width="66" height="64" fill="#ffffff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="232" y="228.2" font-family="Arial,sans-serif" font-size="30" fill="#3958cd" text-anchor="middle" font-weight="bold">T</text>
+<path d="M225 116L225 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<path d="M239 116L239 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<rect x="286" y="47" width="66" height="64" fill="#ffffff" stroke="#008379" stroke-width="3" rx="6"/>
+<text x="319" y="89.2" font-family="Arial,sans-serif" font-size="30" fill="#008379" text-anchor="middle" font-weight="bold">C</text>
+<rect x="286" y="186" width="66" height="64" fill="#ffffff" stroke="#008379" stroke-width="3" rx="6"/>
+<text x="319" y="228.2" font-family="Arial,sans-serif" font-size="30" fill="#008379" text-anchor="middle" font-weight="bold">G</text>
+<path d="M306 116L306 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<path d="M319 116L319 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<path d="M332 116L332 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<rect x="373" y="47" width="66" height="64" fill="#ffffff" stroke="#008379" stroke-width="3" rx="6"/>
+<text x="406" y="89.2" font-family="Arial,sans-serif" font-size="30" fill="#008379" text-anchor="middle" font-weight="bold">G</text>
+<rect x="373" y="186" width="66" height="64" fill="#ffffff" stroke="#008379" stroke-width="3" rx="6"/>
+<text x="406" y="228.2" font-family="Arial,sans-serif" font-size="30" fill="#008379" text-anchor="middle" font-weight="bold">C</text>
+<path d="M393 116L393 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<path d="M406 116L406 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<path d="M419 116L419 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<rect x="460" y="47" width="66" height="64" fill="#ffffff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="493" y="89.2" font-family="Arial,sans-serif" font-size="30" fill="#3958cd" text-anchor="middle" font-weight="bold">T</text>
+<rect x="460" y="186" width="66" height="64" fill="#ffffff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="493" y="228.2" font-family="Arial,sans-serif" font-size="30" fill="#3958cd" text-anchor="middle" font-weight="bold">A</text>
+<path d="M486 116L486 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<path d="M500 116L500 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<rect x="547" y="47" width="66" height="64" fill="#ffffff" stroke="#008379" stroke-width="3" rx="6"/>
+<text x="580" y="89.2" font-family="Arial,sans-serif" font-size="30" fill="#008379" text-anchor="middle" font-weight="bold">G</text>
+<rect x="547" y="186" width="66" height="64" fill="#ffffff" stroke="#008379" stroke-width="3" rx="6"/>
+<text x="580" y="228.2" font-family="Arial,sans-serif" font-size="30" fill="#008379" text-anchor="middle" font-weight="bold">C</text>
+<path d="M567 116L567 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<path d="M580 116L580 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<path d="M593 116L593 181" stroke="#93a6c1" stroke-width="3" fill="none" stroke-dasharray="5 6"/>
+<text x="60" y="87.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">5′</text>
+<text x="60" y="226.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">3′</text>
+<text x="664" y="87.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">3′</text>
+<text x="664" y="226.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">5′</text>
+</g></svg>

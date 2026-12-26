@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<path d="M148 52L572 52" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M148 52L572 150" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M148 150L572 52" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M148 150L572 150" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M148 150L572 248" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M148 248L572 150" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M148 248L572 248" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<ellipse cx="148" cy="52" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="148" y="58.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">A</text>
+<ellipse cx="148" cy="150" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="148" y="156.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">B</text>
+<ellipse cx="148" cy="248" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="148" y="254.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">C</text>
+<ellipse cx="572" cy="52" rx="24" ry="24" fill="#008379" stroke="#ffffff" stroke-width="3"/>
+<text x="572" y="58.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">D</text>
+<ellipse cx="572" cy="150" rx="24" ry="24" fill="#008379" stroke="#ffffff" stroke-width="3"/>
+<text x="572" y="156.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">E</text>
+<ellipse cx="572" cy="248" rx="24" ry="24" fill="#008379" stroke="#ffffff" stroke-width="3"/>
+<text x="572" y="254.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">F</text>
+</g></svg>

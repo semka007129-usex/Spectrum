@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<path d="M277 56L203 245" stroke="#3958cd" stroke-width="25" fill="none"/>
+<path d="M203 56L277 245" stroke="#3958cd" stroke-width="25" fill="none"/>
+<ellipse cx="240" cy="151" rx="17" ry="17" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<path d="M251 95L273 95" stroke="#ffffff" stroke-width="5" fill="none"/>
+<path d="M207 95L229 95" stroke="#ffffff" stroke-width="5" fill="none"/>
+<path d="M251 205L273 205" stroke="#ffffff" stroke-width="5" fill="none"/>
+<path d="M207 205L229 205" stroke="#ffffff" stroke-width="5" fill="none"/>
+<path d="M517 56L443 245" stroke="#cc365c" stroke-width="25" fill="none"/>
+<path d="M443 56L517 245" stroke="#cc365c" stroke-width="25" fill="none"/>
+<ellipse cx="480" cy="151" rx="17" ry="17" fill="#cc365c" stroke="#ffffff" stroke-width="3"/>
+<path d="M491 95L513 95" stroke="#ffffff" stroke-width="5" fill="none"/>
+<path d="M447 95L469 95" stroke="#ffffff" stroke-width="5" fill="none"/>
+<path d="M491 205L513 205" stroke="#ffffff" stroke-width="5" fill="none"/>
+<path d="M447 205L469 205" stroke="#ffffff" stroke-width="5" fill="none"/>
+<path d="M127 95L587 95" stroke="#93a6c1" stroke-width="2" fill="none" stroke-dasharray="8 10"/>
+</g></svg>

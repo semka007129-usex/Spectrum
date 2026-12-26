@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<rect x="160" y="117" width="72" height="72" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="196" y="161.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">7</text>
+<rect x="242" y="117" width="72" height="72" fill="#ffffff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="278" y="161.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">3</text>
+<rect x="324" y="117" width="72" height="72" fill="#ffffff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="360" y="161.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">1</text>
+<rect x="406" y="117" width="72" height="72" fill="#ffffff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="442" y="161.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">9</text>
+<rect x="488" y="117" width="72" height="72" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="524" y="161.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">5</text>
+<path d="M66 135L136 135" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M136 135L124.986 141.905" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M136 135L124.986 128.095" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M136 171L66 171" stroke="#cc365c" stroke-width="4" fill="none"/>
+<path d="M66 171L77.0143 164.095" stroke="#cc365c" stroke-width="4" fill="none"/>
+<path d="M66 171L77.0143 177.905" stroke="#cc365c" stroke-width="4" fill="none"/>
+<path d="M650 135L580 135" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M580 135L591.014 128.095" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M580 135L591.014 141.905" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M580 171L650 171" stroke="#cc365c" stroke-width="4" fill="none"/>
+<path d="M650 171L638.986 177.905" stroke="#cc365c" stroke-width="4" fill="none"/>
+<path d="M650 171L638.986 164.095" stroke="#cc365c" stroke-width="4" fill="none"/>
+</g></svg>

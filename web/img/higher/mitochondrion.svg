@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<rect x="107" y="35" width="506" height="230" fill="#ffedc8" stroke="#bd6922" stroke-width="6" rx="110"/>
+<path d="M196 58 Q56 152 196 240 H510 Q657 150 510 58 H475 V161 Q460 195 445 161 V58 H397 V151 Q382 185 367 151 V58 H320 V150 Q305 184 290 150 V58 H246 V146 Q231 180 216 146 V58 Z" stroke="#cc365c" stroke-width="6" fill="#ffdee2"/>
+<path d="M77 47L134 76" stroke="#bd6922" stroke-width="2" fill="none"/>
+<ellipse cx="134" cy="76" rx="4" ry="4" fill="#bd6922" stroke="none" stroke-width="2"/>
+<ellipse cx="77" cy="47" rx="18" ry="18" fill="#bd6922" stroke="#ffffff" stroke-width="2"/>
+<text x="77" y="53.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<path d="M589 194L449 161" stroke="#cc365c" stroke-width="2" fill="none"/>
+<ellipse cx="449" cy="161" rx="4" ry="4" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="589" cy="194" rx="18" ry="18" fill="#cc365c" stroke="#ffffff" stroke-width="2"/>
+<text x="589" y="200.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+</g></svg>

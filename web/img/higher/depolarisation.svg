@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<rect x="53" y="70" width="254" height="158" fill="#dfe8ff" stroke="#3958cd" stroke-width="4" rx="24"/>
+<text x="90" y="103.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">−</text>
+<text x="90" y="57.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">+</text>
+<text x="135" y="103.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">−</text>
+<text x="135" y="57.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">+</text>
+<text x="180" y="103.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">−</text>
+<text x="180" y="57.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">+</text>
+<text x="225" y="103.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">−</text>
+<text x="225" y="57.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">+</text>
+<text x="270" y="103.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">−</text>
+<text x="270" y="57.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">+</text>
+<text x="180" y="166.86" font-family="Arial,sans-serif" font-size="29" fill="#3958cd" text-anchor="middle" font-weight="bold">−70 mV</text>
+<rect x="413" y="70" width="254" height="158" fill="#dfe8ff" stroke="#3958cd" stroke-width="4" rx="24"/>
+<text x="450" y="103.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">+</text>
+<text x="450" y="57.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">−</text>
+<text x="495" y="103.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">+</text>
+<text x="495" y="57.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">−</text>
+<text x="540" y="103.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">+</text>
+<text x="540" y="57.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">−</text>
+<text x="585" y="103.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">+</text>
+<text x="585" y="57.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">−</text>
+<text x="630" y="103.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">+</text>
+<text x="630" y="57.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">−</text>
+<text x="540" y="166.86" font-family="Arial,sans-serif" font-size="29" fill="#3958cd" text-anchor="middle" font-weight="bold">+20 mV</text>
+<path d="M331 155L389 155" stroke="#008379" stroke-width="6" fill="none"/>
+<path d="M389 155L377.986 161.905" stroke="#008379" stroke-width="6" fill="none"/>
+<path d="M389 155L377.986 148.095" stroke="#008379" stroke-width="6" fill="none"/>
+</g></svg>

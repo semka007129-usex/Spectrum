@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<rect x="75" y="43" width="570" height="94" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="43"/>
+<rect x="75" y="163" width="570" height="94" fill="#ffdee2" stroke="#cc365c" stroke-width="3" rx="43"/>
+<ellipse cx="116" cy="217" rx="24" ry="14" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="116" cy="217" rx="14" ry="7" fill="#ff879a" stroke="none" stroke-width="2"/>
+<ellipse cx="196" cy="217" rx="24" ry="14" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="196" cy="217" rx="14" ry="7" fill="#ff879a" stroke="none" stroke-width="2"/>
+<ellipse cx="276" cy="217" rx="24" ry="14" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="276" cy="217" rx="14" ry="7" fill="#ff879a" stroke="none" stroke-width="2"/>
+<ellipse cx="356" cy="217" rx="24" ry="14" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="356" cy="217" rx="14" ry="7" fill="#ff879a" stroke="none" stroke-width="2"/>
+<ellipse cx="436" cy="217" rx="24" ry="14" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="436" cy="217" rx="14" ry="7" fill="#ff879a" stroke="none" stroke-width="2"/>
+<ellipse cx="516" cy="217" rx="24" ry="14" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="516" cy="217" rx="14" ry="7" fill="#ff879a" stroke="none" stroke-width="2"/>
+<ellipse cx="596" cy="217" rx="24" ry="14" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="596" cy="217" rx="14" ry="7" fill="#ff879a" stroke="none" stroke-width="2"/>
+<path d="M95 150L624 150" stroke="#804caa" stroke-width="4" fill="none"/>
+<path d="M270 78L270 188" stroke="#3958cd" stroke-width="6" fill="none"/>
+<path d="M270 188L263.095 176.986" stroke="#3958cd" stroke-width="6" fill="none"/>
+<path d="M270 188L276.905 176.986" stroke="#3958cd" stroke-width="6" fill="none"/>
+<text x="211" y="92.2" font-family="Arial,sans-serif" font-size="30" fill="#3958cd" text-anchor="middle" font-weight="bold">O₂</text>
+<path d="M452 191L452 78" stroke="#008379" stroke-width="6" fill="none"/>
+<path d="M452 78L458.905 89.0143" stroke="#008379" stroke-width="6" fill="none"/>
+<path d="M452 78L445.095 89.0143" stroke="#008379" stroke-width="6" fill="none"/>
+<text x="519" y="93.2" font-family="Arial,sans-serif" font-size="30" fill="#008379" text-anchor="middle" font-weight="bold">CO₂</text>
+</g></svg>

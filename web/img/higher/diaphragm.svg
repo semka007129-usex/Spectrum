@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<path d="M139 245 Q360 -13 581 245" stroke="#cc365c" stroke-width="19" fill="none"/>
+<path d="M408 35 L408 169 C435 242 523 211 513 265" stroke="#bd6922" stroke-width="34" fill="none"/>
+<path d="M409 35 L409 169 C435 242 523 211 513 265" stroke="#ffedc8" stroke-width="22" fill="none"/>
+<path d="M132 102L246 152" stroke="#cc365c" stroke-width="2" fill="none"/>
+<ellipse cx="246" cy="152" rx="4" ry="4" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="132" cy="102" rx="18" ry="18" fill="#cc365c" stroke="#ffffff" stroke-width="2"/>
+<text x="132" y="108.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<path d="M569 43L409 81" stroke="#bd6922" stroke-width="2" fill="none"/>
+<ellipse cx="409" cy="81" rx="4" ry="4" fill="#bd6922" stroke="none" stroke-width="2"/>
+<ellipse cx="569" cy="43" rx="18" ry="18" fill="#bd6922" stroke="#ffffff" stroke-width="2"/>
+<text x="569" y="49.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+</g></svg>

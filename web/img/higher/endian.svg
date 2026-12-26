@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<rect x="213" y="65" width="85" height="62" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="255" y="105.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">12</text>
+<rect x="305" y="65" width="85" height="62" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="347" y="105.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">34</text>
+<rect x="397" y="65" width="85" height="62" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="439" y="105.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">56</text>
+<rect x="489" y="65" width="85" height="62" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="531" y="105.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">78</text>
+<ellipse cx="136" cy="97" rx="18" ry="18" fill="#3958cd" stroke="#ffffff" stroke-width="2"/>
+<text x="136" y="103.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="213" y="173" width="85" height="62" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="255" y="213.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">78</text>
+<rect x="305" y="173" width="85" height="62" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="347" y="213.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">56</text>
+<rect x="397" y="173" width="85" height="62" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="439" y="213.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">34</text>
+<rect x="489" y="173" width="85" height="62" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<text x="531" y="213.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">12</text>
+<ellipse cx="136" cy="205" rx="18" ry="18" fill="#3958cd" stroke="#ffffff" stroke-width="2"/>
+<text x="136" y="211.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<path d="M214 265L580 265" stroke="#243858" stroke-width="4" fill="none"/>
+<path d="M580 265L568.986 271.905" stroke="#243858" stroke-width="4" fill="none"/>
+<path d="M580 265L568.986 258.095" stroke="#243858" stroke-width="4" fill="none"/>
+</g></svg>

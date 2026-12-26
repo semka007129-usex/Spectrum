@@ -1,0 +1,79 @@
+/* Световой отклик ограничен исходной кнопкой и пропускает нажатия. */
+.fx-tap {
+  position: fixed;
+  pointer-events: none;
+  contain: strict;
+  overflow: hidden;
+  z-index: 99;
+}
+.fx-tap::after {
+  content: "";
+  position: absolute;
+  left: var(--fx-x);
+  top: var(--fx-y);
+  width: 116px;
+  height: 116px;
+  margin: -58px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #97beff77, #738ff337 50%, transparent 72%);
+  animation: fx-tap .26s ease-out both;
+}
+@keyframes fx-tap {
+  from { transform: scale(.13); opacity: .85; }
+  to { transform: scale(1.15); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.menu-btn, .subject-btn, .lesson-btn, .btn, .back-btn, .tab, .chip, .wbtn,
+      .rl-card, .pic-btn, .lw-tab, .rtab, .gl-item, .opt):enabled:not(.locked):active {
+    filter: brightness(.94);
+  }
+  .opt.sel .box { animation: fx-check .23s ease-out; }
+  .ref-pane > :first-child, .rtab-pane > :first-child,
+  .pt-card > .pt-big, .gl-card > .gl-body { animation: fx-reveal .21s ease-out; }
+
+  /* Карточки справочника открываются в двух видах окон — обычном и dialog. */
+  .modal:has(> .modal-body > .detail), .lw-dialog[open] {
+    animation: fx-card .29s cubic-bezier(.2,.82,.26,1) both;
+  }
+  :is(.modal:has(> .modal-body > .detail), .lw-dialog[open]) > .modal-head {
+    position: relative;
+  }
+  :is(.modal:has(> .modal-body > .detail), .lw-dialog[open]) > .modal-head::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    transform-origin: left;
+    background: var(--spectrum);
+    animation: fx-line .62s cubic-bezier(.22,.7,.28,1) both;
+  }
+  .detail > .figure, .lw-overview > .lw-figure { animation: fx-reveal .29s .04s ease-out backwards; }
+  .detail > .detail-lead, .lw-overview > div { animation: fx-reveal .24s .09s ease-out backwards; }
+}
+@keyframes fx-card {
+  from { opacity: 0; transform: translateY(14px) scale(.93); }
+  67% { opacity: 1; transform: translateY(-1px) scale(1.003); }
+  to { transform: none; }
+}
+@keyframes fx-line {
+  from { transform: scaleX(0); }
+  70% { transform: scaleX(1); opacity: .85; }
+  to { opacity: .35; }
+}
+@keyframes fx-reveal {
+  from { opacity: .15; translate: 0 5px; }
+}
+@keyframes fx-check {
+  from { scale: .78; }
+  55% { scale: 1.14; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-tap { display: none; }
+  .modal, .modal-bg, .gl-card { animation: none; }
+  .rl-card, .pic-btn, .flip-grid .flip-in { transition: none; }
+  .rl-card:hover, .pic-btn:hover { transform: none; }
+}

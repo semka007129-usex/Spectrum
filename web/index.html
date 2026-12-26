@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spectrum</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/widgets.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <link rel="stylesheet" href="css/higher.css">
+  <link rel="stylesheet" href="css/modes.css">
+  <link rel="stylesheet" href="css/flight.css">
+  <link rel="stylesheet" href="css/factoria.css">
+  <link rel="stylesheet" href="css/crossford.css">
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/globe.css">
+  <link rel="stylesheet" href="css/dict.css">
+  <link rel="stylesheet" href="css/living-world.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/guide-motion.css">
+  <link rel="stylesheet" href="css/guide-dialogue.css">
+</head>
+<body>
+  <div id="view"></div>
+
+  <!-- Ядро -->
+  <script src="js/core.js"></script>
+  <script src="js/i18n-catalog.js"></script>
+  <script src="js/i18n-rendered-lessons.js"></script>
+  <script src="js/i18n-catalog-equations.js"></script>
+  <script src="js/i18n-catalog-prose.js"></script>
+  <script src="js/i18n-ui-review.js"></script>
+  <script src="js/i18n-exams.js"></script>
+  <script src="js/i18n-exam-review.js"></script>
+  <script src="js/i18n-exam-language.js"></script>
+  <script src="js/i18n-exam-chemistry.js"></script>
+  <script src="js/i18n-reference.js"></script>
+  <script src="js/i18n-course-review.js"></script>
+  <script src="js/i18n-widget-fix.js"></script>
+  <script src="js/i18n-practice-fix.js"></script>
+  <script src="js/i18n-math-fix.js"></script>
+  <script src="js/i18n-course-headings.js"></script>
+  <script src="js/i18n-russian-upper.js"></script>
+  <script src="js/i18n-russian-primary.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/lesson.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/widgets-math.js"></script>
+  <script src="js/widgets-column.js"></script>
+  <script src="js/widgets-frac.js"></script>
+  <script src="js/widgets-science.js"></script>
+  <script src="js/widgets-zoom.js"></script>
+  <script src="js/widgets-human.js"></script>
+  <script src="js/widgets-map.js"></script>
+  <script src="js/widgets-chem.js"></script>
+  <script src="js/credits.js"></script>
+  <script src="js/widgets-plus.js"></script>
+  <script src="js/widgets-fop.js"></script>
+  <script src="js/living-world.js"></script>
+  <script src="js/reference.js"></script>
+  <!-- 1.7: словари Справочника (данные data/dict-ru.js и data/dict-en.js грузятся при первом открытии) -->
+  <script src="js/dict-metrics.js"></script>
+  <script src="js/dict.js"></script>
+  <script src="js/mapdata.js"></script>
+  <!-- 1.6: Глобус — движок карты Leaflet (BSD-2), границы/подписи стран, страница -->
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="js/globe-data.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/trainer.js"></script>
+  <script src="js/control-tasks.js"></script>
+  <script src="js/mascot.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="js/privacy-text.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/guide-lines.js"></script>
+  <script src="js/guide-motion.js"></script>
+  <script src="js/guide-dialogue.js"></script>
+  <script src="js/modes.js"></script>
+  <script src="data/factoria-higher.js"></script>
+  <script src="js/factoria.js"></script>
+  <script src="js/flight-math.js"></script>
+  <script src="js/flight.js"></script>
+  <script src="js/crossford.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/higher.js"></script>
+  <script src="js/higher-icons.js"></script>
+  <script src="js/higher-study.js"></script>
+  <script src="js/higher-labs.js"></script>
+  <script src="js/higher-figures.js"></script>
+  <script src="js/higher-science-workshops.js"></script>
+  <script src="js/higher-tech-workshops.js"></script>
+  <script src="js/higher-society-workshops.js"></script>
+  <script src="js/higher-cases.js"></script>
+  <script src="data/higher/catalog.js"></script>
+  <script src="data/higher/sources.js"></script>
+  <!-- The menu uses the catalogue only. Load the local lessons on first use. -->
+  <template id="higher-content">
+  <script src="data/higher/science.js"></script>
+  <script src="data/higher/tech.js"></script>
+  <script src="data/higher/society.js"></script>
+  <script src="data/higher/law.js"></script>
+  <script src="data/higher/medicine.js"></script>
+  <script src="data/higher/general.js"></script>
+  <script src="data/higher/modules-math.js"></script>
+  <script src="data/higher/modules-science.js"></script>
+  <script src="data/higher/modules-tech.js"></script>
+  <script src="data/higher/modules-engineering.js"></script>
+  <script src="data/higher/modules-economics.js"></script>
+  <script src="data/higher/modules-humanities.js"></script>
+  <script src="data/higher/modules-law.js"></script>
+  <script src="data/higher/modules-medicine.js"></script>
+  <script src="data/higher/practice-science.js"></script>
+  <script src="data/higher/practice-tech.js"></script>
+  <script src="data/higher/practice-society.js"></script>
+  <script src="data/higher/practice-clinical.js"></script>
+  <script src="data/higher/curriculum.js"></script>
+  <script src="data/higher/figures.js"></script>
+  <script src="data/higher/films.js"></script>
+  <script src="data/higher/acoustics.js"></script>
+  <script src="data/higher/pictures.js"></script>
+  <script src="data/higher/credits.js"></script>
+  <script src="data/higher/footage.js"></script>
+  <script src="js/higher-interactive.js"></script>
+  <script src="js/higher-math.js"></script>
+  <script src="js/higher-atlas.js"></script>
+  <script src="js/higher-studio.js"></script>
+  <script src="data/higher/visual.js"></script>
+  <script src="data/higher/depth.js"></script>
+  </template>
+
+
+  <!-- Контент Базового курса (один файл = один предмет) -->
+  <script src="data/russian.js"></script>
+  <script src="data/math14.js"></script>
+  <script src="data/okrmir.js"></script>
+  <script src="data/literature.js"></script>
+  <script src="data/english.js"></script>
+  <script src="data/art.js"></script>
+  <script src="data/music.js"></script>
+  <script src="data/pe.js"></script>
+  <script src="data/math511.js"></script>
+  <script src="data/informatics.js"></script>
+  <script src="data/history.js"></script>
+  <script src="data/social.js"></script>
+  <script src="data/geography.js"></script>
+  <script src="data/biology.js"></script>
+  <script src="data/physics.js"></script>
+  <script src="data/chemistry.js"></script>
+  <script src="data/obzh.js"></script>
+  <script src="data/pe511.js"></script>
+
+  <!-- Словарь терминов и сокращения -->
+  <script src="data/glossary.js"></script>
+  <script src="data/lesson-terms.js"></script>
+  <script src="data/rulers.js"></script>
+  <script src="data/world-rulers-ancient.js"></script>
+  <script src="data/world-rulers-medieval.js"></script>
+  <script src="data/world-rulers-modern.js"></script>
+  <script src="data/living-world-animals.js"></script>
+  <script src="data/living-world-plants.js"></script>
+  <script src="data/living-world-fungi.js"></script>
+  <script src="data/living-world-bacteria.js"></script>
+  <script src="data/living-world-viruses.js"></script>
+  <!-- Новые уроки 1.1: знакомство с предметами и расширение программы (SP.extend) -->
+  <script src="data/intro.js"></script>
+  <script src="data/history2.js"></script>
+  <script src="data/history3.js"></script>
+  <script src="data/plus1.js"></script>
+  <script src="data/plus2.js"></script>
+  <script src="data/plus3.js"></script>
+  <script src="data/plus4.js"></script>
+  <script src="data/plus5.js"></script>
+  <script src="data/practice1.js"></script>
+  <script src="data/practice2.js"></script>
+  <script src="data/litprogram.js"></script>
+  <script src="data/musicplus.js"></script>
+  <script src="data/primary.js"></script>
+  <script src="data/diagrams.js"></script>
+  <!-- 1.5: полная программа 1–11 класса (data/fop — по одному файлу на предмет) -->
+  <script src="data/fop/russian14.js"></script>
+  <script src="data/fop/math14.js"></script>
+  <script src="data/fop/okrmir.js"></script>
+  <script src="data/fop/literature14.js"></script>
+  <script src="data/fop/english14.js"></script>
+  <script src="data/fop/art14.js"></script>
+  <script src="data/fop/music14.js"></script>
+  <script src="data/fop/pe.js"></script>
+  <script src="data/fop/russian.js"></script>
+  <script src="data/fop/russian2.js"></script>
+  <script src="data/fop/literature.js"></script>
+  <script src="data/fop/english.js"></script>
+  <script src="data/fop/algebra.js"></script>
+  <script src="data/fop/geometry.js"></script>
+  <script src="data/fop/physics.js"></script>
+  <script src="data/fop/chemistry.js"></script>
+  <script src="data/fop/biology.js"></script>
+  <script src="data/fop/geography.js"></script>
+  <script src="data/fop/history.js"></script>
+  <script src="data/fop/social.js"></script>
+  <script src="data/fop/informatics.js"></script>
+  <script src="data/fop/art.js"></script>
+  <script src="data/fop/music.js"></script>
+  <script src="data/fop/obzh.js"></script>
+  <script src="data/fop/abbr.js"></script>
+  <script src="data/abbr-en.js"></script>
+  <script src="data/fop/glossary.js"></script>
+  <script src="data/fop/media.js"></script>
+  <script src="data/fop/patches.js"></script>
+  <script src="data/fop/pictures.js"></script>
+  <script src="data/generators.js"></script>
+  <script src="data/patches.js"></script>
+  <!-- Варианты ОГЭ и ЕГЭ (SP.exam) -->
+  <script src="data/exams/math.js"></script>
+  <script src="data/exams/russian.js"></script>
+  <script src="data/exams/sciences.js"></script>
+  <script src="data/exams/humanities.js"></script>
+  <script src="data/exams/humanities2.js"></script>
+  <script src="data/exams/okrmir.js"></script>
+  <!-- 1.5: ВПР по русскому за 4 класс и вторые варианты ОГЭ/ЕГЭ -->
+  <script src="data/exams/math2.js"></script>
+  <script src="data/exams/russian2.js"></script>
+  <script src="data/exams/sciences2.js"></script>
+  <script src="data/exams/humanities3.js"></script>
+  <!-- 1.6: места на карте раздела «Глобус» -->
+  <script src="data/globe.js"></script>
+
+  <script src="js/voice-cues.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/sound-panel.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+

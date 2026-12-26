@@ -1,0 +1,679 @@
+Around the house
+PILLOW|What soft cushion supports your head in bed?
+CURTAIN|What sheet of fabric slides across a window on a rod?
+MIRROR|What do you look into to see your own reflection?
+STAIRS|What series of steps connects two floors of a house?
+CARPET|What thick fabric can cover a floor from wall to wall?
+FAUCET|What American word means the tap above a sink?
+GARAGE|What room or building is made for parking a car?
+DOORBELL|What rings when a visitor presses a button by the entrance?
+CHIMNEY|What carries smoke from a fireplace up through the roof?
+ATTIC|What room lies directly beneath a sloping roof?
+SOFA|What four-letter word means a long, cushioned seat with arms and a back?
+DRAWER|What open-topped box slides in and out of a desk?
+
+Who does this job?
+BAKER|Who makes loaves and rolls for a living?
+DENTIST|Who checks your teeth and fills cavities?
+PLUMBER|Who installs sinks and repairs leaking water pipes?
+PILOT|Who flies a plane from the cockpit?
+BARBER|Who cuts hair and traditionally shaves beards?
+JUDGE|Who presides over a trial and rules on objections?
+LIBRARIAN|Who helps readers find and borrow books from a public collection?
+TAILOR|Who makes and alters suits to fit individual customers?
+FLORIST|Who arranges and sells bouquets?
+ACTOR|Who plays a character on stage or on screen?
+MECHANIC|Who repairs cars in a workshop?
+CASHIER|Who takes payment at a store's checkout?
+
+Animal families
+PUPPY|What do you call a young dog?
+KITTEN|What is a young domestic cat called?
+DUCKLING|What is a young duck called?
+FOAL|What is a horse less than a year old called?
+LAMB|What is a young sheep called?
+CALF|What name is shared by the young of a cow and an elephant?
+PIGLET|What is a baby pig called?
+TADPOLE|What young frog swims with a long tail before growing legs?
+CHICK|What do you call a baby chicken?
+GOSLING|What is a young goose called?
+FAWN|What is a young deer called?
+JOEY|What do Australians call a young kangaroo?
+
+Fruit basket
+APPLE|Which fruit comes in Granny Smith and Golden Delicious varieties?
+BANANA|Which long, curved fruit grows in bunches and has a peel that turns yellow?
+LEMON|Which sour yellow citrus fruit gives its name to a popular summer drink?
+PEACH|Which fuzzy fruit is the smooth-skinned nectarine's close relative?
+CHERRY|Which small stone fruit often sits on top of a sundae on a long stem?
+GRAPE|Which fruit turns into a raisin when dried?
+PEAR|Which fruit gives its name to a shape narrow at the top and wide at the bottom?
+PINEAPPLE|Which tropical fruit wears a crown of spiky leaves above its patterned rind?
+PLUM|Which stone fruit becomes a prune when dried?
+COCONUT|Which palm fruit has a hairy shell, white flesh and water inside?
+ORANGE|Which round citrus fruit shares its name with the color between red and yellow?
+KIWI|Which brown, fuzzy fruit has a name shared with a flightless New Zealand bird?
+
+What to wear
+SCARF|What long strip of fabric do you wrap around your neck in winter?
+GLOVE|What hand covering has a separate section for each finger?
+MITTEN|What hand covering keeps four fingers together and the thumb apart?
+BELT|What strip with a buckle holds trousers up at the waist?
+HELMET|What hard head covering do cyclists wear for protection?
+SHIRT|What collared garment with buttons down the front often goes under a suit jacket?
+SANDAL|What open shoe has a sole held on by straps?
+APRON|What garment ties over your clothes to keep them clean while cooking?
+POCKET|What little pouch sewn into jeans can hold your change?
+ZIPPER|What fastener has a slider that joins two rows of tiny teeth?
+BUTTON|What small round fastener slips through a slit in a shirt?
+HOOD|What part of a sweatshirt can you pull up over your head?
+
+School supplies
+PENCIL|What writing tool has a graphite core inside a wooden case?
+ERASER|What American word names the rubber used to remove pencil marks?
+RULER|What straight strip marked in inches or centimeters helps you measure a line?
+SCISSORS|What cutting tool has two blades that pivot around a central screw?
+GLUE|What sticky liquid bonds two pieces of paper together?
+CHALK|What white writing stick leaves powder on a blackboard?
+STAPLER|What device joins papers by bending a small metal wire through them?
+CRAYON|What colored wax stick do children use for drawing?
+SHARPENER|What little device shaves wood off a pencil to restore its point?
+NOTEBOOK|What bound set of blank or lined pages can you fill with classwork?
+DESK|What table with room for schoolwork does a pupil sit at?
+MARKER|What felt-tipped writing tool can be used on a whiteboard?
+
+At the playground
+SWING|What seat hangs from ropes or chains and moves back and forth?
+SLIDE|What smooth, sloping playground chute do you ride down sitting up?
+SEESAW|What long board balances in the middle as children take turns going up and down?
+SANDBOX|What American word names a small play area filled with sand?
+BUCKET|What container with a handle makes a fine mold for a sandcastle tower?
+SHOVEL|What digging tool has a broad blade and a long handle?
+KITE|What toy flies in a breeze at the end of a string?
+FRISBEE|What familiar brand name is often used for a flying plastic disc?
+MARBLE|What small glass ball can you flick with your thumb in a playground game?
+SCOOTER|What two-wheeled ride has handlebars and a board you stand on while pushing with one foot?
+HOPSCOTCH|In which game do you hop through numbered squares drawn on the ground?
+BUBBLE|What hollow ball of soapy liquid can you blow through a ring?
+
+In the workshop
+HAMMER|What tool drives nails into wood with a heavy metal head?
+NAIL|What pointed metal fastener has a flat head and is usually hammered in?
+SCREW|What threaded fastener often has a cross-shaped slot in its head?
+DRILL|What rotating tool makes round holes with a bit?
+PLIERS|What gripping tool has two handles and jaws that close when you squeeze?
+WRENCH|What American word names a spanner used to turn nuts and bolts?
+LADDER|What portable climbing frame has two long sides joined by rungs?
+LEVEL|What tool with a bubble in a tube checks whether a shelf is horizontal?
+CLAMP|What device temporarily holds two boards together while glue dries?
+CHISEL|What tool with a beveled cutting edge can you strike with a mallet to carve wood?
+SANDPAPER|What abrasive sheet smooths rough wood when rubbed across it?
+TOOLBOX|What portable case holds a hammer, pliers and other tools?
+
+The calendar
+JANUARY|Which month begins the calendar year?
+FEBRUARY|Which month gains a 29th day in a leap year?
+MARCH|Which month follows February and shares its name with a way of walking in step?
+APRIL|Which month starts with a day known for playing practical jokes?
+JUNE|Which month falls between May and July?
+AUGUST|Which month comes eighth in the calendar year?
+OCTOBER|Which month ends with Halloween?
+DECEMBER|Which month ends on New Year's Eve?
+MONDAY|Which weekday comes immediately after Sunday?
+FRIDAY|Which weekday falls between Thursday and Saturday?
+FORTNIGHT|What single word means exactly two weeks?
+DECADE|What period lasts ten years?
+
+Down on the farm
+BARN|What large farm building often stores hay and shelters animals?
+TRACTOR|What powerful farm vehicle pulls a plow across a field?
+SILO|What tall farm structure stores grain or fermented fodder in bulk?
+ROOSTER|Which male chicken is famous for crowing at dawn?
+SHEPHERD|Who tends a flock of sheep?
+FLEECE|What is the woolly coat of a sheep called, especially when shorn in one piece?
+HONEY|What sweet substance do bees make from flower nectar?
+ORCHARD|What is a piece of land planted with fruit trees called?
+STABLE|What building has stalls for keeping horses?
+PASTURE|What grassy land is used for grazing livestock?
+SCARECROW|What human-shaped figure is set up in a field to frighten birds away?
+HARVEST|What is the season or act of gathering ripe crops called?
+
+The garden path
+ROOT|Which plant organ typically anchors a plant in soil and takes up water?
+STEM|What main stalk supports a flowering plant's leaves and blooms?
+PETAL|What is one of the often colorful parts of a flower's corolla?
+POLLEN|What fine powder do bees carry from anthers to other flowers?
+NECTAR|What sweet liquid do many flowers produce to attract pollinators?
+SEED|What contains a plant embryo and can sprout into a seedling?
+BULB|What layered underground storage organ does a tulip grow from?
+THORN|What sharp, pointed branch can protect a hawthorn from grazing animals?
+COMPOST|What soil improver comes from decomposed leaves and vegetable scraps?
+TRELLIS|What lattice framework supports climbing plants?
+GREENHOUSE|What glass or plastic building traps warmth for growing plants?
+TROWEL|What small, pointed hand tool helps gardeners dig planting holes?
+HEDGE|What living boundary is made of shrubs planted close together?
+PRUNING|What gardening practice involves selectively cutting back branches?
+
+Around town
+AVENUE|What broad city street, often lined with trees, gives its name to New York's Fifth?
+FOUNTAIN|What decorative structure sprays jets of water in a public plaza?
+MUSEUM|What institution collects and displays objects of historical or scientific interest?
+BAKERY|What shop makes and sells fresh bread and pastries?
+PHARMACY|What shop dispenses prescription medicines?
+SUBWAY|What do New Yorkers call their underground urban railway?
+SIDEWALK|What American word means a paved path for pedestrians beside a road?
+CROSSWALK|What American word means the marked part of a road where pedestrians can cross?
+HOSPITAL|What building has wards where patients can stay overnight for medical care?
+HOTEL|What business rents rooms to travelers by the night and usually has a reception desk?
+STADIUM|What large sports venue has tiers of seats around a field or track?
+CINEMA|What single British word means a place that shows films to paying audiences?
+FIREHOUSE|What American word names the building where firefighters and their trucks are based?
+MONUMENT|What structure is built to commemorate a person or event?
+
+Beneath the waves
+OCTOPUS|Which mollusk has eight arms and a reputation for solving puzzles?
+SQUID|Which cephalopod has eight arms, two longer tentacles and a slender, torpedo-shaped body?
+JELLYFISH|Which drifting animal has a bell-shaped body and often trails stinging tentacles?
+SEAHORSE|In which upright, horse-headed fish does the male carry developing young in a pouch?
+DOLPHIN|Which marine mammal has a familiar bottlenose species?
+WALRUS|Which whiskered Arctic mammal has two long tusks and flippers?
+LOBSTER|What crustacean has spiny varieties and a clawed variety famous in Maine?
+OYSTER|Which bivalve gives its name to the shells used in traditional pearl farming?
+CORAL|Which reef-building animal lives in colonies of tiny polyps?
+ANEMONE|Which flower-named sea animal shelters clownfish among its tentacles?
+URCHIN|What word follows “sea” to name a round, spiny relative of a starfish?
+PLANKTON|What collective name describes organisms drifting with water currents?
+KELP|What four-letter word names the large brown algae that form underwater forests?
+GILLS|What organs let most fish take up oxygen dissolved in water?
+
+Ready for takeoff
+RUNWAY|What long strip of pavement do airplanes use to take off and land?
+HANGAR|What large, shed-like building houses aircraft?
+COCKPIT|What is the compartment containing an aircraft's flight controls called?
+WING|Which airfoil extends from an aircraft's body to generate lift?
+FUSELAGE|What is the main body of an airplane, excluding its wings and tail surfaces?
+RUDDER|What movable vertical tail surface controls an airplane's yaw?
+PROPELLER|What rotating set of blades produces thrust on many small aircraft?
+CABIN|What part of a passenger aircraft contains the rows of travelers' seats?
+AISLE|What passage between rows of seats leads down a plane?
+TERMINAL|What airport building houses check-in desks and departure gates?
+BOARDING|What process begins when passengers are invited to enter their aircraft?
+PASSPORT|What government-issued booklet identifies a traveler and states their nationality?
+ALTITUDE|What term means an aircraft's height above a reference level such as sea level?
+TURBULENCE|What irregular movement of air can make a flight feel bumpy?
+
+Letters and parcels
+ENVELOPE|What flat paper container usually holds a letter in the mail?
+STAMP|What small adhesive label on an envelope shows that postage has been paid?
+ADDRESS|What set of details tells a postal worker where to deliver a letter?
+SENDER|Who is named in the return address of a letter?
+RECIPIENT|What is the person meant to receive a parcel called?
+POSTCARD|What stiff card has a picture on one side and space for a message and address on the other?
+PARCEL|What British word means a wrapped package sent by post?
+MAILBOX|What American word names a box by a house where letters are delivered?
+POSTMARK|What inked mark on a letter can show the date and place of mailing?
+COURIER|What messenger takes documents or packages directly to their destination?
+POSTAGE|What is the charge for sending an item through the mail called?
+SIGNATURE|What handwritten version of your name may confirm that you accepted a delivery?
+TRACKING|What service lets you follow a parcel's journey using a special number?
+AIRMAIL|What single word means mail transported by aircraft?
+
+Keeping time
+DIAL|What is the face of a traditional clock, marked with hours, called?
+HAND|What single word means a pointer that turns around a clock face?
+SECOND|What unit of time is one sixtieth of a minute?
+MINUTE|What unit contains exactly sixty seconds?
+HOUR|What unit of time is one twenty-fourth of a standard day?
+MIDNIGHT|What time marks the boundary between two calendar days?
+NOON|What word means twelve o'clock in the daytime?
+ALARM|What timed signal on a bedside clock is meant to wake you?
+STOPWATCH|What handheld device measures elapsed time using start and stop buttons?
+HOURGLASS|What timer lets sand fall between two glass bulbs through a narrow opening?
+SUNDIAL|What outdoor timekeeper uses the shadow cast by a pointer?
+PENDULUM|What suspended weight swings back and forth in a traditional grandfather clock?
+QUARTZ|Which crystal regulates many battery-powered watches?
+CENTURY|What period consists of one hundred years?
+
+The painter's studio
+CANVAS|What heavy woven cloth is often stretched over a frame for painting?
+PALETTE|On what flat board does a painter mix colors?
+EASEL|What upright stand supports an artist's canvas?
+BRUSH|What tool applies paint using a bundle of bristles attached to a handle?
+PIGMENT|What insoluble coloring material gives paint its hue?
+SKETCH|What quick, rough drawing often comes before a finished artwork?
+PORTRAIT|What kind of artwork shows a particular person, often focusing on the face?
+LANDSCAPE|What kind of painting features natural scenery such as hills and valleys?
+MURAL|What painting is made directly on a wall or ceiling?
+MOSAIC|What picture is assembled from small pieces of stone, glass or tile?
+CHARCOAL|What black drawing material is made by heating wood with very little oxygen?
+PASTEL|What drawing stick of powdered pigment gives its name to pale, soft colors?
+STENCIL|What cutout template lets you repeat a painted design?
+WATERCOLOR|What American spelling names a painting made with transparent, water-based washes?
+
+Desert journeys
+OASIS|What fertile patch surrounds a water source in a desert?
+DUNE|What hill or ridge of sand is built by the wind?
+MIRAGE|What optical illusion may make a hot, dry road look wet?
+CAMEL|Which desert pack animal stores fat in one or two humps?
+DROMEDARY|What is the specific name for a one-humped camel?
+CARAVAN|What is a group of travelers crossing a desert together with pack animals called?
+CACTUS|What kind of spiny plant is a giant saguaro or prickly pear?
+SUCCULENT|What general name describes a plant that stores water in fleshy leaves or stems?
+SCORPION|Which arachnid has pincers and a curved tail tipped with a stinger?
+FENNEC|Which small desert fox of North Africa is known for its enormous ears?
+SAHARA|Which vast desert stretches across much of North Africa?
+GOBI|Which desert spans southern Mongolia and northern China?
+ATACAMA|Which extremely dry desert lies along the Pacific coast of northern Chile?
+NOMAD|What word describes a person who moves from place to place without a fixed home?
+
+Number puzzles
+DIGIT|What is one of the ten symbols from 0 to 9 called?
+EVEN|What term describes an integer divisible by two?
+PRIME|What term describes a positive integer with exactly two positive divisors?
+FACTOR|What six-letter term names a whole number that divides another exactly?
+MULTIPLE|What is a number obtained by multiplying a given number by an integer called?
+PRODUCT|What is the result of multiplication called?
+QUOTIENT|What is the result of division called?
+REMAINDER|What is the mathematical term for the 2 left over when 17 is divided by 5?
+DIFFERENCE|What is the result of subtracting one number from another called?
+FRACTION|What expression writes a number as a numerator over a denominator?
+DECIMAL|What kind of point separates whole units from tenths in English notation?
+PERCENT|What word represented by the symbol % means “per hundred”?
+RECIPROCAL|What is the name for the number you multiply by a nonzero number to get one?
+ZERO|Which number leaves every number unchanged when added to it?
+
+Behind the curtain
+STAGE|What raised platform do performers act on in a theater?
+AUDIENCE|What collective word names the people watching a stage performance?
+SCRIPT|What written text contains the dialogue and directions for a play?
+DIRECTOR|Who guides the actors and coordinates the artistic choices for a production?
+REHEARSAL|What practice session takes place before a public performance?
+COSTUME|What outfit does a performer wear to look like a character?
+PROP|What short word names an object handled by an actor in a scene?
+BACKDROP|What large painted surface hangs behind the performers to suggest a setting?
+SPOTLIGHT|What powerful lamp casts a narrow beam on a performer?
+PROMPTER|Who quietly supplies forgotten lines to actors during a performance?
+MONOLOGUE|What is an extended speech by one character called?
+APPLAUSE|What word means the audience's clapping to show approval?
+ENCORE|What additional performance follows calls for more from an audience?
+MATINEE|What is an afternoon performance of a play called?
+
+Insect detectives
+ANTENNA|What is one of the two sensory feelers on an insect's head called?
+THORAX|Which middle section of an insect's body bears its six legs?
+ABDOMEN|What is the rear body section of an insect, behind the thorax?
+LARVA|What general name describes the feeding stage between egg and pupa in a butterfly's life?
+PUPA|What stage follows the larva and precedes the adult in complete metamorphosis?
+COCOON|What protective silken case do many moth caterpillars spin around themselves?
+CHRYSALIS|What special name is given to the pupa of a butterfly?
+CATERPILLAR|What do you call the many-legged larva of a butterfly or moth?
+PROBOSCIS|What long, coiled feeding tube does a butterfly unroll to sip nectar?
+BEETLE|Which kind of insect has hardened front wings called elytra?
+DRAGONFLY|Which large flying insect has an aquatic young stage and usually rests with wings spread?
+GRASSHOPPER|Which leaping insect has short antennae and powerful hind legs?
+MANTIS|Which ambush hunter holds its spiny front legs together as if praying?
+FIREFLY|Which glowing beetle is also known as a lightning bug?
+CICADA|Which insect has noisy males and North American broods that emerge after 13 or 17 years?
+APHID|Which small sap-sucking insect is also known as a greenfly?
+
+Simple machines
+LEVER|What rigid bar pivots around a fixed point to lift or move a load?
+FULCRUM|What is the pivot point of a lever called?
+PULLEY|Which simple machine consists of a grooved wheel and a rope?
+WEDGE|Which simple machine uses two sloping faces to split a material?
+RAMP|What four-letter name describes an inclined surface joining two different heights?
+AXLE|What shaft passes through the center of a wheel?
+GEAR|What toothed wheel meshes with another to transmit motion?
+SPROCKET|What toothed wheel engages the links of a bicycle chain?
+CRANK|What rotating arm connects a bicycle pedal to its central axle?
+PISTON|What moving part slides back and forth inside an engine cylinder?
+SPRING|What elastic mechanical part is often a coil that returns to its former length?
+BEARING|What machine part supports a rotating shaft while reducing friction?
+RATCHET|What mechanism uses a pawl and teeth to allow motion in only one direction?
+WINCH|What device winds a cable around a rotating drum to pull a load?
+HINGE|What joint lets a door swing around a fixed axis?
+FLYWHEEL|What heavy rotating wheel stores kinetic energy to smooth out changes in speed?
+
+Capital connections
+OTTAWA|Which Canadian capital shares its name with the river that separates it from Gatineau?
+LISBON|Which capital of Portugal stands near the mouth of the Tagus?
+WARSAW|Which Polish capital lies on the Vistula River?
+VIENNA|Which Austrian capital is home to the Hofburg palace?
+OSLO|Which Norwegian capital lies at the head of a fjord bearing its name?
+HELSINKI|Which Finnish capital sits on the northern shore of the Gulf of Finland?
+DUBLIN|Which Irish capital is divided by the River Liffey?
+PRAGUE|Which Czech capital is home to the Charles Bridge?
+CAIRO|Which Egyptian capital lies on the Nile near the pyramids of Giza?
+NAIROBI|Which capital of Kenya gives its name to a national park at its edge?
+TOKYO|Which capital of Japan was once called Edo?
+SEOUL|Which South Korean capital lies on the Han River?
+HANOI|Which Vietnamese capital lies on the Red River?
+CANBERRA|Which Australian capital was built between Sydney and Melbourne?
+QUITO|Which capital of Ecuador lies in the Andes close to the equator?
+LIMA|Which capital of Peru lies on the Pacific coast?
+
+The writer's craft
+PLOT|What is the sequence of events that makes up a story called?
+SETTING|What narrative element tells you when and where a story takes place?
+NARRATOR|What term means the voice or character telling a story?
+DIALOGUE|What word means a conversation between characters in a story?
+CONFLICT|What central struggle between opposing forces drives a plot?
+CLIMAX|What is the high point of tension in a story called?
+PROLOGUE|What introductory section may appear before the main action of a play?
+EPILOGUE|What concluding section may tell us what happened to the characters years later?
+FLASHBACK|What scene interrupts the present action to show an earlier event?
+SEQUEL|What work continues the story of an earlier book or film?
+PREQUEL|What later work tells a story set before the events of an existing work?
+TRILOGY|What is a group of three connected novels or plays called?
+MEMOIR|What personal narrative focuses on selected experiences from the writer's life?
+BIOGRAPHY|What book tells the story of someone's life as written by another person?
+PSEUDONYM|What formal term means an assumed name used by a writer?
+GENRE|What term describes a category of literature such as fantasy or detective fiction?
+
+High country
+SUMMIT|What is the highest point of a mountain called?
+RIDGE|What long, narrow crest of high ground often connects mountain peaks?
+VALLEY|What low stretch of land lies between hills or mountains, often along a river?
+PLATEAU|What broad, raised expanse of relatively level land is also called a tableland?
+PASS|What low crossing point provides a route through a mountain range?
+GLACIER|What large mass of land ice moves slowly under its own weight?
+CREVASSE|What deep crack can open in the surface of a moving glacier?
+MORAINE|What accumulation of loose rock and soil is left behind by a glacier?
+AVALANCHE|What sudden rush of snow and ice travels down a mountainside?
+SCREE|What loose mass of small rock fragments collects at the foot of a cliff?
+FJORD|What narrow sea inlet with steep sides occupies a flooded glacial valley?
+CIRQUE|What bowl-shaped hollow is carved by ice at the head of a mountain valley?
+ANDES|Which mountain chain runs along the western edge of South America?
+ALPS|Which European mountain range contains Mont Blanc and the Matterhorn?
+HIMALAYAS|Which Asian mountain range contains Mount Everest?
+KILIMANJARO|Which volcanic mountain in Tanzania is Africa's highest peak?
+
+In the orchestra
+CONDUCTOR|Who directs an orchestra with gestures, often using a baton?
+BATON|What slender stick may a conductor wave to mark the beat?
+CELLO|Which bowed string instrument sits between the player's knees on an endpin?
+VIOLA|Which bowed string instrument is pitched a fifth below the violin?
+HARP|Which concert string instrument has a triangular frame and seven pedals?
+FLUTE|Which orchestral woodwind is held sideways and played by blowing across a hole?
+PICCOLO|Which small woodwind sounds an octave higher than the concert flute?
+OBOE|Which double-reed woodwind traditionally gives an orchestra its tuning A?
+BASSOON|Which low double-reed woodwind has a long folded tube and a curved metal bocal?
+CLARINET|Which single-reed woodwind has a largely cylindrical bore and a flared bell?
+TROMBONE|Which brass instrument typically changes pitch with a long U-shaped slide?
+TUBA|Which large brass instrument usually plays the lowest part in an orchestral brass section?
+TIMPANI|What Italian plural name means orchestral kettledrums?
+CYMBALS|Which pair of circular metal plates can a percussionist clash together?
+XYLOPHONE|Which percussion instrument has tuned wooden bars struck with mallets and a name meaning “wood sound”?
+TRIANGLE|Which percussion instrument is a bent metal rod with three sides and one open corner?
+
+At the chessboard
+PAWN|Which piece usually moves straight forward but captures diagonally?
+KNIGHT|Which chess piece can jump over others on an L-shaped move?
+BISHOP|Which piece can move any clear distance diagonally but never horizontally?
+ROOK|Which piece moves any clear distance horizontally or vertically but never diagonally?
+QUEEN|Which piece combines the ordinary moves of a rook and a bishop?
+KING|Which piece may never legally move into check?
+CASTLING|Which special move relocates a king and a rook in the same turn?
+CHECKMATE|What ends the game when the king is attacked and no legal move escapes the attack?
+STALEMATE|What draw occurs when the player to move has no legal move but is not in check?
+PROMOTION|What happens when a pawn reaches the farthest rank and is replaced by another piece?
+GAMBIT|What opening strategy offers material in exchange for an advantage?
+BLUNDER|What common chess term means a seriously damaging mistake?
+SKEWER|Which tactic attacks a valuable piece to make it move and expose another behind it?
+RANK|What is a horizontal row of eight squares called in chess?
+FILE|What is a vertical column of eight squares called in chess?
+ENDGAME|What phase of chess usually begins when few pieces remain on the board?
+
+Inside a computer
+PROCESSOR|What single word is commonly used for a computer's central processing unit?
+MEMORY|What does the M in the computer term RAM stand for?
+MOTHERBOARD|What main circuit board connects the processor, memory and expansion cards?
+CACHE|What small, fast store keeps frequently used data close to a processor?
+BINARY|What number system uses only the digits zero and one?
+BYTE|What standard unit of digital information normally consists of eight bits?
+PIXEL|What is a single picture element in a digital image called?
+CURSOR|What blinking mark in a text editor shows where the next character will appear?
+KEYBOARD|What input device has a space bar and rows of letter keys?
+MOUSE|What handheld pointing device moves a pointer as you slide it across a desk?
+MONITOR|What standalone screen displays a desktop computer's visual output?
+PRINTER|Which output device produces a paper copy of a document?
+SCANNER|What device turns a paper photograph into a digital image by reading it with light?
+FOLDER|What on-screen container can hold files and other directories?
+SOFTWARE|What collective name describes programs, as opposed to physical computer parts?
+HARDWARE|What collective name describes a computer's physical components?
+
+Chemical symbols
+HYDROGEN|Which element has atomic number 1 and the symbol H?
+HELIUM|Which noble gas has the symbol He and is the second lightest element?
+CARBON|Which element with symbol C forms both graphite and diamond?
+NITROGEN|Which element with symbol N forms most of Earth's atmosphere by volume?
+OXYGEN|Which element with atomic number 8 has the symbol O?
+SODIUM|Which alkali metal has the symbol Na, from the Latin name natrium?
+SILICON|Which semiconductor element has the symbol Si?
+SULFUR|What is the American spelling of the yellow element with atomic number 16?
+CHLORINE|Which halogen has atomic number 17 and the symbol Cl?
+CALCIUM|Which element with symbol Ca is a major component of limestone?
+IRON|Which metal has the symbol Fe, from the Latin ferrum?
+COPPER|Which reddish metal has the symbol Cu?
+SILVER|Which precious metal has the symbol Ag, from argentum?
+GOLD|Which metal with atomic number 79 has the symbol Au?
+LEAD|Which metal has the symbol Pb, from plumbum?
+TUNGSTEN|Which metal also called wolfram has the symbol W?
+
+Classical myths
+ATHENA|Which Greek goddess of wisdom is traditionally associated with an owl?
+APOLLO|Which Greek god of music was linked to the oracle at Delphi?
+HERMES|Which Greek messenger god is often shown wearing winged sandals?
+POSEIDON|Which Greek god of the sea carried a trident?
+HADES|Which Greek god ruled the underworld with Persephone?
+ARTEMIS|Which Greek goddess of the hunt was Apollo's twin sister?
+DEMETER|Which Greek goddess of agriculture searched for her daughter Persephone?
+ICARUS|Who flew too close to the sun on wings attached with wax?
+DAEDALUS|Which legendary craftsman built the labyrinth on Crete and made wings for his son?
+MINOTAUR|Which creature with a bull's head lived inside the Cretan labyrinth?
+THESEUS|Which Athenian hero entered the labyrinth and killed the bull-headed monster?
+ARIADNE|Who gave Theseus a thread so he could find his way out of the labyrinth?
+MEDUSA|Which mortal Gorgon turned those who looked at her into stone?
+PERSEUS|Which hero defeated the mortal Gorgon with the help of a reflective shield?
+PEGASUS|What winged horse sprang from the blood of Medusa?
+ATLAS|Which Titan was condemned to hold up the sky?
+
+Algebra and graphs
+VARIABLE|What symbol stands for a quantity that can take different values?
+CONSTANT|What term describes a quantity that stays fixed throughout a calculation?
+COEFFICIENT|What is the numerical factor in front of a variable called?
+EXPONENT|What number written above and to the right of a base indicates a power?
+EQUATION|What statement asserts that two mathematical expressions are equal?
+INEQUALITY|What mathematical statement uses a sign such as greater than or less than?
+POLYNOMIAL|What is a sum of terms with constant coefficients and nonnegative integer powers of a variable called?
+QUADRATIC|What adjective describes a polynomial of degree two?
+CUBIC|What adjective describes a polynomial of degree three?
+PARABOLA|Which curve is the graph of a quadratic function of one real variable?
+SLOPE|What American term means the rise of a straight line divided by its horizontal run?
+INTERCEPT|What is the point where a graph crosses a coordinate axis called?
+ORIGIN|What name is given to the point where the coordinate axes meet at zero?
+DOMAIN|What set consists of all the permitted inputs of a function?
+RANGE|What set contains exactly the values a function actually takes?
+MATRIX|What is a rectangular array of numbers arranged in rows and columns called?
+VECTOR|What mathematical object has both magnitude and direction in elementary geometry?
+INVERSE|What kind of function reverses the action of a one-to-one function on its range?
+
+English wordplay
+PREFIX|What is a word part attached before a base, such as un- in unhappy?
+SUFFIX|What is a word part attached at the end of a base, such as -ness in kindness?
+SYLLABLE|What unit of pronunciation is counted twice in “paper” and once in “pen”?
+PHONEME|What contrastive sound unit distinguishes “pin” from “bin” in English?
+MORPHEME|What is the smallest unit of language carrying meaning or grammatical function?
+SYNONYM|What word has the same or nearly the same meaning as another word?
+ANTONYM|What term means a word opposite in meaning to another, as “empty” is to “full”?
+HOMOPHONE|What word sounds the same as another but differs in meaning, like “sea” and “see”?
+ANAGRAM|What is a word made by rearranging all the letters of another word called?
+PALINDROME|What is a word like “level” that reads the same backward and forward called?
+ACRONYM|What kind of abbreviation forms a pronounceable word from initials, as in NASA?
+PRONOUN|What part of speech includes “they”, “she” and “it”?
+ADJECTIVE|Which part of speech describes a noun, as “narrow” does in “narrow street”?
+ADVERB|Which part of speech modifies the verb in “she spoke softly”?
+PREPOSITION|What part of speech is “under” in the phrase “under the table”?
+CONJUNCTION|What part of speech links the words “bread” and “butter” using “and”?
+GERUND|What traditional grammar term means an -ing form used as a noun, as in “Swimming is fun”?
+DIPHTHONG|What single-syllable vowel glide is heard in the English word “boy”?
+
+Reading a building
+COLUMN|What upright structural support typically has a shaft and a capital?
+CAPITAL|What is the decorative top of a classical column called?
+PEDIMENT|What triangular architectural feature often crowns a classical temple front?
+PORTICO|What covered entrance with a roof supported by columns projects from a building?
+ARCADE|What architectural term describes a sequence of arches supported by piers or columns?
+VAULT|What arched structure of masonry forms a ceiling or roof?
+BUTTRESS|What projecting support strengthens a wall against sideways forces?
+CUPOLA|Which small dome-like structure crowns the roof of a larger building?
+BALCONY|What railed platform projects from an upper floor of a building?
+PARAPET|What low protective wall runs along the edge of a roof or battlement?
+CORNICE|What projecting horizontal molding crowns a wall or classical entablature?
+FACADE|What architectural word usually refers to the principal front of a building?
+ATRIUM|What large open central space in a modern building often has a glass roof?
+CLOISTER|What covered walkway traditionally surrounds a courtyard in a monastery?
+NAVE|Which central part of a church extends from the entrance toward the chancel?
+TRANSEPT|What part of a cross-shaped church forms the arms of the cross?
+SPIRE|What tall, tapering structure rises to a point on top of a tower?
+LINTEL|What horizontal beam spans an opening immediately above a doorway or window?
+
+Forces and energy
+INERTIA|What property of matter resists changes in velocity?
+MOMENTUM|What vector quantity equals mass times velocity in classical mechanics?
+IMPULSE|What quantity equals the change in momentum produced by a force over time?
+FRICTION|What contact force opposes relative sliding or the tendency to slide?
+TORQUE|What term describes the turning effect of a force about an axis?
+POWER|What physical quantity measures the rate at which work is done?
+PRESSURE|What physical quantity is normal force per unit area?
+DENSITY|Which physical quantity is mass per unit volume?
+BUOYANCY|What upward force does a fluid exert on an immersed object?
+TENSION|What pulling force is transmitted along a taut rope?
+GRAVITY|What interaction attracts masses toward one another in Newtonian physics?
+VELOCITY|Which vector quantity is the rate of change of position with time?
+ACCELERATION|Which vector quantity is the rate of change of velocity with time?
+KINETIC|Which adjective describes energy due to motion?
+POTENTIAL|Which adjective describes energy stored due to position or configuration?
+JOULE|Which SI unit of energy equals one newton-meter?
+PASCAL|Which SI unit of pressure equals one newton per square meter?
+NEWTON|Which SI unit of force accelerates one kilogram at one meter per second squared?
+
+Rocks and minerals
+MAGMA|What molten rock is found below Earth's surface?
+BASALT|Which dark, fine-grained volcanic rock makes up much of the oceanic crust?
+GRANITE|Which coarse-grained igneous rock typically contains quartz and feldspar?
+OBSIDIAN|Which natural volcanic glass commonly breaks with curved, shell-like fractures?
+PUMICE|Which frothy volcanic rock is often light enough to float on water?
+LIMESTONE|Which sedimentary rock consists mainly of calcium carbonate and may contain fossil shells?
+SANDSTONE|Which sedimentary rock is made mainly of cemented sand-sized grains?
+SHALE|Which fine-grained sedimentary rock readily splits into thin layers?
+SLATE|Which fine-grained metamorphic rock formed from shale traditionally covers roofs?
+GNEISS|Which metamorphic rock is known for alternating bands of light and dark minerals?
+DIAMOND|Which crystalline form of carbon defines hardness 10 on the Mohs scale?
+GYPSUM|Which soft mineral used in plaster defines hardness 2 on the Mohs scale?
+CALCITE|Which calcium carbonate mineral defines hardness 3 on the Mohs scale?
+FELDSPAR|Which abundant mineral group includes orthoclase and plagioclase?
+EROSION|What process removes and transports rock or soil by water, ice or wind?
+WEATHERING|What process breaks rock down in place without carrying it away?
+SEDIMENT|What material, such as sand or silt, settles out of water?
+FOSSIL|What is a preserved trace of ancient life, such as a dinosaur footprint, called?
+
+The night sky
+GALAXY|What kind of vast system of stars, gas and dust is the Milky Way?
+NEBULA|What is an interstellar cloud of gas and dust called?
+PULSAR|What rapidly rotating neutron star appears to send regular pulses of radiation toward Earth?
+QUASAR|What extremely luminous active galactic nucleus gets its name from “quasi-stellar”?
+SUPERNOVA|What powerful stellar explosion can briefly rival the brightness of a galaxy?
+REDSHIFT|What term means a displacement of spectral lines toward longer wavelengths?
+PARALLAX|What apparent shift against a distant background results from a change of viewing position?
+PARSEC|Which distance unit is about 3.26 light-years and is defined using an angle of one arcsecond?
+ECLIPTIC|What great circle traces the Sun's apparent annual path across the celestial sphere?
+SOLSTICE|Which twice-yearly event marks the Sun's greatest angular distance north or south of the celestial equator?
+EQUINOX|What event occurs when the Sun crosses the celestial equator in March or September?
+ZENITH|What point on the celestial sphere lies directly above an observer?
+NADIR|Which point on the celestial sphere is directly opposite the zenith?
+PERIHELION|At which point in its orbit is a planet closest to the Sun?
+APHELION|At which point in its orbit is a planet farthest from the Sun?
+ASTEROID|What small rocky object might belong to the belt between Mars and Jupiter?
+METEOR|What atmospheric streak of light is popularly called a shooting star?
+METEORITE|What is a fragment of a space rock called after it survives passage through the atmosphere and lands?
+
+Markets and trade
+DEMAND|What economic term describes how much buyers are willing and able to purchase at different prices?
+SUPPLY|What economic term describes how much sellers are willing and able to offer at different prices?
+SCARCITY|What basic economic problem arises because resources are limited relative to wants?
+SURPLUS|What market condition occurs when quantity supplied exceeds quantity demanded at a given price?
+SHORTAGE|What market condition occurs when quantity demanded exceeds quantity supplied at a given price?
+EQUILIBRIUM|What market state occurs when quantity demanded equals quantity supplied?
+MONOPOLY|What market structure has a single seller and no close substitutes for its product?
+OLIGOPOLY|What market structure is dominated by a small number of interdependent sellers?
+INFLATION|What term means a sustained rise in the general price level?
+DEFLATION|What term means a sustained decline in the general price level?
+BARTER|What is the direct exchange of goods or services without using money called?
+CURRENCY|What term describes a system of money such as the yen or the euro?
+TARIFF|What trade term means a tax imposed on imported goods at the border?
+QUOTA|What five-letter trade term means a set limit on the quantity of goods that may be imported?
+EXPORT|What verb means to send a product to another country for sale?
+IMPORT|What verb means to bring a product into a country from abroad for sale?
+REVENUE|What term means income from sales before expenses are deducted?
+PROFIT|What is a positive difference between total revenue and total cost called?
+
+Poetry and rhetoric
+METAPHOR|What figure of speech directly identifies one thing with another, as in “time is a thief”?
+SIMILE|What explicit comparison often uses “like” or “as”, as in “quiet as a mouse”?
+HYPERBOLE|Which device deliberately exaggerates, as in “I have told you a million times”?
+OXYMORON|What term describes a pairing of seemingly contradictory words such as “deafening silence”?
+ALLITERATION|What is the repetition of initial consonant sounds in nearby words called?
+ASSONANCE|Which device repeats vowel sounds, as in “the light of the fire”?
+ONOMATOPOEIA|What term describes words such as “buzz” and “hiss” that imitate sounds?
+ANAPHORA|Which device repeats a word or phrase at the start of successive clauses or lines?
+ANTITHESIS|Which rhetorical device puts contrasting ideas in parallel grammatical structures?
+CHIASMUS|What Greek-derived term names a reversal of structures in an ABBA pattern?
+EUPHEMISM|What is a mild substitute for a harsh expression, such as “passed away” for “died”?
+METONYMY|Which figure of speech uses a related name, as in “the crown” for royal authority?
+SONNET|What fourteen-line poem has famous Italian and Shakespearean forms?
+HAIKU|Which short Japanese poetic form is often taught in English with a 5–7–5 syllable pattern?
+LIMERICK|Which humorous five-line poem traditionally follows an AABBA rhyme scheme?
+COUPLET|What is a pair of successive lines of verse forming a unit called?
+QUATRAIN|What is a stanza of four lines called?
+REFRAIN|Which line or group of lines returns at intervals in a poem or song?
+
+The printed page
+TYPEFACE|What term names a family of letter designs such as Garamond or Helvetica?
+SERIF|What small finishing stroke appears at the end of a main letter stroke in fonts like Times?
+ITALIC|What type style traditionally slopes to the right and is often used for book titles?
+KERNING|What typographic adjustment changes the spacing between a particular pair of letters?
+LEADING|What typographic term means the vertical distance between consecutive baselines of text?
+BASELINE|What invisible line supports the main bodies of most printed letters?
+ASCENDER|What part of a lowercase letter, as in “b”, extends above the height of a lowercase x?
+DESCENDER|What part of a lowercase letter, as in “p”, extends below the baseline?
+LIGATURE|What typographic term means two or more characters combined into a single glyph?
+MARGIN|What blank space separates printed text from the edge of a page?
+GUTTER|What is the inner space between facing pages near a book's binding called?
+CAPTION|What brief text identifies or explains an illustration?
+FOOTNOTE|What explanatory comment at the bottom of a page is linked to a mark in the text?
+INDEX|Which alphabetical list at the back of a book gives page numbers for topics?
+GLOSSARY|Which alphabetical list in a book explains its specialized terms?
+BIBLIOGRAPHY|What organized list of books and other sources often follows a scholarly text?
+PREFACE|What introductory text by the author often explains why a book was written?
+ERRATA|What Latin plural heading introduces a list of corrections to a printed work?
+
+Statistics and chance
+SAMPLE|What subset of a population is selected for a statistical study?
+POPULATION|What entire group of individuals or items is the target of a statistical study?
+CENSUS|What survey aims to collect information from every member of a population?
+MEDIAN|What statistic is the middle value of an odd number of observations sorted by size?
+AVERAGE|What everyday seven-letter name describes the arithmetic mean?
+QUARTILE|What is each of the three cut points dividing ordered data into four equal parts called?
+PERCENTILE|What term names a cut point on a scale dividing a distribution into one hundred parts?
+OUTLIER|What is an observation unusually far from the rest of the data called?
+VARIANCE|What population measure is the mean of squared deviations from the population mean?
+HISTOGRAM|What plot uses adjacent rectangles to display frequencies across numerical intervals?
+SCATTERPLOT|What one-word graph name describes a display of paired numerical observations as points?
+CORRELATION|What word completes the phrase “Pearson ___ coefficient” for a measure of linear association?
+REGRESSION|What family of statistical methods models a response variable in terms of predictors?
+OUTCOME|What is a single possible result of a random experiment called?
+EVENT|What is any subset of outcomes in a finite sample space called?
+COMPLEMENT|What event consists of all outcomes outside a given event?
+PERMUTATION|What is an arrangement of distinct objects in a specified order called?
+COMBINATION|What term means a selection of objects in which order does not matter?

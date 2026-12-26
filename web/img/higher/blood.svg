@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="103" cy="70" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="103" cy="70" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="201" cy="70" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="201" cy="70" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="299" cy="70" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="299" cy="70" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="397" cy="70" rx="6" ry="6" fill="#008379" stroke="none" stroke-width="2"/>
+<ellipse cx="382" cy="78" rx="6" ry="6" fill="#008379" stroke="none" stroke-width="2"/>
+<ellipse cx="410" cy="56" rx="6" ry="6" fill="#008379" stroke="none" stroke-width="2"/>
+<ellipse cx="495" cy="70" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="495" cy="70" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="593" cy="70" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="593" cy="70" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="122" cy="149" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="122" cy="149" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="220" cy="149" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="220" cy="149" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="318" cy="149" rx="38" ry="38" fill="#ecddfe" stroke="#804caa" stroke-width="3"/>
+<ellipse cx="311.92" cy="142.92" rx="13.68" ry="13.68" fill="#804caa" stroke="none" stroke-width="2"/>
+<path d="M322 31L318 149" stroke="#804caa" stroke-width="2" fill="none"/>
+<ellipse cx="318" cy="149" rx="4" ry="4" fill="#804caa" stroke="none" stroke-width="2"/>
+<ellipse cx="322" cy="31" rx="18" ry="18" fill="#804caa" stroke="#ffffff" stroke-width="2"/>
+<text x="322" y="37.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<ellipse cx="416" cy="149" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="416" cy="149" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="514" cy="149" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="514" cy="149" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="612" cy="149" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="612" cy="149" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="103" cy="228" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="103" cy="228" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="201" cy="228" rx="6" ry="6" fill="#008379" stroke="none" stroke-width="2"/>
+<ellipse cx="186" cy="236" rx="6" ry="6" fill="#008379" stroke="none" stroke-width="2"/>
+<ellipse cx="214" cy="214" rx="6" ry="6" fill="#008379" stroke="none" stroke-width="2"/>
+<ellipse cx="299" cy="228" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="299" cy="228" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="397" cy="228" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="397" cy="228" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="495" cy="228" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="495" cy="228" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<ellipse cx="593" cy="228" rx="39" ry="27" fill="#cc365c" stroke="none" stroke-width="2"/>
+<ellipse cx="593" cy="228" rx="21" ry="14" fill="#ffdee2" stroke="none" stroke-width="2"/>
+<path d="M646 195L613 151" stroke="#243858" stroke-width="2" fill="none"/>
+<ellipse cx="613" cy="151" rx="4" ry="4" fill="#243858" stroke="none" stroke-width="2"/>
+<ellipse cx="646" cy="195" rx="18" ry="18" fill="#243858" stroke="#ffffff" stroke-width="2"/>
+<text x="646" y="201.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+</g></svg>

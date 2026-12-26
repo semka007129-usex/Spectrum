@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="190" cy="144" rx="135" ry="112" fill="#dfe8ff" stroke="#3958cd" stroke-width="3"/>
+<path d="M84 188 q106 -148 212 0" stroke="#cc365c" stroke-width="10" fill="none"/>
+<path d="M190 25L190 61" stroke="#008379" stroke-width="6" fill="none"/>
+<path d="M190 61L183.095 49.9857" stroke="#008379" stroke-width="6" fill="none"/>
+<path d="M190 61L196.905 49.9857" stroke="#008379" stroke-width="6" fill="none"/>
+<ellipse cx="190" cy="270" rx="18" ry="18" fill="#3958cd" stroke="#ffffff" stroke-width="2"/>
+<text x="190" y="276.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<ellipse cx="530" cy="144" rx="135" ry="112" fill="#dfe8ff" stroke="#3958cd" stroke-width="3"/>
+<path d="M424 188 q106 -58 212 0" stroke="#cc365c" stroke-width="10" fill="none"/>
+<path d="M530 25L530 99" stroke="#008379" stroke-width="6" fill="none"/>
+<path d="M530 99L523.095 87.9857" stroke="#008379" stroke-width="6" fill="none"/>
+<path d="M530 99L536.905 87.9857" stroke="#008379" stroke-width="6" fill="none"/>
+<ellipse cx="530" cy="270" rx="18" ry="18" fill="#3958cd" stroke="#ffffff" stroke-width="2"/>
+<text x="530" y="276.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+</g></svg>

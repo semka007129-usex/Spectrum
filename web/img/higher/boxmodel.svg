@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<rect x="64" y="22" width="592" height="256" fill="#ffedc8" stroke="none" stroke-width="3" rx="6"/>
+<rect x="119" y="61" width="482" height="178" fill="#ccf3e7" stroke="#3958cd" stroke-width="8" rx="6"/>
+<rect x="201" y="105" width="318" height="90" fill="#ffffff" stroke="#008379" stroke-width="2" rx="6"/>
+<ellipse cx="360" cy="150" rx="18" ry="18" fill="#3958cd" stroke="#ffffff" stroke-width="2"/>
+<text x="360" y="156.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<ellipse cx="161" cy="150" rx="18" ry="18" fill="#3958cd" stroke="#ffffff" stroke-width="2"/>
+<text x="161" y="156.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<ellipse cx="546" cy="63" rx="18" ry="18" fill="#3958cd" stroke="#ffffff" stroke-width="2"/>
+<text x="546" y="69.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<ellipse cx="361" cy="266" rx="18" ry="18" fill="#3958cd" stroke="#ffffff" stroke-width="2"/>
+<text x="361" y="272.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+</g></svg>

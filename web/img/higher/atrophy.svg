@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="95" cy="147" rx="72" ry="72" fill="#ecddfe" stroke="#804caa" stroke-width="3"/>
+<ellipse cx="83.48" cy="135.48" rx="25.92" ry="25.92" fill="#804caa" stroke="none" stroke-width="2"/>
+<ellipse cx="253" cy="147" rx="72" ry="72" fill="#ecddfe" stroke="#804caa" stroke-width="3"/>
+<ellipse cx="241.48" cy="135.48" rx="25.92" ry="25.92" fill="#804caa" stroke="none" stroke-width="2"/>
+<ellipse cx="460" cy="147" rx="44" ry="44" fill="#ecddfe" stroke="#804caa" stroke-width="3"/>
+<ellipse cx="452.96" cy="139.96" rx="15.84" ry="15.84" fill="#804caa" stroke="none" stroke-width="2"/>
+<ellipse cx="618" cy="147" rx="44" ry="44" fill="#ecddfe" stroke="#804caa" stroke-width="3"/>
+<ellipse cx="610.96" cy="139.96" rx="15.84" ry="15.84" fill="#804caa" stroke="none" stroke-width="2"/>
+<path d="M334 147L400 147" stroke="#243858" stroke-width="4" fill="none"/>
+<path d="M400 147L388.986 153.905" stroke="#243858" stroke-width="4" fill="none"/>
+<path d="M400 147L388.986 140.095" stroke="#243858" stroke-width="4" fill="none"/>
+</g></svg>

@@ -1,0 +1,76 @@
+.gm-art.gm-mila {
+  --gm-light: #ffcd19;
+  --gm-pivot: 317px 639px;
+  --gm-wrist: 285px 493px;
+  --gm-lips: 501px 354px;
+}
+.gm-art.gm-professor {
+  --gm-light: #9096a3;
+  --gm-pivot: 270px 680px;
+  --gm-wrist: 246px 551px;
+  --gm-lips: 469px 358px;
+}
+.gm-art svg { overflow: visible; transition: filter .2s ease-out; }
+.gm-trigger:is(:hover, :focus-visible) .gm-art svg {
+  filter: drop-shadow(0 0 3px var(--gm-light)) drop-shadow(0 0 8px var(--gm-light));
+}
+.gm-art .gm-head { transform-origin: 504px 402px; }
+.gm-art .gm-elbow { transform-origin: var(--gm-pivot); }
+.gm-art .gm-hand { transform-origin: var(--gm-wrist); }
+.gm-art .gm-mouth {
+  display: none;
+  transform-origin: var(--gm-lips);
+  stroke: #1b1010;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.gm-art .gm-mouth path:last-child { stroke: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .gm-trigger.talk:not(.gm-lipsync) .gm-mouth { display: inline; animation: gmSpeech .73s ease-in-out infinite; }
+  .gm-trigger.speaking.gm-lipsync .gm-mouth {
+    display: inline;
+    animation: none;
+    transform: scale(var(--lips, 1), var(--jaw, .2));
+    transition: transform 34ms linear;
+  }
+  .gm-trigger.talk .gm-head { animation: gmNod 3.2s ease-in-out infinite; }
+  .gm-trigger.talk .gm-elbow { animation: gmExplain 3.4s ease-in-out infinite; }
+  .gm-trigger.talk .gm-hand { animation: gmAccent 3.4s ease-in-out infinite; }
+  .gm-trigger.talk.is-greeting .gm-mila .gm-elbow { animation: gmWave 2.2s ease-in-out, gmExplain 3.4s 2.2s ease-in-out infinite; }
+  .gm-trigger.talk.is-greeting .gm-mila .gm-hand { animation: gmHello 2.2s ease-in-out, gmAccent 3.4s 2.2s ease-in-out infinite; }
+  .gm-trigger.talk.is-greeting .gm-professor .gm-head { animation: gmBow 1.4s ease-in-out, gmNod 3.2s 1.4s ease-in-out infinite; }
+}
+@keyframes gmNod {
+  16% { transform: rotate(2deg) translateY(5px); }
+  42%, 67% { transform: rotate(-2.2deg); }
+  80% { transform: rotate(1deg) translateY(3px); }
+}
+@keyframes gmBow {
+  37% { transform: rotate(-4deg) translateY(8px); }
+  76% { transform: rotate(1.5deg); }
+}
+@keyframes gmExplain {
+  18%, 43% { transform: rotate(-13deg); }
+  29% { transform: rotate(-9deg); }
+  68% { transform: rotate(4deg); }
+  85% { transform: rotate(-3deg); }
+}
+@keyframes gmAccent {
+  13%, 36% { transform: rotate(-9deg); }
+  23%, 65% { transform: rotate(4deg); }
+  47% { transform: rotate(-5deg); }
+}
+@keyframes gmWave {
+  14%, 45%, 78% { transform: rotate(-16deg); }
+  29%, 61% { transform: rotate(3deg); }
+}
+@keyframes gmHello {
+  19%, 50%, 82% { transform: rotate(-14deg); }
+  33%, 65% { transform: rotate(7deg); }
+}
+@keyframes gmSpeech {
+  0%, 52%, 100% { transform: scaleY(.1); }
+  16%, 70% { transform: scaleY(1); }
+  30%, 80% { transform: scaleY(.4); }
+  41%, 91% { transform: scaleY(.8); }
+}

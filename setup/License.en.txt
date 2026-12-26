@@ -1,0 +1,50 @@
+SPECTRUM SOFTWARE LICENSE AGREEMENT
+
+© 2026 mrsemkaz. All rights reserved.
+Rights holder: mrsemkaz
+Telegram: @mrsemkaz · Discord: mrsemkaz · Email: semka007129@gmail.com
+
+By using Spectrum, you agree to the following terms.
+
+1. You may use the software free of charge for personal and educational purposes, including
+   independent study and classes at schools, clubs, and other educational institutions.
+
+2. You may share the software with others free of charge only in its unmodified form,
+   with the author information intact.
+
+3. Any commercial use is prohibited. This includes selling the software or access to it,
+   paid distribution, advertising, and inclusion in paid products or services.
+
+4. You may not modify the software, its code, interface, or educational materials, including
+   by using artificial intelligence systems. You may not decompile, disassemble, or create
+   derivative or modified versions of the software.
+
+5. You may not remove or alter the author information, names, or marks of the rights holder.
+
+6. The software is provided as is. The author accepts no liability for possible errors
+   or consequences of using it.
+
+7. The author reserves all rights not expressly granted in this agreement.
+   Only the rights holder may change the software.
+
+DEVELOPMENT
+Spectrum was developed with Claude Code, Anthropic's AI programming assistant, based on the
+   rights holder mrsemkaz's concept and instructions and under their direction.
+   Spectrum updates are also carried out with Claude Code at the rights holder's request.
+   All rights to the software belong to mrsemkaz.
+
+THIRD-PARTY COMPONENTS
+- Manrope and Lora fonts are provided under the SIL Open Font License 1.1 (https://openfontlicense.org).
+- Microsoft Edge WebView2 is © Microsoft Corporation.
+- Painting reproductions are public-domain works from Wikimedia Commons.
+- Photos in web/img/photo come from Wikimedia Commons and are in the public domain or available
+  under CC0, CC BY, or CC BY-SA. Each photo's author and license appear below the image in the
+  software and in web/js/credits.js. The restrictions in section 4 do not apply to these photos.
+- Third-party illustrations in Living World (web/media/living-world) are available under
+  their own licenses or are in the public domain. Each card lists the image creator, source,
+  and terms of use.
+- Audio in web/media/audio and video in web/media/video come from Wikimedia Commons and are
+  in the public domain or available under CC BY or CC BY-SA. Their authors and licenses appear
+  in the software and in web/js/credits.js.
+- National flags come from flagcdn.com and are in the public domain.
+- Base map data comes from Natural Earth (naturalearthdata.com) and is in the public domain.

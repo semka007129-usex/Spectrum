@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<path d="M163 157L300 56" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M163 157L300 236" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M300 56L300 236" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M300 56L480 56" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M300 236L480 236" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M480 56L480 236" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M480 56L624 149" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<path d="M480 236L624 149" stroke="#93a6c1" stroke-width="5" fill="none"/>
+<ellipse cx="163" cy="157" rx="24" ry="24" fill="#cc365c" stroke="#ffffff" stroke-width="3"/>
+<text x="163" y="163.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">A</text>
+<ellipse cx="300" cy="56" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="300" y="62.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">B</text>
+<ellipse cx="300" cy="236" rx="24" ry="24" fill="#008379" stroke="#ffffff" stroke-width="3"/>
+<text x="300" y="242.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">C</text>
+<ellipse cx="480" cy="56" rx="24" ry="24" fill="#008379" stroke="#ffffff" stroke-width="3"/>
+<text x="480" y="62.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">D</text>
+<ellipse cx="480" cy="236" rx="24" ry="24" fill="#3958cd" stroke="#ffffff" stroke-width="3"/>
+<text x="480" y="242.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">E</text>
+<ellipse cx="624" cy="149" rx="24" ry="24" fill="#cc365c" stroke="#ffffff" stroke-width="3"/>
+<text x="624" y="155.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">F</text>
+</g></svg>

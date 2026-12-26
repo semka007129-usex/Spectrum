@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 455" width="760" height="455">
+<rect width="760" height="455" fill="#f7f9ff" rx="28"/>
+<g fill="#ffdad5" stroke="#dc999d" stroke-width="2">
+<path d="M354 21 Q319 20 298 69 Q289 92 299 111 Q325 98 344 103 Q365 108 365 86 V42 Q365 23 354 21Z"/>
+<path d="M406 21 Q441 20 462 69 Q471 92 461 111 Q435 98 416 103 Q395 108 395 86 V42 Q395 23 406 21Z"/></g>
+<g fill="none" stroke="#865d79" stroke-width="6" stroke-linecap="round"><path d="M380 12V48L342 68M380 48L418 68M350 64L326 54M410 64L434 54M345 68L339 85M415 68L421 85"/></g>
+<g fill="#f7eddd" stroke="#ddc3a4" stroke-width="2">
+<ellipse cx="312" cy="383" rx="15" ry="14"/><ellipse cx="346" cy="383" rx="15" ry="14"/><ellipse cx="380" cy="383" rx="15" ry="14"/><ellipse cx="414" cy="383" rx="15" ry="14"/><ellipse cx="448" cy="383" rx="15" ry="14"/><ellipse cx="312" cy="414" rx="15" ry="14"/><ellipse cx="346" cy="414" rx="15" ry="14"/><ellipse cx="380" cy="414" rx="15" ry="14"/><ellipse cx="414" cy="414" rx="15" ry="14"/><ellipse cx="448" cy="414" rx="15" ry="14"/></g>
+<g stroke-width="4" fill="none"><path stroke="#375bb3" d="M292 160 Q290 131 319 131H362V330Q279 302 292 160Z" fill="#e1ecff"/><path d="M398 131H432Q484 134 468 212Q469 308 398 330Z" stroke="#bf414f" fill="#ffe1df"/></g>
+<g stroke-width="12" stroke-linecap="round" fill="none">
+<path stroke="#4167c3" d="M294 398H140Q96 398 96 352V216Q96 164 151 164H296M328 199V234M290 262H230Q179 262 179 221V104Q179 75 213 75H294"/>
+<path stroke="#f7f9ff" stroke-width="22" d="M179 145V184"/>
+<path stroke="#4167c3" d="M179 140V189"/>
+<path stroke="#ce4a53" d="M468 75H610Q664 75 664 130V164H469M432 199V234M463 262H546Q581 262 581 299V358Q581 398 538 398H467"/></g>
+<g fill="#294eac"><path d="M82 287l14-26 14 26Z M231 150l26 14-26 14Z M164 127l15-26 15 26Z M314 216l14 26 14-26Z M249 248l-26 14 26 14Z M248 61l26 14-26 14Z"/></g>
+<g fill="#af2939"><path d="M520 61l26 14-26 14Z M538 150l-26 14 26 14Z M418 216l14 26 14-26Z M506 248l26 14-26 14Z M567 318l14 26 14-26Z M528 384l-26 14 26 14Z"/></g>
+<g font-family="Arial,sans-serif" font-size="27" text-anchor="middle" font-weight="bold"><text x="327" y="175" fill="#2044a3">1</text><text x="329" y="276" fill="#2044a3">2</text><text x="433" y="175" fill="#ac2435">3</text><text x="431" y="276" fill="#ac2435">4</text></g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<path d="M101 221L228 63" stroke="#3958cd" stroke-width="4" fill="none"/>
+<path d="M101 221L341 175" stroke="#3958cd" stroke-width="4" fill="none"/>
+<path d="M228 63L341 175" stroke="#3958cd" stroke-width="4" fill="none"/>
+<path d="M228 63L416 51" stroke="#3958cd" stroke-width="4" fill="none"/>
+<path d="M341 175L416 51" stroke="#3958cd" stroke-width="4" fill="none"/>
+<path d="M341 175L535 240" stroke="#3958cd" stroke-width="4" fill="none"/>
+<path d="M416 51L535 240" stroke="#3958cd" stroke-width="4" fill="none"/>
+<path d="M416 51L614 89" stroke="#3958cd" stroke-width="4" fill="none"/>
+<path d="M535 240L614 89" stroke="#3958cd" stroke-width="4" fill="none"/>
+<ellipse cx="101" cy="221" rx="9" ry="9" fill="#008379" stroke="none" stroke-width="2"/>
+<ellipse cx="228" cy="63" rx="9" ry="9" fill="#008379" stroke="none" stroke-width="2"/>
+<ellipse cx="341" cy="175" rx="9" ry="9" fill="#008379" stroke="none" stroke-width="2"/>
+<ellipse cx="416" cy="51" rx="9" ry="9" fill="#008379" stroke="none" stroke-width="2"/>
+<ellipse cx="535" cy="240" rx="9" ry="9" fill="#008379" stroke="none" stroke-width="2"/>
+<ellipse cx="614" cy="89" rx="9" ry="9" fill="#008379" stroke="none" stroke-width="2"/>
+</g></svg>

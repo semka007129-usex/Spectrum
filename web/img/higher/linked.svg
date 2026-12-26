@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<rect x="71" y="103" width="145" height="86" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<path d="M159 105L159 187" stroke="#3958cd" stroke-width="3" fill="none"/>
+<text x="115" y="155.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">8</text>
+<ellipse cx="186" cy="146" rx="5" ry="5" fill="#008379" stroke="none" stroke-width="2"/>
+<path d="M186 146L266 146" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M266 146L254.986 152.905" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M266 146L254.986 139.095" stroke="#008379" stroke-width="4" fill="none"/>
+<rect x="276" y="103" width="145" height="86" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<path d="M364 105L364 187" stroke="#3958cd" stroke-width="3" fill="none"/>
+<text x="320" y="155.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">15</text>
+<ellipse cx="391" cy="146" rx="5" ry="5" fill="#008379" stroke="none" stroke-width="2"/>
+<path d="M391 146L471 146" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M471 146L459.986 152.905" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M471 146L459.986 139.095" stroke="#008379" stroke-width="4" fill="none"/>
+<rect x="481" y="103" width="145" height="86" fill="#dfe8ff" stroke="#3958cd" stroke-width="3" rx="6"/>
+<path d="M569 105L569 187" stroke="#3958cd" stroke-width="3" fill="none"/>
+<text x="525" y="155.16" font-family="Arial,sans-serif" font-size="24" fill="#243858" text-anchor="middle" font-weight="bold">4</text>
+<ellipse cx="596" cy="146" rx="5" ry="5" fill="#008379" stroke="none" stroke-width="2"/>
+<path d="M596 146L676 146" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M676 146L664.986 152.905" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M676 146L664.986 139.095" stroke="#008379" stroke-width="4" fill="none"/>
+<text x="687" y="155.86" font-family="Arial,sans-serif" font-size="29" fill="#243858" text-anchor="middle" font-weight="bold">∅</text>
+</g></svg>

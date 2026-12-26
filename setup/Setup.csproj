@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Установщик и деинсталлятор Spectrum (один исходный код, две сборки):
+      dotnet build -c Release -p:Flavor=Uninstall  → uninstall.exe (маленький, кладётся в папку программы)
+      dotnet build -c Release -p:Flavor=Setup      → Spectrum-Setup.exe (внутри — архив программы и uninstall.exe)
+    Собирать через tools/make_installer.py — он готовит build\payload.zip и build\uninstall.exe.
+    Требуется .NET Framework 4.8 или новее.
+  -->
+  <PropertyGroup>
+    <Flavor Condition="'$(Flavor)' == ''">Setup</Flavor>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <RootNamespace>SpectrumSetup</RootNamespace>
+    <ApplicationIcon>..\assets\spectrum.ico</ApplicationIcon>
+    <ApplicationManifest>setup.manifest</ApplicationManifest>
+    <Version>2.0.0</Version>
+    <Product>Spectrum</Product>
+    <Company>mrsemkaz</Company>
+    <Authors>mrsemkaz</Authors>
+    <Copyright>© 2026 mrsemkaz. Все права защищены.</Copyright>
+    <DebugType>none</DebugType>
+    <GenerateResourceUsePreserializedResources>false</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Flavor)' == 'Setup'">
+    <AssemblyName>Spectrum-Setup</AssemblyName>
+    <Description>Установка Spectrum — интерактивные образовательные курсы</Description>
+    <AssemblyTitle>Установка Spectrum</AssemblyTitle>
+    <DefineConstants>$(DefineConstants);SETUP</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Flavor)' == 'Uninstall'">
+    <AssemblyName>uninstall</AssemblyName>
+    <Description>Удаление Spectrum</Description>
+    <AssemblyTitle>Удаление Spectrum</AssemblyTitle>
+    <DefineConstants>$(DefineConstants);UNINSTALL</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\web\fonts\Manrope.ttf" LogicalName="Manrope.ttf" />
+    <EmbeddedResource Include="..\web\fonts\Lora.ttf" LogicalName="Lora.ttf" />
+    <EmbeddedResource Include="..\web\img\logo.png" LogicalName="logo.png" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Flavor)' == 'Uninstall'">
+    <EmbeddedResource Include="..\build\installed-files.txt" LogicalName="installed-files.txt" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Flavor)' == 'Setup'">
+    <EmbeddedResource Include="..\LICENSE.txt" LogicalName="license.txt" />
+    <EmbeddedResource Include="License.en.txt" LogicalName="license.en.txt" WithCulture="false" />
+    <EmbeddedResource Include="..\build\payload.zip" LogicalName="payload.zip" />
+    <EmbeddedResource Include="..\build\uninstall\uninstall.exe" LogicalName="uninstall.exe" />
+  </ItemGroup>
+
+</Project>

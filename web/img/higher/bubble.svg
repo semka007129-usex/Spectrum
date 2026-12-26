@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<rect x="58" y="29" width="589" height="240" fill="#ffffff" stroke="#3958cd" stroke-width="4" rx="6"/>
+<ellipse cx="107" cy="73" rx="18" ry="18" fill="#3958cd" stroke="#ffffff" stroke-width="2"/>
+<text x="107" y="79.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<rect x="158" y="75" width="430" height="155" fill="#dfe8ff" stroke="#008379" stroke-width="3" rx="6"/>
+<ellipse cx="206" cy="116" rx="18" ry="18" fill="#008379" stroke="#ffffff" stroke-width="2"/>
+<text x="206" y="122.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<rect x="268" y="129" width="218" height="63" fill="#ecddfe" stroke="#804caa" stroke-width="3" rx="6"/>
+<ellipse cx="314" cy="160" rx="18" ry="18" fill="#804caa" stroke="#ffffff" stroke-width="2"/>
+<text x="314" y="166.46" font-family="Arial,sans-serif" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<path d="M296 140L229 118" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M229 118L241.619 114.875" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M229 118L237.31 127.997" stroke="#008379" stroke-width="4" fill="none"/>
+<path d="M186 102L126 76" stroke="#3958cd" stroke-width="4" fill="none"/>
+<path d="M126 76L138.852 74.0433" stroke="#3958cd" stroke-width="4" fill="none"/>
+<path d="M126 76L133.361 86.7155" stroke="#3958cd" stroke-width="4" fill="none"/>
+</g></svg>

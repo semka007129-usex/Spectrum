@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 126" fill="none">
+  <defs>
+    <linearGradient id="glass" x2="0.35" y2="1">
+      <stop stop-color="#bffbff"/><stop offset=".36" stop-color="#28bde3"/><stop offset="1" stop-color="#204497"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#92acdf"/><stop offset=".48" stop-color="#f8ffff"/><stop offset=".52" stop-color="#daeaff"/><stop offset="1" stop-color="#7f9dda"/>
+    </linearGradient>
+    <g id="wing" stroke-linejoin="round">
+      <path d="M56 37 8 79 4 93 47 84 54 74Z" fill="#ecf6ff" stroke="#112754" stroke-width="2"/>
+      <path d="M47 68 7 87 5 92 44 83Z" fill="#7998cf"/>
+      <path d="M21 69 8 80 5 92 18 89Z" fill="#ff684e"/>
+      <path d="M32 63 31 79 35 78 36 59Z" fill="#4a69b0"/>
+      <path d="M41 88 23 108 22 114 54 107 52 88Z" fill="#ff7756" stroke="#1b3162" stroke-width="2"/>
+      <path d="M40 107 47 92 48 105Z" fill="#fff3de"/>
+      <path d="M43 48 37 66 40 95 50 95 56 52Z" fill="#93b3eb" stroke="#213969" stroke-width="2"/>
+      <path d="M43 56 40 67 44 86 47 61Z" fill="white"/>
+      <path d="M44 88 48 72 51 98 43 101Z" fill="#243f86"/>
+      <path d="M43 95h9v10h-9z" fill="#4367ad" stroke="#132956" stroke-width="2"/>
+      <path d="M43 104h9" stroke="#80f6ff" stroke-width="3"/>
+    </g>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(120) scale(-1 1)"/>
+  <path d="M60 2Q46 25 48 61L53 97 60 108 67 97 72 61Q74 25 60 2Z" fill="url(#metal)" stroke="#213562" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 5Q64 13 65 19H55Q56 13 60 5" fill="#ff684e"/>
+  <path d="M60 26C49 34 52 54 60 61 68 54 71 34 60 26Z" fill="url(#glass)" stroke="#172c60" stroke-width="2.5"/>
+  <path d="M56 42Q56 37 59 33" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M60 65 54 95 60 100 66 95Z" fill="#f35c41"/>
+  <path d="M60 70V96" stroke="#ffac59" stroke-width="3"/>
+</svg>

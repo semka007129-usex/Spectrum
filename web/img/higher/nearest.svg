@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><rect width="720" height="300" rx="18" fill="#f8faff"/><g stroke-linecap="round" stroke-linejoin="round">
+<rect x="82" y="51" width="98" height="98" fill="#3958cd" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="182" y="51" width="98" height="98" fill="#008379" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="82" y="151" width="98" height="98" fill="#bd6922" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="182" y="151" width="98" height="98" fill="#cc365c" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="442" y="51" width="48" height="48" fill="#3958cd" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="492" y="51" width="48" height="48" fill="#3958cd" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="542" y="51" width="48" height="48" fill="#008379" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="592" y="51" width="48" height="48" fill="#008379" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="442" y="101" width="48" height="48" fill="#3958cd" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="492" y="101" width="48" height="48" fill="#3958cd" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="542" y="101" width="48" height="48" fill="#008379" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="592" y="101" width="48" height="48" fill="#008379" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="442" y="151" width="48" height="48" fill="#bd6922" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="492" y="151" width="48" height="48" fill="#bd6922" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="542" y="151" width="48" height="48" fill="#cc365c" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="592" y="151" width="48" height="48" fill="#cc365c" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="442" y="201" width="48" height="48" fill="#bd6922" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="492" y="201" width="48" height="48" fill="#bd6922" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="542" y="201" width="48" height="48" fill="#cc365c" stroke="#ffffff" stroke-width="2" rx="0"/>
+<rect x="592" y="201" width="48" height="48" fill="#cc365c" stroke="#ffffff" stroke-width="2" rx="0"/>
+<path d="M316 150L408 150" stroke="#243858" stroke-width="4" fill="none"/>
+<path d="M408 150L396.986 156.905" stroke="#243858" stroke-width="4" fill="none"/>
+<path d="M408 150L396.986 143.095" stroke="#243858" stroke-width="4" fill="none"/>
+</g></svg>

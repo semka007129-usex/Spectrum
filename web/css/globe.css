@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Глобус (1.6) — js/globe.js. Карта Leaflet, метки мест, окно места, список.
+   ========================================================================== */
+.globe-page .gl-wrap { max-width: 1500px; }
+.globe-page .page-head { margin-bottom: 16px; }
+.gl-stage { --pin: #e8590c; position: relative; height: clamp(520px, calc(100vh - 290px), 980px); border: 1.5px solid var(--frame);
+  border-radius: var(--radius); overflow: hidden; background: #0b2244; box-shadow: var(--shadow); }
+.gl-map { position: absolute !important; inset: 0; background: #0b2244; font-family: var(--font); }
+.gl-map.leaflet-container { background: #0b2244; outline: none; }
+.gl-hint { margin: 10px 2px 0; font-size: 13px; color: var(--muted); }
+.gl-src { margin: 6px 2px 0; font-size: 12px; color: var(--muted); }
+
+/* загрузка */
+.gl-loading { position: absolute; inset: 0; z-index: 900; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #1b3f73, #081a35); color: #dfe8ff; font-weight: 700; transition: opacity .6s; }
+.gl-loading.off { opacity: 0; pointer-events: none; }
+.gl-spin { width: 44px; height: 44px; border-radius: 50%; border: 4px solid rgba(255,255,255,.2); border-top-color: #fff; animation: glspin 1s linear infinite; }
+@keyframes glspin { to { transform: rotate(360deg); } }
+
+/* подписи стран */
+.gl-country { pointer-events: none; }
+.gl-country span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: #fff; font-weight: 700; font-size: 12px;
+  letter-spacing: .02em; text-shadow: 0 0 3px rgba(0,0,0,.95), 0 1px 4px rgba(0,0,0,.8); opacity: .92; }
+.gl-country.r1 span, .gl-country.r2 span { font-size: 15px; text-transform: uppercase; letter-spacing: .12em; }
+.gl-country.r3 span { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.gl-map.far .gl-country span { font-size: 11px; }
+
+/* метки мест */
+.gl-pin { pointer-events: auto; }
+.gl-pin .gl-dot { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; background: var(--pin);
+  border: 2.5px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.55); overflow: hidden; cursor: pointer; transition: transform .18s, box-shadow .18s; }
+.gl-pin .gl-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gl-pin .gl-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--pin); }
+.gl-map.far .gl-pin .gl-dot { left: -11px; top: -11px; width: 22px; height: 22px; border-width: 2px; }
+.gl-pin:hover .gl-dot, .gl-pin.on .gl-dot { transform: scale(1.35); box-shadow: 0 0 0 4px var(--pin), 0 4px 14px rgba(0,0,0,.6); }
+.gl-pin.on .gl-dot { animation: glpulse 1.6s ease-in-out infinite; }
+@keyframes glpulse { 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--pin) 35%, transparent), 0 4px 14px rgba(0,0,0,.6); } }
+.gl-pin .gl-name { position: absolute; left: 0; top: 20px; transform: translateX(-50%); white-space: nowrap; color: #fff; font-weight: 800; font-size: 12.5px;
+  padding: 2px 8px; border-radius: 999px; background: rgba(15, 20, 35, .72); border: 1px solid rgba(255,255,255,.25); pointer-events: none;
+  opacity: 0; transition: opacity .2s; }
+.gl-map.names .gl-pin .gl-name, .gl-pin:hover .gl-name, .gl-pin.on .gl-name { opacity: 1; }
+.gl-pin:hover, .gl-pin.on { z-index: 100000 !important; }
+.gl-map.names .gl-pin .gl-name.hid { opacity: 0; }
+.gl-map.names .gl-pin:hover .gl-name.hid, .gl-map.names .gl-pin.on .gl-name.hid { opacity: 1; }
+
+/* окно места */
+.gl-card { position: absolute; z-index: 800; top: 14px; right: 14px; bottom: 14px; width: min(380px, calc(100% - 28px)); overflow-y: auto; overflow-x: hidden;
+  background: var(--card); border-radius: 18px; border: 1.5px solid var(--frame); box-shadow: 0 18px 50px rgba(0,0,0,.45);
+  animation: glcard .35s cubic-bezier(.2,.9,.3,1.2); scrollbar-width: thin; }
+.gl-card[hidden] { display: none; }
+@keyframes glcard { from { opacity: 0; transform: translateX(30px) scale(.97); } }
+.gl-x { position: absolute; z-index: 3; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(15,20,35,.65); color: #fff; font-size: 15px; backdrop-filter: blur(4px); }
+.gl-x:hover { background: rgba(15,20,35,.85); }
+.gl-fig { position: relative; aspect-ratio: 4 / 3; background: #dde3ea; overflow: hidden; }
+.gl-fig.noimg { aspect-ratio: 5 / 1; }
+.gl-fig.noimg .gl-photo { display: none; }
+.gl-photo { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; animation: glfade .4s; }
+@keyframes glfade { from { opacity: .3; } }
+.gl-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.85); color: var(--ink); font-size: 24px; line-height: 1; padding-bottom: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.gl-nav.prev { left: 10px; } .gl-nav.next { right: 10px; }
+.gl-nav:hover { background: #fff; }
+.gl-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+.gl-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; box-shadow: 0 0 3px rgba(0,0,0,.6); }
+.gl-dots i.on { background: #fff; transform: scale(1.25); }
+.gl-kind { position: absolute; left: 12px; top: 12px; color: #fff; font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.gl-credit { font-size: 10.5px; color: var(--muted); padding: 5px 14px 0; line-height: 1.35; }
+.gl-body { padding: 8px 18px 18px; }
+.gl-body h3 { font-family: var(--serif); font-size: 23px; line-height: 1.2; margin: 4px 0 6px; }
+.gl-where { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); font-weight: 600; margin-bottom: 12px; }
+.gl-where img { width: 24px; height: auto; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.gl-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.gl-facts div { background: var(--paper-2); border-radius: 10px; padding: 7px 10px; }
+.gl-facts small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+.gl-facts b { font-size: 13.5px; }
+.gl-d { margin: 0 0 12px; line-height: 1.55; font-size: 14.5px; }
+.gl-x-list { border-left: 4px solid var(--pin); background: color-mix(in srgb, var(--pin) 8%, #fff); border-radius: 0 10px 10px 0; padding: 8px 12px 6px; }
+.gl-x-t { font-weight: 800; font-size: 13px; color: var(--pin); text-transform: uppercase; letter-spacing: .06em; }
+.gl-x-list ul { margin: 6px 0 4px; padding-left: 18px; }
+.gl-x-list li { font-size: 13.5px; line-height: 1.5; margin-bottom: 4px; }
+.gl-ll { margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+/* список мест */
+.gl-side { position: absolute; z-index: 700; top: 78px; left: 14px; bottom: 14px; width: 270px; display: flex; flex-direction: column;
+  background: rgba(255,255,255,.93); backdrop-filter: blur(6px); border-radius: 16px; border: 1.5px solid var(--frame); box-shadow: 0 10px 30px rgba(0,0,0,.35); overflow: hidden; }
+.gl-side-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.gl-side-head svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.gl-search { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 14px; font-weight: 600; }
+.gl-list { flex: 1; overflow-y: auto; padding: 6px; scrollbar-width: thin; }
+.gl-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: transparent; padding: 6px; border-radius: 10px; cursor: pointer; font: inherit; }
+.gl-item:hover { background: var(--paper-2); }
+.gl-item.on { background: color-mix(in srgb, var(--pin) 15%, #fff); }
+.gl-item img, .gl-item .gl-noimg { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex: none; background: var(--paper-2); }
+.gl-item span { min-width: 0; }
+.gl-item b { display: block; font-size: 13px; line-height: 1.25; }
+.gl-item small { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gl-empty { color: var(--muted); font-size: 13px; text-align: center; }
+.gl-rand { margin: 8px; justify-content: center; }
+.gl-fold { border: 0; background: var(--paper-2); width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 20px; line-height: 1; color: var(--ink-2); flex: none; }
+.gl-fold:hover { background: var(--line); }
+.gl-unfold { display: none; box-shadow: 0 6px 18px rgba(0,0,0,.35); align-self: center; white-space: nowrap; }
+
+/* кнопка «Тема карты» и меню тем */
+.gl-tools { position: absolute; z-index: 760; top: 14px; left: 14px; display: flex; gap: 8px; align-items: flex-start; }
+.gl-layer { position: relative; }
+.gl-layer-btn { display: flex; align-items: center; gap: 10px; width: 270px; padding: 8px 12px; border-radius: 14px; border: 1.5px solid var(--frame);
+  background: rgba(255,255,255,.95); backdrop-filter: blur(6px); box-shadow: 0 8px 24px rgba(0,0,0,.35); cursor: pointer; font: inherit; text-align: left; color: var(--ink); }
+.gl-layer-btn:hover { background: #fff; }
+.gl-layer-ico { width: 34px; height: 34px; flex: none; display: grid; place-items: center; font-size: 19px; border-radius: 10px;
+  background: color-mix(in srgb, var(--pin) 16%, #fff); box-shadow: inset 0 0 0 2px var(--pin); }
+.gl-layer-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.2; }
+.gl-layer-txt small { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.gl-layer-txt b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gl-layer-car { color: var(--muted); font-size: 14px; }
+.gl-layer-menu { position: absolute; top: calc(100% + 6px); left: 0; width: 330px; padding: 8px; border-radius: 16px; border: 1.5px solid var(--frame);
+  background: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.45); animation: glcard .25s ease; }
+.gl-layer-menu[hidden] { display: none; }
+.gl-layer-h { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; padding: 4px 8px 8px; }
+.gl-layer-item { --pin: var(--c); display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: 12px; background: transparent;
+  cursor: pointer; font: inherit; text-align: left; color: var(--ink); }
+.gl-layer-item:hover { background: var(--paper-2); }
+.gl-layer-item.on { background: color-mix(in srgb, var(--c) 12%, #fff); }
+.gl-layer-item .gl-layer-txt b { white-space: normal; }
+.gl-layer-item .gl-layer-txt small { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 12px; margin-top: 2px; }
+.gl-layer-n { flex: none; min-width: 30px; text-align: center; font-size: 12px; font-weight: 800; color: #fff; background: var(--c); border-radius: 999px; padding: 3px 8px; }
+.gl-cp-n { margin-top: 4px; font-weight: 700; color: var(--ink) !important; }
+.gl-stage.folded .gl-side { display: none; }
+.gl-stage.folded .gl-unfold { display: inline-flex; }
+.gl-stage:has(.gl-card:not([hidden])) .gl-layer-menu { max-width: calc(100vw - 80px); }
+
+/* Leaflet: кнопки и всплывающее окно страны в стиле программы */
+.gl-map .leaflet-control-zoom { border: 1.5px solid var(--frame) !important; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.gl-map .leaflet-control-zoom a { width: 38px; height: 38px; line-height: 36px; font-size: 22px; color: var(--ink); font-family: var(--font); }
+.gl-card:not([hidden]) ~ .leaflet-control-container .leaflet-right,
+.gl-stage:has(.gl-card:not([hidden])) .leaflet-right { display: none; }
+.gl-map .leaflet-control-scale-line { background: rgba(255,255,255,.75); border-color: var(--ink); font-family: var(--font); font-weight: 700; }
+.gl-cpop .leaflet-popup-content-wrapper { border-radius: 14px; border: 1.5px solid var(--frame); }
+.gl-cpop .leaflet-popup-content { margin: 12px 16px; font-family: var(--font); }
+.gl-cp { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--ink-2); }
+.gl-cp img { width: 44px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); margin-bottom: 4px; }
+.gl-cp b { font-size: 16px; color: var(--ink); font-family: var(--serif); }
+
+@media (max-width: 900px) {
+  .gl-side { width: 220px; }
+  .gl-layer-btn { width: 220px; }
+  .gl-layer-txt b { font-size: 13px; }
+}
