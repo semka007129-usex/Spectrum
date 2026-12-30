@@ -55,7 +55,7 @@ const globePlaceType = p => SP.i18n.language === "en" ?
 SP.globeCountry = a3 => {
   const c = (SP.COUNTRIES || {})[a3] || {};
   const g = (SP.GLOBE_COUNTRIES || []).find(x => x.a === a3);
-  const originalName = g?.n || c.n || "";
+  const originalName = c.n || g?.n || "";
   const name = SP.i18n.language === "en" ? (c.en || SP.i18n.translate(originalName)) : originalName;
   return { name, originalName, flag: c.i ? `img/flags/${c.i}.png` : "", info: c };
 };
@@ -250,11 +250,9 @@ SP.pages.globe = function (params) {
   map.on("click", e => {
     const c = SP.globeCountryAt(e.latlng.lng, e.latlng.lat);
     if (!c) return;
-    const cn = SP.globeCountry(c.a), inf = cn.info;
+    const cn = SP.globeCountry(c.a);
     const english = SP.i18n.language === "en";
-    const pop = !inf.pop ? "" : english ? inf.pop.toLocaleString("en-US") :
-      (inf.pop >= 1e6 ? (inf.pop / 1e6).toFixed(1).replace(".", ",") + " млн" : Math.round(inf.pop / 1000) + " тыс.") + " чел.";
-    const year = c.a === "RUS" ? "2024" : "2019";
+    const detail = SP.countryDetails(c.a);
     // считаем места только выбранной темы — точки других тем на карте не видны
     const n = places().filter(p => p.c === c.a).length;
     L.popup({ className: "gl-cpop", maxWidth: 260, autoPan: true })
@@ -262,8 +260,10 @@ SP.pages.globe = function (params) {
       .setContent(el("div", { class: "gl-cp" },
         cn.flag ? el("img", { src: cn.flag, alt: "" }) : null,
         el("b", { text: cn.name }),
-        inf.cap ? el("span", null, english ? "Capital: " : "Столица: ", el("i", { text: inf.cap, style: { fontStyle: "normal" } })) : null,
-        pop ? el("span", { text: english ? `Population: ${pop} (${year})` : `Население: ${pop} (${year})` }) : null,
+        detail.capital ? el("span", {translate:"no"}, detail.title+" · ", el("i", { text:detail.capital, style:{fontStyle:"normal"} })) : null,
+        detail.pop ? el("span", {translate:"no", text:(english?"Population ≈ ":"Население ≈ ")+detail.pop}) : null,
+        detail.note ? el("small", {translate:"no", text:detail.note}) : null,
+        detail.info ? el("small", {translate:"no", text:detail.info}) : null,
         el("span", { class: "gl-cp-n" }, SP.GLOBE_LAYERS[tab].icon + " ",
           n ? [el("span", { text: SP.GLOBE_LAYERS[tab].t }), ": " + n] :
             (english ? "No places in this theme" : "В этой теме мест нет"))))

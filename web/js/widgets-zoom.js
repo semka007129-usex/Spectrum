@@ -102,8 +102,14 @@ A.glucose = () => {
     const v = [p[0] - cx, p[1] - cy], L = Math.hypot(...v), u = [v[0] / L, v[1] / L];
     const o = [p[0] + u[0] * 36, p[1] + u[1] * 36];
     bonds += bond(p, o);
-    if (i === 5) { const o2 = [o[0] - 34, o[1] + 4]; bonds += bond(o, o2); atoms += ball(o[0].toFixed(1), o[1].toFixed(1), 11, "#343a40", "C") + ball(o2[0].toFixed(1), o2[1].toFixed(1), 10, "#f03e3e", "O") + ball((o2[0] - 16).toFixed(1), (o2[1] + 6).toFixed(1), 6.5, "#f8f9fa", ""); }
-    else atoms += ball(o[0].toFixed(1), o[1].toFixed(1), 10, "#f03e3e", "O") + ball((o[0] + u[0] * 15).toFixed(1), (o[1] + u[1] * 15).toFixed(1), 6.5, "#f8f9fa", "");
+    const oxy = i === 5 ? [o[0] - 34, o[1] + 4] : o;
+    if (i === 5) {
+      bonds += bond(o, oxy);
+      atoms += ball(o[0].toFixed(1), o[1].toFixed(1), 11, "#343a40", "C");
+    }
+    const h = i === 5 ? [oxy[0] - 21, oxy[1] + 6] : [oxy[0] + u[0] * 22, oxy[1] + u[1] * 22];
+    bonds += bond(oxy, h);
+    atoms += ball(oxy[0].toFixed(1), oxy[1].toFixed(1), 10, "#f03e3e", "O") + ball(h[0].toFixed(1), h[1].toFixed(1), 6.5, "#f8f9fa", "");
   });
   ring.forEach((p, i) => { atoms += ball(p[0].toFixed(1), p[1].toFixed(1), 13, i === 0 ? "#f03e3e" : "#343a40", i === 0 ? "O" : "C"); });
   return `<svg viewBox="0 0 320 220"><g class="zm-pulse"><g stroke="#868e96" stroke-width="4">${bonds}</g>${atoms}</g>
@@ -182,45 +188,87 @@ A.heart = () => `<svg viewBox="0 0 320 220">
   <text x="40" y="30" class="zm-lb" text-anchor="start">вена</text>
 </svg>`;
 
-/** Отношение размеров: 3 → «3», 2400 → «2 000», 1,2·10⁶ → «1 000 000» */
-const ratioText = r => { if (r < 10) return String(Math.round(r)); const p = Math.pow(10, Math.floor(Math.log10(r))); return (Math.round(r / p) * p).toLocaleString(SP.i18n.locale); };
+const zoomLabels = {
+  "кварк u": "up quark",
+  "кварк d": "down quark",
+  "электрон": "electron",
+  "размер не удаётся измерить — «точки»": "No internal structure has been resolved",
+  "протон p⁺ (заряд +1)": "proton p⁺ (+1e)",
+  "нейтрон n⁰ (заряд 0)": "neutron n⁰ (0)",
+  "протон": "proton",
+  "нейтрон": "neutron",
+  "ядро атома натрия: 11 протонов + 12 нейтронов": "Sodium-23 · 11 protons + 12 neutrons",
+  "атом натрия": "sodium atom",
+  "11 электронов:": "11 electrons",
+  "ядро нарисовано в тысячи раз крупнее": "Nucleus greatly enlarged for clarity",
+  "ионы чередуются, как клетки шахматной доски": "Positive and negative ions alternate",
+  "водород": "hydrogen",
+  "углерод": "carbon",
+  "азот": "nitrogen",
+  "кислород": "oxygen",
+  "из таких «кирпичиков» построено всё живое": "Living things contain these elements",
+  "глюкоза C₆H₁₂O₆ — 24 атома (не все H показаны)": "Glucose C₆H₁₂O₆ · 24 atoms (some H omitted)",
+  "снаружи клетки": "outside the cell",
+  "внутри клетки": "inside the cell",
+  "белок-канал": "channel protein",
+  "двойной слой липидов": "lipid bilayer",
+  "двойная спираль ДНК: пары А–Т и Г–Ц": "DNA double helix · A–T and G–C pairs",
+  "митохондрия — «электростанция» клетки": "Mitochondrion · produces ATP",
+  "клетка: ядро, митохондрии,": "Cell · nucleus, mitochondria,",
+  "мембрана и цитоплазма": "membrane and cytoplasm",
+  "аорта": "aorta",
+  "вена": "vein"
+};
+const ratioText = r => r.toLocaleString(SP.i18n.locale, { maximumSignificantDigits: 3 });
 
 SP.W.zoom = function (o) {
-  const S = o.steps.map(([t, size, m, d, pic]) => ({ t, size, m, d, pic }));
-  const box = SP.wbox(o.title || "От малого к большому · листай ступени");
+  const en = SP.courseText.english;
+  const word = s => en ? SP.i18n.translate(s) : s;
+  const S = o.steps.map(([t, size, m, d, pic]) => ({ t:word(t), size:word(size), m, d:word(d), pic }));
+  const box = SP.wbox(o.title ? word(o.title) : (en ? "Explore the size scale" : "От малого к большому · листай ступени"));
+  box.setAttribute("translate","no");
   const lo = Math.log10(S[0].m), hi = Math.log10(S[S.length - 1].m);
   const pos = m => hi > lo ? (Math.log10(m) - lo) / (hi - lo) * 100 : 50;
   let cur = -1;
   const chips = S.map((s, k) => el("button", { class: "zm-chip", onclick: () => go(k) }, el("b", { text: k + 1 }), el("span", { html: SP.md(s.t) })));
   const stage = el("div", { class: "zm-stage" });
-  const text = el("div", { class: "zm-text" });
+  const text = el("div", { class: "zm-text", "aria-live":"polite", "aria-atomic":"true" });
   const mark = el("span", { class: "zm-mark" });
-  const ruler = el("div", { class: "zm-ruler", title: "Шкала размеров (каждое деление — в 10 раз больше)" },
+  const ruler = el("div", { class: "zm-ruler", title: en ? "Logarithmic scale. Equal intervals represent equal size ratios." : "Логарифмическая шкала. Равные отрезки соответствуют одинаковому отношению размеров." },
     S.map((s, k) => el("i", { style: { left: pos(s.m) + "%" }, title: stripHtml(SP.md(s.t)) + " — " + stripHtml(SP.md(s.size)), onclick: () => go(k) })), mark);
-  const prev = el("button", { class: "wbtn", text: "◀ Меньше", onclick: () => go(cur - 1) });
-  const next = el("button", { class: "wbtn on", text: "Крупнее ▶", onclick: () => go(cur + 1) });
+  const prev = el("button", { class: "wbtn", text: en ? "◀ Previous" : "◀ Назад", onclick: () => go(cur - 1) });
+  const next = el("button", { class: "wbtn on", text: en ? "Next ▶" : "Далее ▶", onclick: () => go(cur + 1) });
   const go = k => {
     if (k < 0 || k >= S.length || k === cur) return;
     const up = k > cur; cur = k;
     const s = S[k], ps = S[k - 1];
-    chips.forEach((c, j) => { c.classList.toggle("on", j === k); c.classList.toggle("past", j < k); });
+    chips.forEach((c, j) => { c.setAttribute("aria-pressed", String(j === k)); c.classList.toggle("on", j === k); c.classList.toggle("past", j < k); });
     let fig;
-    if (s.pic.startsWith("svg:")) fig = el("div", { class: "zm-art", html: A[s.pic.slice(4)]() });
+    if (s.pic.startsWith("svg:")) {
+      fig = el("div", { class: "zm-art", html: A[s.pic.slice(4)]() });
+      if(en) for(const node of fig.querySelectorAll("text")) {
+        const label = zoomLabels[node.textContent];
+        if(label) node.textContent = label;
+      }
+    }
     else {
       const cap = stripHtml(SP.md(s.t)), credit = SP.credit(s.pic);
-      fig = el("div", { class: "zm-photo" }, el("img", { src: s.pic, alt: cap, onclick: () => SP.lightbox(s.pic, cap) }), credit ? el("div", { class: "zm-credit", text: credit }) : null);
+      fig = el("div", { class: "zm-photo" }, el("img", { src: s.pic, alt: cap, role:"button", tabindex:0, "aria-label":(en?"Enlarge image · ":"Увеличить изображение · ")+cap,
+        onkeydown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.currentTarget.click();}}, onclick: () => SP.lightbox(s.pic, cap) }), credit ? el("div", { class: "zm-credit", text: credit }) : null);
     }
     fig.classList.add(up ? "zm-from-small" : "zm-from-big");
     stage.replaceChildren(fig);
     const r = ps ? s.m / ps.m : 0;
-    text.innerHTML = `<div class="zm-step">Ступень ${k + 1} из ${S.length}</div><h4>${SP.md(s.t)}</h4><div class="zm-size">${SP.md(s.size)}</div><p>${SP.md(s.d)}</p>` +
-      (r >= 2 ? `<div class="zm-x">↑ ${/^меньше/i.test(ps.size) ? "больше чем" : "примерно"} в ${ratioText(r)} ${/^[234]$/.test(ratioText(r)) ? "раза" : "раз"} крупнее предыдущей ступени</div>` : "");
+    const step = en ? `Step ${k + 1} of ${S.length}` : `Ступень ${k + 1} из ${S.length}`;
+    const compare = en ? "Size ratio to the previous step" : "К предыдущему размеру";
+    text.innerHTML = `<div class="zm-step">${step}</div><h4>${SP.md(s.t)}</h4><div class="zm-size">${SP.md(s.size)}</div><p>${SP.md(s.d)}</p>` +
+      (r >= 1.05 && ps.pic !== "svg:quarks" ? `<div class="zm-x">${compare} ≈ ${ratioText(r)} ∶ 1</div>` : "");
     prev.disabled = k === 0; next.disabled = k === S.length - 1;
     mark.style.left = pos(s.m) + "%";
     if (SP.gloss) SP.gloss.link(text);
   };
   box.append(el("div", { class: "zm-strip" }, chips), el("div", { class: "zm-body" }, stage, text),
-    ruler, el("div", { class: "zm-ruler-l" }, el("span", { text: stripHtml(SP.md(S[0].size)).replace(/\s*\(.*$/, "") }), el("span", { text: "шкала размеров" }), el("span", { text: stripHtml(SP.md(S[S.length - 1].size)).replace(/\s*\(.*$/, "") })),
+    ruler, el("div", { class: "zm-ruler-l" }, el("span", { text: stripHtml(SP.md(S[0].size)).replace(/\s*\(.*$/, "") }), el("span", { text: en ? "Size scale" : "Шкала размеров" }), el("span", { text: stripHtml(SP.md(S[S.length - 1].size)).replace(/\s*\(.*$/, "") })),
     el("div", { class: "wctrl" }, prev, next));
   go(0);
   return box;

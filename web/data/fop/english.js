@@ -1,6 +1,6 @@
 /* ==========================================================================
    1.5 · Английский язык 5–11 класс: грамматика подробно, темы и письмо (ФОП ООО и СОО).
-   Слова и фразы озвучиваются виджетом speak (синтез речи en-US).
+   Слова и фразы озвучиваются виджетом speak (встроенные английские записи).
    ========================================================================== */
 "use strict";
 (function () {
@@ -352,12 +352,25 @@ SP.extend("english", { into: "Грамматика и письмо: экзаме
 
 /* ---------- Генераторы тренажёра ---------- */
 const fromList = (english, russian, list) => () => { const [w, right, ...wrong] = pick(list); return choice(generatedListPrompt(english, russian, w), right, wrong); };
-SP.gen("english", ["articles-use"], fromList("Insert the article: “{w}”", "Вставь артикль: «{w}»", [["She is … doctor.", "a", "the", "an"], ["I ate … apple.", "an", "a", "the"], ["… Sun is very hot.", "The", "A", "—"], ["We live in … Moscow.", "—", "the", "a"], ["He plays … guitar.", "the", "a", "—"]]));
-SP.gen("english", ["countable"], fromList("Choose the missing word: “{w}”", "Выбери слово: «{w}»", [["How … money do you have?", "much", "many"], ["How … books are there?", "many", "much"], ["I don't have … milk.", "any", "some"], ["Would you like … tea?", "some", "any"], ["There is … bread left.", "no", "any"]]));
-SP.gen("english", ["conditionals"], fromList("Choose the correct form: “{w}”", "Выбери форму: «{w}»", [["If it rains, I … at home.", "will stay", "would stay", "stayed"], ["If I were rich, I … a castle.", "would buy", "will buy", "bought"], ["If you heat ice, it …", "melts", "would melt", "melted"], ["If he had studied, he … the exam.", "would have passed", "will pass", "passed"]]));
-SP.gen("english", ["modals"], fromList("Choose the modal verb: “{w}”", "Выбери модальный глагол: «{w}»", [["You … smoke here. It's forbidden.", "mustn't", "don't have to", "should"], ["You look tired. You … rest.", "should", "mustn't", "can't"], ["… I come in?", "May", "Must", "Should"], ["It's Saturday. We … go to school.", "don't have to", "mustn't", "must"]]));
+SP.gen("english", ["articles-use"], fromList("Choose the article or the dash for no article: “{w}”", "Выбери артикль или тире, если артикль не нужен: «{w}»", [["She works as … doctor.", "a", "—", "an"], ["I ate … apple.", "an", "a", "—"], ["… Sun is very hot.", "The", "A", "—"], ["We live in … Moscow.", "—", "the", "a"], ["Please close … door you just opened.", "the", "an", "—"]]));
+SP.gen("english", ["countable"], fromList("Choose the missing word: “{w}”", "Выбери слово: «{w}»", [["How … money do you have?", "much", "many"], ["How … books are there?", "many", "much"], ["How … milk do we need?", "much", "many"], ["Would you like … tea?", "some", "many"], ["There is … bread left.", "no", "many"]]));
+SP.gen("english", ["conditionals"], fromList("Choose the correct form: “{w}”", "Выбери форму: «{w}»", [["If it rains, I … at home.", "will stay", "would stay", "stayed"], ["If I were rich, I … a castle.", "would buy", "will buy", "bought"], ["If ice gets warm enough, it … .", "melts", "would melt", "melted"], ["If he had studied, he … the exam.", "would have passed", "will pass", "passed"]]));
+SP.gen("english", ["modals"], fromList("Choose the modal verb: “{w}”", "Выбери модальный глагол: «{w}»", [["You … smoke here. It's forbidden.", "mustn't", "don't have to", "should"], ["You look tired. You … rest.", "should", "mustn't", "can't"], ["Asking permission: … I come in?", "May", "Must", "Should"], ["Attendance is optional. We … go to school.", "don't have to", "mustn't", "must"]]));
 SP.gen("english", ["gerund-inf"], fromList("Choose the correct form: “{w}”", "Выбери форму: «{w}»", [["I enjoy … books.", "reading", "to read"], ["She wants … a doctor.", "to become", "becoming"], ["They finished … dinner.", "eating", "to eat"], ["We decided … home.", "to go", "going"], ["He avoids … sweets.", "eating", "to eat"]]));
-SP.gen("english", ["tenses-review", "past-cont", "past-perfect"], fromList("Choose the correct tense: “{w}”", "Выбери время: «{w}»", [["Look! It … .", "is snowing", "snows", "snowed"], ["I … TV when you called.", "was watching", "watched", "watch"], ["When we came, the film … .", "had started", "starts", "is starting"], ["I … here since 2020.", "have lived", "live", "lived"], ["She … to school every day.", "goes", "is going", "went"]]));
-SP.gen("english", ["phrasal"], fromList("What does “{w}” mean?", "Что значит «{w}»?", [["look for", "искать", "заботиться", "смотреть вверх"], ["give up", "бросить, сдаться", "подарить", "подняться"], ["find out", "выяснить", "потерять", "выйти"], ["look after", "заботиться", "искать", "следовать"], ["turn off", "выключить", "включить", "повернуть"]]));
+SP.gen("english", ["tenses-review"], fromList("Choose the correct tense: “{w}”", "Выбери время: «{w}»", [["Look! It … .", "is snowing", "snows", "snowed"], ["I … TV when you called. (Action in progress.)", "was watching", "watched", "watch"], ["By the time we arrived, the film … .", "had started", "starts", "is starting"], ["I … here since 2020.", "have lived", "live", "lived"], ["She usually … to school on foot. (Present Simple.)", "goes", "is going", "went"]]));
+SP.gen("english", ["phrasal"], () => {
+  const [verb, sentence, right, ...wrong] = pick([
+    ["look for", "Can you help me look for my keys?", ["искать","search for"], ["заботиться о","take care of"], ["смотреть вверх","look upwards"]],
+    ["give up", "This puzzle is hard, but I won’t give up.", ["сдаться","stop trying"], ["подарить","give as a gift"], ["подняться","get up"]],
+    ["find out", "I want to find out when the museum opens.", ["выяснить","discover"], ["потерять","lose"], ["выйти","go outside"]],
+    ["look after", "We’ll look after your cat while you’re away.", ["заботиться о","take care of"], ["искать","search for"], ["следовать за","follow"]],
+    ["turn off", "Please turn off the kitchen light.", ["выключить","switch off"], ["включить","switch on"], ["повернуть","change direction"]]
+  ]);
+  const q = {q:"Что значит «"+verb+"» в этом предложении? "+sentence, qEn:()=>"What does “"+verb+"” mean in this sentence? "+sentence};
+  const task = choice(q, right[0], wrong.map(x=>x[0]));
+  const meanings = new Map([right,...wrong]);
+  task.reviewLabels = values => SP.courseText.english ? values.map(v=>meanings.get(v)) : values;
+  return task;
+});
 
 })();

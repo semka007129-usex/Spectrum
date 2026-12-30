@@ -92,19 +92,24 @@ SP.patch("informatics", "pc", l => l.blocks.splice(1, 0, DIAGRAM({ title: "Си�
 } })));
 
 /* ------------------------------ Глаз ------------------------------ */
-const EYE_SVG = `<svg class="fig" viewBox="0 0 640 340" font-family="Manrope, sans-serif" font-size="12">
-<g data-p="sclera"><circle cx="330" cy="170" r="140" fill="#fff" stroke="#adb5bd" stroke-width="10"/></g>
-<g data-p="choroid"><circle cx="330" cy="170" r="128" fill="none" stroke="#c2255c" stroke-width="6" stroke-dasharray="560 300" stroke-dashoffset="-120"/></g>
-<g data-p="retina"><circle cx="330" cy="170" r="121" fill="none" stroke="#f08c00" stroke-width="6" stroke-dasharray="520 300" stroke-dashoffset="-140"/></g>
-<g data-p="vitreous"><circle cx="340" cy="170" r="112" fill="#e7f5ff"/><text x="360" y="176" text-anchor="middle" fill="#74a5c9">стекловидное тело</text></g>
-<g data-p="cornea"><path d="M205 95 Q140 170 205 245" fill="#d0ebff" stroke="#4dabf7" stroke-width="5"/></g>
-<g data-p="iris"><path d="M214 118 L214 148 M214 192 L214 222" stroke="#1971c2" stroke-width="12" stroke-linecap="round"/></g>
-<g data-p="pupil"><rect x="206" y="150" width="16" height="40" fill="none" stroke="#000" stroke-dasharray="3 3"/></g>
-<g data-p="lens"><ellipse cx="240" cy="170" rx="18" ry="46" fill="#ffe8cc" stroke="#e8590c" stroke-width="2"/></g>
-<g data-p="yellow"><circle cx="465" cy="160" r="9" fill="#fab005"/></g>
-<g data-p="blind"><circle cx="458" cy="210" r="8" fill="#fff" stroke="#495057" stroke-width="2"/></g>
-<g data-p="nerve"><path d="M462 205 C510 220 540 240 610 250 L610 280 C540 275 500 255 455 225 Z" fill="#ffd8a8" stroke="#e8590c" stroke-width="2"/></g>
-<g data-p="light"><path d="M20 140 L210 160 M20 200 L210 180" stroke="#fab005" stroke-width="3"/><path d="M258 160 L465 160 M258 180 L465 160" stroke="#fab005" stroke-width="2" stroke-dasharray="6 4"/><text x="24" y="128" fill="#e67700">свет</text></g></svg>`;
+const EYE_SVG = `<svg class="fig" translate="no" viewBox="0 0 640 340" font-family="Manrope,sans-serif" font-size="13" font-weight="700">
+<g data-p="sclera"><path d="M212 95 A140 140 0 1 1 212 245" fill="#ffffff" stroke="#adb5bd" stroke-width="10"/></g>
+<g data-p="choroid"><path d="M226 95 A128 128 0 1 1 226 245" fill="none" stroke="#c2255c" stroke-width="7"/></g>
+<g data-p="retina"><path d="M239 90 A121 121 0 1 1 239 250" fill="none" stroke="#ed7300" stroke-width="7"/></g>
+<g data-p="vitreous"><path d="M254 85 A114 114 0 1 1 254 255 L242 222 Q288 170 242 118Z" fill="#dbf0ff"/><text x="342" y="214" text-anchor="middle" fill="#2c5c85">стекловидное тело</text></g>
+<path d="M212 95 L241 109 V231 L212 245 Q141 170 212 95" fill="#effaff"/>
+<g data-p="cornea"><path d="M212 95 Q140 170 212 245" fill="none" stroke="#3697de" stroke-width="7"/></g>
+<g data-p="iris"><path d="M220 107 L220 150 M220 190 L220 233" stroke="#1971c2" stroke-width="12" stroke-linecap="round"/></g>
+<g data-p="pupil"><rect x="212" y="156" width="16" height="28" fill="#f3faff" stroke="#343a40" stroke-dasharray="3 3"/></g>
+<g data-p="lens"><ellipse cx="248" cy="170" rx="18" ry="46" fill="#ffe8cc" stroke="#cc6600" stroke-width="2"/></g>
+<g data-p="nerve"><path d="M449 199 C510 217 540 240 610 250 L610 280 C540 275 500 255 441 219 Z" fill="#ffd8a8" stroke="#e8590c" stroke-width="2"/></g>
+<g data-p="light" fill="none" stroke="#e0a000" stroke-width="3">
+  <path d="M20 155 H178 L231 161 L265 163 L451 170 M20 185 H178 L231 179 L265 177 L451 170"/>
+  <path d="M137 149 L147 155 L137 161 M137 179 L147 185 L137 191"/>
+  <text x="24" y="134" fill="#955000" stroke="none">свет</text>
+</g>
+<g data-p="yellow"><circle cx="451" cy="170" r="8" fill="#ffce25" stroke="#a5620e" stroke-width="2"/></g>
+<g data-p="blind"><circle cx="444" cy="210" r="8" fill="#fff" stroke="#495057" stroke-width="2"/></g></svg>`;
 SP.patch("biology", "nervous", l => l.blocks.push(DIAGRAM({ title: "Строение глаза · нажимай на части", svg: EYE_SVG, parts: {
   cornea: ["Роговица", "прозрачная «линза-окошко» спереди глаза: первой преломляет свет"],
   iris: ["Радужная оболочка", "окрашенная часть (цвет глаз); мышцы радужки сужают и расширяют зрачок"],
@@ -121,17 +126,46 @@ SP.patch("biology", "nervous", l => l.blocks.push(DIAGRAM({ title: "Строен
 } })));
 
 /* ------------------------------ Сердце ------------------------------ */
-const HEART_SVG = `<svg class="fig" viewBox="0 0 600 420" font-family="Manrope, sans-serif" font-size="12" text-anchor="middle">
-<g data-p="vc"><rect x="150" y="20" width="34" height="110" rx="10" fill="#4c6ef5"/><rect x="150" y="300" width="34" height="100" rx="10" fill="#4c6ef5"/><text x="120" y="60" fill="#364fc7">полые</text><text x="120" y="74" fill="#364fc7">вены</text></g>
-<g data-p="pa"><path d="M250 150 C250 80 230 60 190 40" stroke="#748ffc" stroke-width="30" fill="none"/><text x="190" y="20" fill="#4263eb">лёгочная артерия → в лёгкие</text></g>
-<g data-p="aorta"><path d="M330 160 C330 60 380 30 440 40 C480 46 490 80 490 120" stroke="#e03131" stroke-width="34" fill="none"/><text x="470" y="22" fill="#c92a2a">аорта → к телу</text></g>
-<g data-p="pv"><rect x="430" y="150" width="90" height="26" rx="10" fill="#ff8787"/><text x="555" y="168" fill="#e03131">лёгочные</text><text x="555" y="182" fill="#e03131">вены</text></g>
-<g data-p="ra"><rect x="160" y="120" width="130" height="110" rx="40" fill="#748ffc"/><text x="225" y="170" fill="#fff" font-weight="700">правое</text><text x="225" y="186" fill="#fff" font-weight="700">предсердие</text></g>
-<g data-p="la"><rect x="310" y="120" width="130" height="110" rx="40" fill="#ff8787"/><text x="375" y="170" fill="#fff" font-weight="700">левое</text><text x="375" y="186" fill="#fff" font-weight="700">предсердие</text></g>
-<g data-p="rv"><path d="M170 240 H290 V330 C290 370 250 390 230 390 C190 360 170 300 170 240 Z" fill="#4263eb"/><text x="235" y="300" fill="#fff" font-weight="700">правый</text><text x="235" y="316" fill="#fff" font-weight="700">желудочек</text></g>
-<g data-p="lv"><path d="M310 240 H440 C440 320 400 390 320 400 C312 380 310 360 310 330 Z" fill="#e03131"/><text x="375" y="300" fill="#fff" font-weight="700">левый</text><text x="375" y="316" fill="#fff" font-weight="700">желудочек</text></g>
-<g data-p="valves"><path d="M175 235 h110 M315 235 h120" stroke="#fff" stroke-width="5" stroke-dasharray="14 6"/></g>
-<g data-p="septum"><rect x="295" y="120" width="10" height="285" fill="#862e9c"/></g></svg>`;
+function heartFlowDiagram(en) {
+  const title = en ? "Blood flow through the heart" : "Путь крови через сердце";
+  const blue="#2854ad", red="#ad253d";
+  const pair=(x,y,a,b,color="white")=>`<text x="${x}" y="${y}" fill="${color}">${a}<tspan x="${x}" dy="20">${b}</tspan></text>`;
+  const chamber=(id,x,y,c,a,b)=>`<g data-p="${id}">
+    <rect x="${x}" y="${y}" width="176" height="106" rx="22" fill="${c}"/>
+    ${pair(x+88,y+48,a,b)}</g>`;
+  return `<svg class="fig" translate="no" viewBox="0 0 760 388" role="img" aria-label="${title}" font-family="Manrope,sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+    <g data-p="vc">
+      ${pair(97,75,en?"Venae cavae":"Полые вены",en?"from the body":"от тела",blue)}
+      <path d="M37 110 H164 V101 L191 116 L164 131 V122 H37 Z" fill="${blue}"/>
+    </g>
+    <g data-p="pv">
+      ${pair(663,75,en?"Pulmonary veins":"Лёгочные вены",en?"from the lungs":"из лёгких",red)}
+      <path d="M723 110 H596 V101 L569 116 L596 131 V122 H723 Z" fill="${red}"/>
+    </g>
+    ${chamber("ra",193,32,"#3e6dcc",en?"Right":"Правое",en?"atrium":"предсердие")}
+    ${chamber("la",391,32,"#ca4254",en?"Left":"Левое",en?"atrium":"предсердие")}
+    <g data-p="septum"><rect x="374" y="34" width="12" height="284" rx="6" fill="#7950ad"/></g>
+    <g data-p="valves">
+      ${[281,479].map((x,i)=>`<g transform="translate(${x} 138)">
+        <path d="M-7 0 H7 V49 H18 L0 74 L-18 49 H-7 Z" fill="${i?red:blue}"/>
+        <path d="M-56 12 Q-24 13 -20 36 M56 12 Q24 13 20 36" stroke="#6747a1" fill="none" stroke-width="9" stroke-linecap="round"/>
+      </g>`).join("")}
+    </g>
+    ${chamber("rv",193,214,blue,en?"Right":"Правый",en?"ventricle":"желудочек")}
+    ${chamber("lv",391,214,red,en?"Left":"Левый",en?"ventricle":"желудочек")}
+    <g data-p="pa">
+      <path d="M191 240 H64 V231 L37 246 L64 261 V252 H191 Z" fill="${blue}"/>
+      ${pair(97,283,en?"Pulmonary trunk":"Лёгочный ствол",en?"to the lungs":"к лёгким",blue)}
+    </g>
+    <g data-p="aorta">
+      <path d="M569 240 H696 V231 L723 246 L696 261 V252 H569 Z" fill="${red}"/>
+      ${pair(663,283,en?"Aorta":"Аорта",en?"to the body":"к телу",red)}
+    </g>
+    <text x="281" y="354" fill="${blue}" font-size="14">${en?"Less oxygen":"Меньше кислорода"}</text>
+    <text x="479" y="354" fill="${red}" font-size="14">${en?"More oxygen":"Больше кислорода"}</text>
+  </svg>`;
+}
+const HEART_SVG = heartFlowDiagram(false);
 SP.patch("biology", "body", l => l.blocks.push(DIAGRAM({ title: "Строение сердца (вид спереди: правая половина сердца — слева на рисунке) · нажимай", svg: HEART_SVG, parts: {
   ra: ["Правое предсердие", "принимает **венозную** кровь (бедную кислородом) от всего тела по полым венам"],
   rv: ["Правый желудочек", "выталкивает венозную кровь в лёгочную артерию — начинается **малый круг** кровообращения"],
@@ -152,9 +186,9 @@ const VOLCANO_SVG = `<svg class="fig" viewBox="0 0 640 400" font-family="Manrope
 <g data-p="crust"><rect y="300" width="640" height="100" fill="#a9825a"/><path d="M0 330 H640 M0 360 H640" stroke="#8b6b49" stroke-width="2"/></g>
 <g data-p="cone"><path d="M90 300 L280 120 H360 L550 300 Z" fill="#8d6e63"/><path d="M130 280 L290 140 M500 280 L352 140" stroke="#6d4c41" stroke-width="3"/><text x="160" y="270" fill="#fff">конус</text></g>
 <g data-p="crater"><path d="M280 120 Q320 145 360 120" fill="#5d4037"/><text x="370" y="114" fill="#5d4037">кратер</text></g>
-<g data-p="lava"><path d="M340 125 C380 170 400 210 450 250 C470 268 490 290 505 300 L490 300 C460 270 420 240 395 210 C370 180 350 150 330 125 Z" fill="#fa5252"/><text x="470" y="240" fill="#c92a2a">лава</text></g>
+<g data-p="lava"><path d="M330 128 Q348 110 363 114 C390 130 410 168 438 185 S482 232 517 257 Q529 263 556 300 H540 C513 267 471 238 430 197 S390 151 353 125 L333 132 Z" fill="#fa5252"/><text x="503" y="224" fill="#c92a2a">лава</text></g>
 <g data-p="vent"><path d="M312 125 H328 L334 330 H306 Z" fill="#fd7e14"/><text x="342" y="290" fill="#fff">жерло</text></g>
-<g data-p="side"><path d="M318 230 C280 225 250 215 220 205" stroke="#fd7e14" stroke-width="8" fill="none"/><circle cx="218" cy="204" r="7" fill="#fa5252"/></g>
+<g data-p="side"><path d="M318 230 C280 225 244 215 191 204" stroke="#fd7e14" stroke-width="8" fill="none"/><circle cx="191" cy="204" r="7" fill="#fa5252"/></g>
 <g data-p="chamber"><ellipse cx="320" cy="360" rx="120" ry="30" fill="#e8590c"/><text x="320" y="365" fill="#fff" text-anchor="middle" font-weight="700">магматический очаг</text></g></svg>`;
 SP.patch("geography", "litho", l => l.blocks.push(DIAGRAM({ title: "Строение вулкана · нажимай на части", svg: VOLCANO_SVG, parts: {
   chamber: ["Магматический очаг", "скопление расплавленной горной породы (**магмы**) в земной коре на глубине нескольких километров"],
@@ -218,79 +252,132 @@ const EXT_SVG = `<svg class="fig" viewBox="0 0 520 400" font-family="Manrope, sa
 <g data-p="gauge"><circle cx="300" cy="100" r="14" fill="#fff" stroke="#212529" stroke-width="2"/><path d="M300 100 l7 -7" stroke="#2f9e44" stroke-width="2"/><path d="M290 96 a10 10 0 0 1 10 -6" stroke="#2f9e44" stroke-width="3" fill="none"/></g>
 <g data-p="hose"><path d="M240 110 C150 140 140 240 160 300" stroke="#212529" stroke-width="10" fill="none"/></g>
 <g data-p="nozzle"><path d="M152 296 L170 296 L178 340 L144 340 Z" fill="#212529"/></g></svg>`;
-SP.patch("obzh", "fire", l => l.blocks.push(DIAGRAM({ title: "Огнетушитель · нажимай на части", svg: EXT_SVG, parts: {
-  pin: ["Чека с пломбой", "шаг 1: **выдерни чеку** — без этого рычаг не нажмётся"],
-  hose: ["Шланг", "шаг 2: **направь** шланг на огонь, держа его за раструб"],
-  nozzle: ["Раструб (сопло)", "направляй струю **на основание пламени**, а не на дым; с расстояния 2–3 м"],
-  handle: ["Рычаг", "шаг 3: **нажми на рычаг** — порошок или углекислота выходят под давлением"],
-  gauge: ["Манометр", "стрелка должна быть в **зелёной** зоне — значит, огнетушитель заряжен"],
+SP.patch("obzh", "fire", l => l.blocks.push(DIAGRAM({ title: "Устройство огнетушителя. Изучи схему вместе со взрослым", svg: EXT_SVG, parts: {
+  pin: ["Чека с пломбой", "чека блокирует случайный пуск, а пломба помогает заметить её снятие. Не трогай исправный огнетушитель ради опыта"],
+  hose: ["Шланг", "по шлангу подаётся огнетушащее вещество. Разные типы огнетушителей устроены по-разному"],
+  nozzle: ["Раструб (сопло)", "формирует струю. Раструб углекислотного огнетушителя при работе сильно охлаждается. Опасно касаться его голыми руками"],
+  handle: ["Рычаг", "управляет выпуском вещества под давлением. Обращаться с устройством должен подготовленный взрослый"],
+  gauge: ["Манометр", "на моделях с индикатором зелёная зона означает рабочий диапазон давления. Состояние прибора проверяет специалист"],
   valve: ["Запорно-пусковое устройство", "открывает выход огнетушащего вещества"],
-  body: ["Корпус", "на этикетке — тип: **ОП** — порошковый (почти любой пожар), **ОУ** — углекислотный (электроприборы под напряжением до 1000 В); число — масса заряда в кг"],
+  body: ["Корпус", "на этикетке указаны вид вещества и допустимые классы пожара. ОП означает порошковый огнетушитель, ОУ — углекислотный. Подходят они для разных условий"],
 } })));
 
 /* -------------------- Воинские звания ВС РФ: погоны -------------------- */
-// Схематичные погоны (повседневно-парадный вариант, сухопутные войска): s — звёзды [x, y, r], l — лычки, p — просветы
+// Simplified shoulder boards. Star positions and stripe counts follow
+// Russian Defence Ministry Order 525, section V, tables 1 and 2.
 SP.RANKS = [
-  ["Солдаты и сержанты", [
-    ["Рядовой", "чистый погон без знаков различия", { }],
-    ["Ефрейтор", "одна узкая поперечная лычка", { l: [[0, 6]] }],
-    ["Младший сержант", "две узкие лычки", { l: [[0, 6], [10, 6]] }],
-    ["Сержант", "три узкие лычки", { l: [[0, 6], [10, 6], [20, 6]] }],
-    ["Старший сержант", "одна широкая поперечная лычка", { l: [[0, 16]] }],
-    ["Старшина", "одна широкая продольная лычка", { lv: true }],
+  ["Солдаты, сержанты и старшины", [
+    ["Рядовой", "нет звёзд и нашивок по званию", {}],
+    ["Ефрейтор", "одна узкая поперечная нашивка", { l: [[0, 7]] }],
+    ["Младший сержант", "две узкие поперечные нашивки", { l: [[0, 7], [9, 7]] }],
+    ["Сержант", "три узкие поперечные нашивки", { l: [[0, 7], [9, 7], [18, 7]] }],
+    ["Старший сержант", "одна широкая поперечная нашивка", { l: [[0, 21]] }],
+    ["Старшина", "одна широкая продольная нашивка", { lv: true }],
   ]],
   ["Прапорщики", [
-    ["Прапорщик", "две звёздочки вдоль погона, без просветов", { s: [[25, 70, 5], [25, 52, 5]] }],
-    ["Старший прапорщик", "три звёздочки вдоль погона", { s: [[25, 74, 5], [25, 58, 5], [25, 42, 5]] }],
+    ["Прапорщик", "две малые звезды вдоль погона без просветов", { s: [[25,98,5.2],[25,78,5.2]] }],
+    ["Старший прапорщик", "три малые звезды вдоль погона без просветов", { s: [[25,98,5.2],[25,78,5.2],[25,58,5.2]] }],
   ]],
-  ["Младшие офицеры (один просвет)", [
-    ["Младший лейтенант", "одна малая звезда на просвете", { p: 1, s: [[25, 70, 5]] }],
-    ["Лейтенант", "две малые звезды по бокам от просвета", { p: 1, s: [[14, 74, 5], [36, 74, 5]] }],
-    ["Старший лейтенант", "три малые звезды: две по бокам, одна на просвете", { p: 1, s: [[14, 74, 5], [36, 74, 5], [25, 56, 5]] }],
-    ["Капитан", "четыре малые звезды: две по бокам, две на просвете", { p: 1, s: [[14, 74, 5], [36, 74, 5], [25, 56, 5], [25, 40, 5]] }],
+  ["Младшие офицеры · один просвет", [
+    ["Младший лейтенант", "одна малая звезда на просвете", { p:1, s:[[25,82,5.2]] }],
+    ["Лейтенант", "две малые звезды по бокам от просвета", { p:1, s:[[14,98,5.2],[36,98,5.2]] }],
+    ["Старший лейтенант", "две малые звезды по бокам и одна выше на просвете", { p:1, s:[[14,98,5.2],[36,98,5.2],[25,78,5.2]] }],
+    ["Капитан", "две малые звезды по бокам и две выше на просвете", { p:1, s:[[14,98,5.2],[36,98,5.2],[25,78,5.2],[25,58,5.2]] }],
   ]],
-  ["Старшие офицеры (два просвета)", [
-    ["Майор", "одна большая звезда между просветами", { p: 2, s: [[25, 70, 7]] }],
-    ["Подполковник", "две большие звезды на просветах", { p: 2, s: [[16, 74, 7], [34, 74, 7]] }],
-    ["Полковник", "три большие звезды: две на просветах, одна между ними", { p: 2, s: [[16, 74, 7], [34, 74, 7], [25, 52, 7]] }],
+  ["Старшие офицеры · два просвета", [
+    ["Майор", "одна звезда между просветами", { p:2, s:[[25,82,8]] }],
+    ["Подполковник", "две звезды на просветах", { p:2, s:[[14,98,8],[36,98,8]] }],
+    ["Полковник", "две звезды на просветах и одна выше между ними", { p:2, s:[[14,98,8],[36,98,8],[25,78,8]] }],
   ]],
-  ["Высшие офицеры (погоны с зигзагообразным шитьём)", [
-    ["Генерал-майор", "одна звезда", { g: true, s: [[25, 72, 7]] }],
-    ["Генерал-лейтенант", "две звезды вдоль погона", { g: true, s: [[25, 76, 7], [25, 56, 7]] }],
-    ["Генерал-полковник", "три звезды вдоль погона", { g: true, s: [[25, 80, 7], [25, 61, 7], [25, 42, 7]] }],
-    ["Генерал армии", "одна большая звезда и эмблема Вооружённых Сил", { g: true, s: [[25, 70, 13]], e: true }],
-    ["Маршал Российской Федерации", "большая звезда и Государственный герб России — высшее воинское звание", { g: true, s: [[25, 70, 13]], e: true, m: true }],
+  ["Высшие офицеры", [
+    ["Генерал-майор", "одна вышитая звезда", { g:true, s:[[25,82,8.8]] }],
+    ["Генерал-лейтенант", "две вышитые звезды вдоль погона", { g:true, s:[[25,98,8.8],[25,78,8.8]] }],
+    ["Генерал-полковник", "три вышитые звезды вдоль погона", { g:true, s:[[25,98,8.8],[25,78,8.8],[25,58,8.8]] }],
+    ["Генерал армии", "большая звезда, выше неё красная звезда в венке", { g:true, s:[[25,82,16]], e:true }],
+    ["Маршал Российской Федерации", "большая звезда, над ней двуглавый орёл Государственного герба России без геральдического щита", { g:true, s:[[25,90,16]], e:true, m:true }],
   ]],
+];
+SP.RANKS_EN = [
+  ["Soldiers, sergeants and sergeant majors", [
+    ["Private", "no rank stripes or stars"],
+    ["Lance corporal", "one narrow crosswise stripe"],
+    ["Junior sergeant", "two narrow crosswise stripes"],
+    ["Sergeant", "three narrow crosswise stripes"],
+    ["Senior sergeant", "one broad crosswise stripe"],
+    ["Sergeant major", "one broad lengthwise stripe"]
+  ]],
+  ["Warrant officers", [
+    ["Warrant officer", "two small stars in a column with no coloured lines"],
+    ["Senior warrant officer", "three small stars in a column with no coloured lines"]
+  ]],
+  ["Junior officers · one coloured line", [
+    ["Junior lieutenant", "one small star on the line"],
+    ["Lieutenant", "one small star on either side of the line"],
+    ["Senior lieutenant", "two small stars side by side and one above them on the line"],
+    ["Captain", "two small stars side by side and two above them on the line"]
+  ]],
+  ["Senior officers · two coloured lines", [
+    ["Major", "one star between the lines"],
+    ["Lieutenant colonel", "one star on each line"],
+    ["Colonel", "one star on each line and one above them in the middle"]
+  ]],
+  ["General officers and marshal", [
+    ["Major general", "one embroidered star"],
+    ["Lieutenant general", "two embroidered stars in a column"],
+    ["Colonel general", "three embroidered stars in a column"],
+    ["Army general", "a large star with a red star in a wreath above it"],
+    ["Marshal of the Russian Federation", "a large star with the double-headed eagle from the national coat of arms above it, without the shield"]
+  ]]
 ];
 const star = (x, y, r, fill) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.42 : r; d += (i ? "L" : "M") + (x + rr * Math.cos(a)).toFixed(1) + " " + (y + rr * Math.sin(a)).toFixed(1); } return `<path d="${d}Z" fill="${fill}" stroke="#8a6d1d" stroke-width=".6"/>`; };
 SP.boardSvg = function (o) {
-  const field = o.g ? "#d4a72c" : "#4f5d36", gold = o.g ? "#f3f0e6" : "#e8c34a";
-  let s = `<svg viewBox="0 0 50 120" width="50" height="120"><path d="M3 118 V22 L25 4 L47 22 V118 Z" fill="${field}" stroke="${o.g ? "#9c7a12" : "#2f3a1f"}" stroke-width="1.5"/>`;
-  if (o.g) s += `<path d="M8 112 ${Array.from({ length: 11 }, (_, i) => `L${i % 2 ? 42 : 8} ${104 - i * 7.5}`).join(" ")}" stroke="#b8901c" stroke-width="1.5" fill="none"/>`;
-  if (o.p === 1) s += `<rect x="23" y="26" width="4" height="92" fill="#c92a2a"/>`;
-  if (o.p === 2) s += `<rect x="14" y="26" width="4" height="92" fill="#c92a2a"/><rect x="32" y="26" width="4" height="92" fill="#c92a2a"/>`;
-  for (const [y, h] of o.l || []) s += `<rect x="3" y="${92 - y - h}" width="44" height="${h}" fill="${gold}"/>`;
-  if (o.lv) s += `<rect x="18" y="20" width="14" height="98" fill="${gold}"/>`;
-  if (o.e) s += o.m ? `<path d="M19 36 l6 -8 l6 8 l-3 8 h-6z" fill="#c92a2a" stroke="#8a6d1d" stroke-width=".8"/>` : `<circle cx="25" cy="38" r="7" fill="#c92a2a" stroke="#8a6d1d"/>`;
-  for (const [x, y, r] of o.s || []) s += star(x, y, r, o.g ? "#e9ecef" : "#f2c94c");
-  s += `<circle cx="25" cy="18" r="4" fill="${o.g ? "#b8901c" : "#c5a53a"}" stroke="#6b5413"/></svg>`;
-  return s;
+  const rim = o.g ? "#c92a2a" : "#374121", gold = "#f4ce58";
+  let s = '<svg aria-hidden="true" viewBox="0 0 50 120" width="50" height="120"><path d="M3 118V15L14 5H36L47 15V118Z" fill="#4f5d36" stroke="'+rim+'" stroke-width="2"/>';
+  if (o.g) for (let y=27;y<116;y+=6) s += '<path d="M5 '+y+'l20 -4 20 4" stroke="#788059" fill="none" stroke-width="1.6"/>';
+  for (const x of o.p===2 ? [14,36] : o.p===1 ? [25] : [])
+    s += '<rect x="'+(x-1.6)+'" y="6" width="3.2" height="111" fill="#d92a35"/>';
+  for (const [y,h] of o.l || []) s += '<rect x="3" y="'+(82-y-h)+'" width="44" height="'+h+'" fill="'+gold+'"/>';
+  if (o.lv) s += '<path d="M14.5 6H35.5V117H14.5Z" fill="'+gold+'"/>';
+  if (o.e && o.m) {
+    // The eagle is deliberately schematic at this scale.
+    s += '<g fill="'+gold+'" stroke="#8a6d1d" stroke-width=".4"><path d="M22 48L19 42H14L18 38L23 40L25 44L27 40L32 38L36 42H31L28 48L39 42L41 40L40 52L35 50L37 56L30 53L32 59L27 56L30 63H20L23 56L18 59L20 53L13 56L15 50L10 52L9 40L11 42Z"/><path d="M14 37L13 33L17 35L19 32L21 35L24 33L22 37ZM28 37L26 33L29 35L31 32L33 35L37 33L36 37ZM22 32L20 27L23 29L25 25L27 29L30 27L28 32Z"/></g>';
+  } else if (o.e) {
+    s += '<path d="M21 30a13 13 0 1 0 8 0" fill="none" stroke="'+gold+'" stroke-width="3" stroke-dasharray="3 1"/>' + star(25,42,10,"#f03e3e");
+  }
+  for(const [x,y,r] of o.s || []) s += star(x,y,r,gold);
+  return s + '<circle cx="25" cy="15" r="4" fill="#c5a53a" stroke="#6b5413"/></svg>';
 };
 SP.W.ranks = function (o) {
-  const box = SP.wbox(o.title || "Воинские звания и погоны ВС РФ · наведи или нажми на погон");
-  const info = el("div", { class: "winfo", html: "Нажми на погон — появится описание знаков различия." });
-  for (const [group, list] of SP.RANKS) {
-    box.append(el("div", { class: "rk-group", text: group }), el("div", { class: "rk-row" }, list.map(([name, d, opt]) =>
-      el("button", { class: "rk", title: name + ": " + d, onclick: e => { $$(".rk", box).forEach(b => b.classList.remove("sel")); e.currentTarget.classList.add("sel"); info.innerHTML = `<b>${name}</b> — ${d}.`; } },
-        el("span", { class: "rk-b", html: SP.boardSvg(opt) }), el("span", { class: "rk-n", text: name })))));
-  }
-  box.append(info, el("p", { class: "whint", text: "Схема знаков различия сухопутных войск по Указу Президента РФ № 531 от 08.05.2005 «О военной форме одежды, знаках различия военнослужащих…» (с изменениями; данные на 2024 год). Звёзды и лычки — на погонах повседневной и парадной формы; на полевой форме — погон цвета ткани." }));
+  const en = SP.courseText.english;
+  const box = SP.wbox(o.title || (en ? "Russian military ranks · select a shoulder board" : "Войсковые звания ВС РФ · выбери погон"));
+  box.setAttribute("translate","no");
+  const info = el("div", { class:"winfo", role:"status", text:en ? "Select a shoulder board to see what the insignia mean." : "Нажми на погон, чтобы прочитать описание знаков различия." });
+  SP.RANKS.forEach(([group,list],i)=>{
+    const labels = en ? SP.RANKS_EN[i] : [group,list];
+    const row = el("div", { class:"rk-row" });
+    list.forEach(([, , opt], j)=>{
+      const [name,desc] = labels[1][j];
+      const button = el("button", { class:"rk", type:"button", title:name+" — "+desc, onclick:()=>{
+        for (const b of box.querySelectorAll(".rk")) {
+          b.classList.toggle("sel",b===button);
+          b.setAttribute("aria-pressed",String(b===button));
+        }
+        info.replaceChildren(el("b",{text:name}), " — "+desc+".");
+      } }, el("span",{class:"rk-b",html:SP.boardSvg(opt)}), el("span",{class:"rk-n",text:name}));
+      button.setAttribute("aria-pressed","false");
+      row.append(button);
+    });
+    box.append(el("div",{class:"rk-group",text:labels[0]}),row);
+  });
+  box.append(info,el("p",{ class:"whint", text:en
+    ? "Simplified shoulder boards for comparison. Markings, colours and proportions vary by uniform. The English names describe Russian ranks. See Presidential Decree 293 of 11 March 2010 and Defence Ministry Order 525 of 9 October 2020, section V, tables 1 and 2."
+    : "Учебная схема для сравнения. Просветы — цветные продольные полосы на офицерских погонах. Цвета, размеры и эмблемы показаны условно. Внешний вид зависит от формы одежды. См. Указ Президента РФ № 293 от 11.03.2010 и приказ Министра обороны РФ № 525 от 09.10.2020, раздел V, таблицы 1 и 2." }));
   return box;
 };
 SP.patch("obzh", "defense", l => {
   const i = l.blocks.findIndex(b => b.b === "tabs");
   l.blocks.splice(i < 0 ? l.blocks.length : i, 0,
-    P("Каждый военнослужащий имеет **воинское звание**. Оно показано на **погонах**: у солдат и сержантов — лычки, у прапорщиков — звёздочки без просветов, у офицеров — звёзды и **просветы** (продольные полосы), у генералов — золотое зигзагообразное шитьё."),
+    P("Воинское звание и должность — разные понятия. Знаки различия на погонах могут включать звёзды и полосы. У разных составов и видов формы они выглядят по-разному. Сравни войсковые и корабельные звания по строкам таблицы."),
     W("ranks", {}),
     T(["Войсковые звания", "Корабельные звания (ВМФ)"], [["рядовой", "матрос"], ["ефрейтор", "старший матрос"], ["младший сержант", "старшина 2-й статьи"], ["сержант", "старшина 1-й статьи"], ["старший сержант", "главный старшина"], ["старшина", "главный корабельный старшина"], ["прапорщик / старший прапорщик", "мичман / старший мичман"], ["лейтенанты", "те же: младший лейтенант, лейтенант, старший лейтенант"], ["капитан", "капитан-лейтенант"], ["майор", "капитан 3-го ранга"], ["подполковник", "капитан 2-го ранга"], ["полковник", "капитан 1-го ранга"], ["генерал-майор", "контр-адмирал"], ["генерал-лейтенант", "вице-адмирал"], ["генерал-полковник", "адмирал"], ["генерал армии", "адмирал флота"], ["Маршал Российской Федерации", "—"]]));
   l.tasks.push({ type: "order", q: "Расставь офицерские звания от младшего к старшему.", items: ["лейтенант", "капитан", "майор", "полковник", "генерал-майор"] },

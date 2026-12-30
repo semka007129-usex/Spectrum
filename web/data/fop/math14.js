@@ -497,7 +497,7 @@ SP.gen("math14", ["even-odd"], () => { const n = R(10, 99); return choice(genera
 SP.gen("math14", ["roman"], () => { const n = R(1, 39); return num(generatedPrompt("Write the Roman numeral {0} using Arabic numerals.")`Запиши арабскими цифрами римское число ${SP.toRoman(n)}.`, n); });
 SP.gen("math14", ["make10"], () => { const a = R(5, 9), b = R(11 - a, 9); return num(generatedPrompt("Make a ten to calculate {0} + {1}.")`Вычисли с переходом через десяток: ${a} + ${b}`, a + b); });
 SP.gen("math14", ["add-props", "mental"], () => { const a = R(2, 9) * 10 - R(1, 4), b = R(11, 49), c = Math.ceil(a / 10) * 10 - a; return num(generatedPrompt("Use a convenient method to calculate {0} + {1} + {2}.")`Вычисли удобным способом: ${a} + ${b} + ${c}`, a + b + c); });
-SP.gen("math14", ["mental"], () => { const a = R(12, 48) * 2; return num(generatedPrompt("Calculate mentally: {0} × 5.")`Вычисли в уме: ${a} × 5`, a * 5); });
+SP.gen("math14", ["mult-props", "extra-table"], () => { const a = R(12, 48) * 2; return num(generatedPrompt("Calculate mentally: {0} × 5.")`Вычисли в уме: ${a} × 5`, a * 5); });
 SP.gen("math14", ["mult10"], () => { const a = R(2, 99), k = pick([10, 100, 1000]); return num(generatedPrompt("Calculate: {0} × {1}")`Вычисли: ${a} × ${k}`, a * k); });
 SP.gen("math14", ["mult10"], () => { const a = R(2, 9), b = R(2, 9); return num(generatedPrompt("Calculate: {0} × {1}")`Вычисли: ${a * 10} × ${b}`, a * b * 10); });
 SP.gen("math14", ["extra-table"], () => { const a = R(12, 39), b = R(2, 5); return num(generatedPrompt("Calculate: {0} × {1}")`Вычисли: ${a} × ${b}`, a * b); });

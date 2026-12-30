@@ -31,10 +31,11 @@ SP.profile = function () {
   const u = SP.store.data.user, tp = SP.combinedProgress();
   const body = el("div", { class: "prof" },
     el("div", { class: "prof-head" }, el("div", { class: "prof-ava", translate: "no", text: [...(u.name || "?")][0].toUpperCase() }),
-      el("div", null, el("b", { text: u.name || "Гость", translate: u.name ? "no" : "yes" }), el("small", { text: `Пройдено без ошибок: ${tp.done} из ${tp.total} уроков` }))),
+      el("div", null, el("b", { text: u.name || "Гость", translate: u.name ? "no" : "yes" }), el("small", { translate: "no", text: SP.courseText.english
+        ? `Completed ${tp.done} of ${tp.total} lessons and activities` : `Пройдено ${tp.done} из ${tp.total} уроков и работ` }))),
     el("div", { class: "prof-list" },
       el("button", { class: "prof-item", onclick: () => { close(); SP.askName(false); } }, SP.icon("user"), el("div", null, el("b", { text: "Изменить имя" }), el("small", { text: "как к тебе обращаться" }))),
-      el("button", { class: "prof-item", onclick: () => { close(); SP.app.go("progress"); } }, SP.icon("check"), el("div", null, el("b", { text: "Прогресс" }), el("small", { text: "все пройденные уроки по всем предметам" }))),
+      el("button", { class: "prof-item", onclick: () => { close(); SP.app.go("progress"); } }, SP.icon("check"), el("div", null, el("b", { text: "Прогресс" }), el("small", { translate: "no", text: SP.courseText.english ? "results by subject" : "результаты по всем предметам" }))),
       el("button", { class: "prof-item", translate: "no", onclick: () => { close(); SP.replayTours(); } },
         SP.icon("replay"), el("div", null, el("b", { text: SP.courseText.english ? "Tours with Innokenty" : "Экскурсии с Иннокентием" }),
           el("small", { text: SP.courseText.english ? "replay an introduction" : "ещё раз познакомиться с разделом" }))),
@@ -95,7 +96,7 @@ SP.pages.progress = function (params = {}) {
         el("span", { class: "ps", text: l.section }),
         el("span", { class: "sc", text: r.max ? `${r.score}/${r.max}` : "" }),
         el("span", { class: "dt", text: r.date ? new Date(r.date).toLocaleDateString(SP.i18n.locale) : "" }));
-    }) : el("p", { class: "whint", text: "Пока ни одного пройденного урока." }));
+    }) : el("p", { class: "whint", translate: "no", text: SP.courseText.english ? "No results yet." : "Результатов пока нет." }));
     const card = el("div", { class: "card prog-card" + (done.length ? "" : " empty") },
       el("button", { class: "prog-top", onclick: () => card.classList.toggle("open") },
         SP.subjectIcon(s.icon, s.color, "ico-s"),
@@ -115,8 +116,8 @@ SP.pages.progress = function (params = {}) {
           params.higher = !!i; SP.app.render();
         } }))),
       el("div", { class: "prog-sum" },
-        el("div", null, el("b", { text: tp.done }), el("small", { text: "без ошибок" })),
-        el("div", { class: "bad" }, el("b", { text: fail }), el("small", { text: "с ошибками" })),
+        el("div", null, el("b", { text: tp.done }), el("small", { translate: "no", text: SP.courseText.english ? "completed" : "пройдено" })),
+        el("div", { class: "bad" }, el("b", { text: fail }), el("small", { translate: "no", text: SP.courseText.english ? "needs review" : "стоит повторить" })),
         el("div", null, el("b", { text: tp.total - tp.done - fail }), el("small", { text: "ещё впереди" })),
         el("div", null, el("b", { text: Math.round(tp.done / tp.total * 100) + "%" }), el("small", { text: higher ? SP.higher.tr("Высшего курса", "of higher education") : "Базового курса" }))),
       higher && !subjects.length && el("p", { class: "whint", text: SP.higher.tr("Здесь появятся предметы с результатами заданий.", "Subjects will appear here after you complete exercises.") }),
@@ -139,7 +140,7 @@ SP.statsChip = function () {
     el("i", { style: { background: c.color } }), el("span", { text: c.t }),
     el("b", { text: c.soon ? "скоро" : `${c.done} / ${c.total}` }),
     el("div", { class: "sd-bar" }, el("div", { style: { width: c.total ? c.done / c.total * 100 + "%" : "0", background: c.color } })))));
-  const chip = el("button", { class: "chip", "data-chip": "stats", title: "Уроков пройдено без ошибок · нажми, чтобы увидеть статистику по курсам" },
+  const chip = el("button", { class: "chip", "data-chip": "stats", title: SP.courseText.english ? "Completed lessons and activities · View progress by course" : "Пройденные уроки и работы · нажми, чтобы увидеть статистику по курсам" },
     SP.icon("check"), `${tp.done} / ${tp.total}`, el("span", { class: "chev", text: "▾" }));
   return SP.menuDropdown("stats", chip, panel);
 };

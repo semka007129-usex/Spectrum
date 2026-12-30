@@ -43,7 +43,7 @@ SP.higher.introQuiz(`
 84.4|0|Одного неподтверждённого предложения достаточно, чтобы доказать взаимное согласие.|One unconfirmed proposal establishes mutual consent.
 85.1|0|Для признания деяния преступлением вина не имеет значения.|Culpability is irrelevant to whether an act is a crime.
 85.2|1|При косвенном умысле возможно безразличное отношение к предвидимым последствиям.|Indirect intent can involve indifference to foreseen consequences.
-85.3|1|При легкомыслии лицо предвидит возможность вреда.|With recklessness in this example the person foresees possible harm.
+85.3|1|При легкомыслии по статье 26 УК РФ лицо предвидит возможность общественно опасных последствий.|Under Article 26 of the Russian Criminal Code, a person acting with recklessness foresees possible harmful consequences.
 85.4|0|Одного замысла уже достаточно для покушения.|An idea alone amounts to an attempt.
 86.1|1|Правонарушение может выражаться в бездействии.|An offence may take the form of an omission.
 86.2|0|Само начало производства окончательно устанавливает вину.|Starting proceedings alone establishes guilt conclusively.
@@ -67,7 +67,7 @@ SP.higher.introQuiz(`
 90.4|0|Предсердия направляют кровь прямо в крупные артерии.|Atria send blood directly into large arteries.
 91.1|1|Рецептор обнаруживает изменение регулируемой величины.|A receptor detects a change in the regulated variable.
 91.2|0|Парциальное давление отдельного газа всегда равно полному давлению смеси разных газов.|The partial pressure of one gas always equals total pressure in a mixture of different gases.
-91.3|0|Для минутного объёма сердца в этой модели складывают выходы обоих желудочков.|In this model cardiac output adds the outputs of both ventricles.
+91.3|0|У взрослого человека с нормальным последовательным соединением кругов кровообращения для расчёта минутного объёма сердца нужно сложить выбросы обоих желудочков.|In an adult with the normal systemic and pulmonary circuits in series, cardiac output is calculated by adding the outputs of the two ventricles.
 91.4|1|Один медиатор может вызывать разные ответы в клетках с разными рецепторами.|One transmitter may elicit different responses in cells with different receptors.
 92.1|1|Форма видимого профиля трубки зависит от направления среза.|The profile of a tube depends on section orientation.
 92.2|0|Полярность эпителия означает полную одинаковость его апикальной и базальной сторон.|Epithelial polarity means the apical and basal sides are identical.
@@ -171,7 +171,7 @@ SP.higher.introQuiz(`
 19.4|0|Один беккерель соответствует одному распаду в минуту в среднем.|One becquerel corresponds to one decay per minute on average.
 20.1|0|При удвоении годичного параллакса вычисленное по нему расстояние до звезды удваивается.|Doubling annual parallax doubles the stellar distance inferred from it.
 20.2|1|Одинаковый видимый блеск может наблюдаться у звёзд разной светимости на разных расстояниях.|Stars of different luminosities at different distances can have the same apparent brightness.
-20.3|1|Произведение длины волны максимума спектра чёрного тела по длине волны на абсолютную температуру постоянно.|For a blackbody the peak wavelength of the wavelength spectrum times absolute temperature is constant.
+20.3|1|У чёрного тела произведение абсолютной температуры на длину волны максимума спектра, заданного на единицу длины волны, постоянно.|For a blackbody, the peak wavelength multiplied by the absolute temperature is constant when the spectrum is expressed per unit wavelength.
 20.4|0|Если лабораторная линия 500 нм наблюдается при 490 нм, смещение z положительно.|If a laboratory line at 500 nm appears at 490 nm, its shift z is positive.
 21.1|0|Ациклический алкан с четырьмя атомами углерода имеет формулу C₄H₈.|An acyclic alkane with four carbons has the formula C₄H₈.
 21.2|1|Один только поворот рисунка молекулы сохраняет порядок соединения атомов.|Simply rotating a molecular drawing preserves atom connectivity.
@@ -381,13 +381,13 @@ SP.higher.introQuiz(`
 41.2|1|При неизменных длинах звеньев изменение угла между ними может изменить вылет манипулятора.|Changing the angle between fixed-length links can change a robot arm’s reach.
 41.3|1|На идеальной дифференциальной платформе равные линейные скорости колёс вперёд без скольжения дают прямолинейное движение.|An ideal differential platform travels straight when both wheels move forward at equal linear speeds without slip.
 41.4|0|При проскальзывании колеса число оборотов всегда точно определяет пройденный путь по длине окружности.|With wheel slip the revolution count and circumference always give the exact distance travelled.
-42.1|1|При масштабе 1 к 4 отрезок длиной 5 см на чертеже соответствует 20 см на детали.|At a scale of 1 to 4, a 5 cm drawing length represents 20 cm on the part.
+42.1|1|При масштабе 1:4 отрезок длиной 5 см на чертеже соответствует 20 см на детали, если нет обрыва и проекционного укорочения.|At 1:4 a 5 cm line on the drawing represents 20 cm on the part if there is no break or foreshortening.
 42.2|0|На виде прямоугольной коробки сверху видны её ширина и высота вместо ширины и глубины.|The top view of a rectangular box shows width and height instead of width and depth.
-42.3|1|Запись Ø20 мм соответствует радиусу 10 мм.|The notation Ø20 mm corresponds to a radius of 10 mm.
+42.3|1|Если размеры чертежа даны в миллиметрах, Ø20 соответствует радиусу 10 мм.|On a drawing dimensioned in millimetres, Ø20 corresponds to a radius of 10 mm.
 42.4|0|Разрез требует физически распилить изображаемую деталь перед построением чертежа.|A sectional drawing requires physically cutting the part before drawing it.
 43.1|1|У прямоугольной проекции точки на плоскость XY координата z равна нулю.|The orthogonal projection of a point onto the XY plane has z equal to zero.
 43.2|0|Прямоугольная проекция наклонного отрезка длиннее самого отрезка.|The orthogonal projection of an oblique segment is longer than the segment.
-43.3|0|Для проекции 6 см и перепада высот 8 см длина наклонного отрезка равна 14 см.|For a 6 cm horizontal projection and an 8 cm rise the inclined segment is 14 cm long.
+43.3|0|Если длина горизонтальной проекции равна 6 см, а перепад высот 8 см, длина наклонного отрезка равна 14 см.|For a 6 cm horizontal projection and an 8 cm rise the inclined segment is 14 cm long.
 43.4|1|Разные точки могут лежать на одной проецирующей прямой и иметь одну и ту же проекцию.|Distinct points on a single projecting line can have the same projection.
 44.1|0|При заданной силе растяжения удвоение площади сечения удваивает среднее нормальное напряжение.|At fixed tensile force doubling the cross-sectional area doubles average normal stress.
 44.2|1|При одинаковом абсолютном удлинении у вдвое более длинного исходного стержня относительное удлинение вдвое меньше.|For equal extensions a bar with twice the initial length has half the strain.
@@ -427,7 +427,7 @@ SP.higher.introQuiz(`
 52.4|1|У серии одинаковых измеренных значений размах равен нулю.|A series of identical measured values has zero range.
 53.1|1|Если измеренное значение совпало с заданием, ошибка регулирования равна нулю.|If the measured value equals the setpoint, control error is zero.
 53.2|0|В замкнутой системе с обратной связью измеренный выход никогда не влияет на команду.|In a closed feedback loop the measured output never affects the command.
-53.3|0|В пропорциональном регуляторе без ограничения удвоение ошибки при прежнем ненулевом усилении всегда сохраняет прежнюю ненулевую добавку.|For an unsaturated proportional controller at fixed nonzero gain, doubling the error always leaves a nonzero correction unchanged.
+53.3|0|У П-регулятора без ограничений при неизменном усилении удвоение ненулевой ошибки оставляет ненулевую пропорциональную добавку без изменения.|For a proportional controller without output limits, doubling a nonzero error at fixed gain leaves the nonzero proportional term unchanged.
 53.4|1|При скачке от нуля к положительному установившемуся значению процент превышения относят к установившемуся значению.|For a step from zero to a positive final value, percentage overshoot uses the final value as its reference.
 54.1|0|Для оценки риска достаточно знать только вероятность события независимо от тяжести последствий.|Event likelihood alone determines risk regardless of consequence severity.
 54.2|0|При выборе защиты возможность устранить источник опасности рассматривают последней.|Eliminating the hazard is the last option considered when selecting protective measures.
@@ -435,6 +435,6 @@ SP.higher.introQuiz(`
 54.4|1|При пожаре для эвакуации нельзя пользоваться обычным пассажирским лифтом.|An ordinary passenger lift must not be used to evacuate during a fire.
 103.1|0|Трёх бит достаточно для десяти разных символов в двоичном коде фиксированной длины.|Three bits suffice for ten distinct symbols in a fixed-length binary code.
 103.2|1|Один кибибайт содержит на 24 байта больше, чем один десятичный килобайт.|One kibibyte contains 24 bytes more than one decimal kilobyte.
-103.3|1|При одинаковом числе пикселей переход с 8 на 24 бита на пиксель утраивает объём несжатого растра без служебных данных.|At the same pixel count changing from 8 to 24 bits per pixel triples raw raster size without overhead.
+103.3|1|Если сохранять только плотно упакованные несжатые пиксели, переход с 8 на 24 бита на пиксель при том же числе пикселей утраивает объём данных.|At the same pixel count, increasing storage from 8 to 24 bits per pixel triples the size of the packed, uncompressed pixel data alone.
 103.4|0|В UTF-8 каждая скалярная величина Unicode занимает ровно два байта.|In UTF-8 every Unicode scalar value occupies exactly two bytes.
 `);

@@ -103,7 +103,13 @@
         box(i,x(i),188,Math.min(step-16,300),90);
       }
     } else if(f.type==="cycle"){
-      const points=rows.map((r,i)=>[370+257*Math.sin(2*Math.PI*i/n),166-117*Math.cos(2*Math.PI*i/n)]);
+      // Multiplication by i starts on the positive real axis and turns anticlockwise.
+      const positiveRotation=f.key==="12.6" || f.key==="12.11";
+      const points=rows.map((r,i)=>{
+        const angle=2*Math.PI*i/n;
+        return positiveRotation ? [370+257*Math.cos(angle),166-117*Math.sin(angle)]
+          : [370+257*Math.sin(angle),166-117*Math.cos(angle)];
+      });
       points.forEach(([x,y],i)=>{
         const [u,v]=points[(i+1)%n], dx=u-x, dy=v-y;
         const k=1/Math.max(Math.abs(dx)/98,Math.abs(dy)/47);
@@ -126,6 +132,13 @@
     const rows=details(f), type=f.type;
     const distinct = rows.filter((x,i)=>rows.findIndex(y=>y.answer===x.answer)===i);
     if(type==="bars") {
+      const problem=SP.higher.barQuestions?.[f.key];
+      if(problem){
+        const [missing,value,expression,ru,en]=problem;
+        const answer=format(value);
+        const working=tr(expression.replace(/, /g,"; ").replace(/\./g,","),expression);
+        return {type:"input",q:tr(ru,en),answer:[answer],reason:working+" = "+answer,figure:f,missing};
+      }
       const max = Math.max(...rows.map(x=>x.value));
       const min = Math.min(...rows.map(x=>x.value));
       return {type:"input",q:tr("По диаграмме найди разность наибольшего и наименьшего значений.","Use the chart to find the difference between the largest and smallest values."),
@@ -201,7 +214,10 @@
       note.replaceChildren(el("div",{class:"u-delta"},a,"−",b,delta)); update();
     }
     function quiz(){
-      const i=step++%rows.length;
+      // Two different inputs can deliberately give the same output, e.g.
+      // orthogonal projection. The reverse question then has two answers.
+      const manyToOne=f.type==="pair" && rows[1].answer===rows[3].answer;
+      const i=manyToOne ? 1+2*(step++%2) : step++%rows.length;
       canvas.replaceChildren(diagram(f,i));
       note.textContent=tr("Что было на месте вопросительного знака?","What was under the question mark?");
       const options=new Set(rows.map(r=>r.answer));

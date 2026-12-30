@@ -13,7 +13,7 @@ SP.higher.addFigures(`
 82.6|flow|Процедура/Procedure|Сравнение с законом/Compare with law|Оценка легальности/Assess legality
 82.8|pair|Совещательный голос/Advisory role|Рекомендация/Recommendation|Решающий голос/Deciding role|Решение/Decision
 82.9|fork|Органы государства/State bodies|Министерство/Ministry|Суд/Court
-82.10|pair|Монарх/Monarch|Глава государства/Head of state|Кабинет/Cabinet|Отвечает парламенту/Answers to parliament
+82.10|pair|Монарх/Monarch|Глава государства/Head of state|Кабинет/Cabinet|В парламентской монархии отвечает перед парламентом/In a parliamentary monarchy, accountable to parliament
 82.13|flow|Бюджет/Budget|Школьная сеть/School network|Образование/Education
 82.16|flow|Повторение/Repetition|Признание правом/Legal recognition|Правовой обычай/Legal custom
 82.17|fork|Проверка прецедента/Checking a precedent|Сходство фактов/Similar facts|Уровень суда/Court level
@@ -35,7 +35,7 @@ SP.higher.addFigures(`
 84.13|pair|Инструмент/Instrument|Главная вещь/Principal item|Футляр/Case|Принадлежность/Accessory
 84.16|fork|Электронная форма/Electronic form|Фиксация содержания/Recorded content|Установление лица/Identification
 84.19|pair|Оспоримая/Voidable|По решению суда/Court ruling|Ничтожная/Void|В силу закона/By operation of law
-84.21|fork|Существенные условия/Essential terms|Предмет/Subject matter|По закону/Required by law|По требованию стороны/At a party’s request
+84.21|fork|Существенные условия/Essential terms|Предмет/Subject matter|По закону или иному акту/By statute or other legal act|По требованию стороны/At a party’s request
 84.24|bars|Заказано/Ordered=20|Получено/Received=18|Недостаёт/Shortfall=2
 84.25|flow|База 500/Base 500|Один процент/One percent|Сумма 5/Amount 5
 84.28|bars|Цена/Price=70|Задаток/Earnest money=10|Остаток/Balance=60
@@ -58,7 +58,7 @@ SP.higher.addFigures(`
 86.15|fork|Права участника/Procedural rights|Доступ к делу/File access|Объяснения/Explanations|Доказательства/Evidence|Ходатайства/Motions
 86.22|flow|Отметка часов/Time stamp|Проверка отклонения/Check clock offset|Уточнение времени/Corrected time
 86.26|flow|Просьба/Request|Рассмотрение/Consideration|Решение/Decision
-86.27|fork|Постановление/Decision|Наказание/Penalty|Прекращение/Dismissal
+86.27|fork|Одно дело/One case|Наказание/Penalty|Прекращение/Discontinuance
 86.28|pair|Оценка доказательств/Evidence assessment|Обоснование/Reasons|Прекращение дела/Dismissal|Результат/Outcome
 87.8|fork|Переговоры/Negotiations|Работники/Employees|Работодатели/Employers
 87.10|pair|Организация и город/Employer and town|Место работы/Place of work|Стол/Desk|Рабочее место/Workstation
@@ -69,7 +69,7 @@ SP.higher.addFigures(`
 87.21|bars|Присутствие/On site=9|Перерыв/Break=1|Работа/Work=8
 87.22|bars|Оклад/Salary=40|Премия/Bonus=5|Начислено/Total=45
 87.27|fork|Проступок/Misconduct|Обязанность/Duty|Нарушение/Breach|Вина/Fault
-87.28|fork|Статья 192/Article 192|Замечание/Warning|Выговор/Reprimand|Увольнение по основанию/Lawful dismissal
+87.28|fork|Статья 192/Article 192|Замечание/Formal remark|Выговор/Reprimand|Увольнение по основанию/Dismissal on specified grounds
 88.6|fork|Статья 38/Article 38|Договоры/Treaties|Обычай/Custom|Общие принципы/General principles|Вспомогательные средства/Subsidiary means
 88.8|pair|Государство А/State A|Делегация А/Delegation A|Государство Б/State B|Делегация Б/Delegation B
 88.11|flow|Подписание/Signature|Если это требуется/Where required|Ратификация/Ratification
@@ -80,13 +80,13 @@ SP.higher.addFigures(`
 88.26|flow|Комиссия/Commission|Предложение/Proposal|Рассмотрение сторонами/Parties consider
 88.27|flow|Согласие сторон/Consent|Мандат арбитров/Mandate|Решение/Award
 88.29|fork|Пределы обязательности/Binding limits|Стороны/Parties|Данное дело/Particular case
-89.8|fork|Проверка видимости/Visibility check|Высота стены/Wall height|Уровень наблюдения/Eye level
+89.8|fork|Проверка видимости/Visibility check|Высота стены/Wall height|Линия взгляда до цели/Sight line to target
 89.10|pair|Первая папка/First folder|A1|Вторая папка/Second folder|A2
 89.12|pair|100 px|20 mm|35 px|7 mm
 89.16|fork|Сопоставимость/Comparability|Освещение/Lighting|Масштаб/Scale|Регистрация/Recording
 89.18|bars|Цвет/Colour=40|Метка/Label=3
 89.21|flow|200 разных пар/200 unrelated pairs|4 ложные связи/4 false links|2 %
-89.22|flow|80 связанных пар/80 related pairs|6 пропусков/6 missed|7.5 %
+89.22|flow|80 связанных пар/80 related pairs|6 пропусков/6 missed|7,5 %/7.5 %
 89.23|bars|Определённые/Conclusive=51|Без вывода/Inconclusive=9
 89.25|pair|Длина/Length|План/Plan|Ширина/Width|Измерение/Measurement
 89.27|flow|Две оценки/Two assessments|Сверка/Comparison|Разбор различий/Review differences
@@ -144,7 +144,7 @@ SP.higher.addFigures(`
 95.7|flow|Дефицит энергии/Energy shortage|Нарушение работы насоса/Pump failure|Накопление воды/Water retention
 95.10|flow|Работа мышцы/Muscle activity|Расширение артериол/Arterioles dilate|Рост притока/More inflow
 95.11|flow|Приток прежний/Inflow unchanged|Отток снижен/Reduced outflow|Накопление крови/Blood pooling
-95.12|bars|Поступило/Inflow=9|Удалено/Outflow=7|Прирост/Increase=2
+95.12|bars|Поступило/Inflow=9|Удалено/Outflow=7
 95.14|fork|Повреждение зависит от/Injury depends on|Длительность/Duration|Тип ткани/Tissue type|Обходной кровоток/Collateral flow
 95.16|fork|Триада Вирхова/Virchow’s triad|Эндотелий/Endothelium|Кровоток/Blood flow|Свёртываемость/Coagulability
 95.17|flow|Источник A/Source A|Перенос/Transport|Препятствие B/Blockage B
@@ -161,12 +161,12 @@ SP.higher.addFigures(`
 96.26|fork|Фенотип/Phenotype|Генотип/Genotype|Среда/Environment
 96.27|fork|Aa × aa|Aa • 50 %|aa • 50 %
 100.5|flow|1500 м·с⁻¹/1500 m·s⁻¹|3 МГц/3 MHz|0,5 мм/0.5 mm
-100.8|flow|3 × 0.4 mm|Импульс 1,2 мм/Pulse 1.2 mm|Разрешение 0,6 мм/Resolution 0.6 mm
+100.8|flow|3 × 0,4 мм/3 × 0.4 mm|Импульс 1,2 мм/Pulse 1.2 mm|Разрешение 0,6 мм/Resolution 0.6 mm
 100.12|bars|Старт/Start=0|1 T1=126|Равновесие/Equilibrium=200
 100.13|bars|Старт/Start=100|1 T2=37
 100.17|bars|Материал A/Material A=0|Среднее/Mean=50|Материал B/Material B=100
-100.20|flow|25 Bq|8 s|200 превращений/200 transformations
-100.21|bars|0 h=80|2 h=40|4 h=20|6 h=10
+100.20|flow|25 Бк/25 Bq|8 с/8 s|200 превращений/200 transformations
+100.21|bars|0 ч/0 h=80|2 ч/2 h=40|4 ч/4 h=20|6 ч/6 h=10
 100.22|bars|Попало/Incident=1000|Учтено/Detected=720|Пропущено/Missed=280
 100.23|bars|Всего за секунду/Total per second=24|Фон за секунду/Background per second=4|Источник за секунду/Net per second=20
 100.24|pair|Среднее 400/Mean 400|σ = 20|Среднее 1600/Mean 1600|σ = 40
@@ -186,7 +186,7 @@ SP.higher.addFigures(`
 2.10|fork|(uv)′|u′v|uv′
 2.12|flow|x|5x|sin(5x)
 2.15|flow|a = 2|f(2) = 3, f′(2) = 4|y = 3 + 4(x − 2)
-2.16|pair|dx = 0.1, f′ = 2|df = 0.2|dx = 0.1, f′ = −2|df = −0.2
+2.16|pair|dx = 0,1, f′ = 2/dx = 0.1, f′ = 2|df = 0,2/df = 0.2|dx = 0,1, f′ = −2/dx = 0.1, f′ = −2|df = −0,2/df = −0.2
 2.20|pair|3x²|x³ + C|cos x|sin x + C
 2.24|flow|Верхняя граница R/Upper bound R|2 − 1 ÷ R|R → ∞|2
 2.27|pair|f′(0) = 3|3x|f″(0) = 10|5x²
@@ -206,10 +206,10 @@ SP.higher.addFigures(`
 4.12|flow|x + y = 7, x − y = 1|2x = 8|x = 4, y = 3
 4.14|flow|3x + 4y − 10 = 0|Норма 5/Norm 5|10 ÷ 5 = 2
 4.15|flow|y² = 12x|4a = 12|F(3, 0)
-4.18|flow|c = 3, a = 5|e = c ÷ a|e = 0.6
+4.18|flow|c = 3, a = 5|e = c ÷ a|e = 0,6/e = 0.6
 4.21|bars|Параллелограмм/Parallelogram=14|Треугольник/Triangle=7
 4.24|fork|(x − 1)² + y² + z² = 36|Центр (1, 0, 0)/Centre (1, 0, 0)|Радиус 6/Radius 6
-4.29|pair|(1, 2, 5)|(1, 2, 0)|(1, 2, −4)|(1, 2, 0)
+4.29|pair|(1, 2, 5) → z = 0|(1, 2, 0)|(1, 2, −4) → z = 0|(1, 2, 0)
 5.6|flow|A = {2, 3}|Убрать 3 и 5/Remove 3 and 5|{2}
 5.8|fork|{a, b} × {1, 2}|(a, 1), (a, 2)|(b, 1), (b, 2)
 5.9|fork|{a, b}|∅|{a}|{b}|{a, b}
@@ -222,8 +222,8 @@ SP.higher.addFigures(`
 5.29|cycle|Остаток 0/Remainder 0|Остаток 1/Remainder 1|Остаток 2/Remainder 2
 6.5|bars|Всего/Total=50|Победы/Wins=8
 6.8|pair|До выбора/Before draw|3 + 2 = 5|После выбора/After draw|2 + 2 = 4
-6.10|fork|Все исходы/All outcomes|H₁ = 0.2|H₂ = 0.5|H₃ = 0.3
-6.11|flow|P(A) = 0.4|P(B при A) = 0.5/P(B given A) = 0.5|P(A ∩ B) = 0.2
+6.10|fork|Все исходы/All outcomes|P(H₁) = 0,2/P(H₁) = 0.2|P(H₂) = 0,5/P(H₂) = 0.5|P(H₃) = 0,3/P(H₃) = 0.3
+6.11|flow|P(A) = 0,4/P(A) = 0.4|P(B ∣ A) = 0,5/P(B ∣ A) = 0.5|P(A ∩ B) = 0,2/P(A ∩ B) = 0.2
 6.14|pair|p = 0.5|1 ∶ 1|p = 0.75|3 ∶ 1
 6.15|bars|X 1=0.1|X 2=0.6|X 3=0.3
 6.20|fork|Испытание/Trial|Успех → 1/Success → 1|Неудача → 0/Failure → 0
@@ -238,7 +238,7 @@ SP.higher.addFigures(`
 7.18|pair|14 → 11|Δ = −3|12 → 16|Δ = 4
 7.19|flow|3|9|15|21
 7.22|bars|n 9, σ 12=4|n 36, σ 12=2|n 144, σ 12=1
-7.28|pair|β = 0.15|1 − β = 0.85|β = 0.3|1 − β = 0.7
+7.28|pair|β = 0,15/β = 0.15|1 − β = 0,85/1 − β = 0.85|β = 0,3/β = 0.3|1 − β = 0,7/1 − β = 0.7
 7.30|flow|Факт 19/Actual 19|Прогноз 23/Predicted 23|Остаток −4/Residual −4
 8.6|fork|y′ = 2x|y = x²|y = x² + 3|y = x² − 5
 8.8|flow|y′ = 3 − y|3 − y = 0|y = 3
@@ -248,7 +248,7 @@ SP.higher.addFigures(`
 8.16|fork|Двойной корень 2/Double root 2|exp(2x)|x exp(2x)
 8.23|flow|y = ax + b|y(0) = 2 → b = 2|y(3) = 8 → a = 2
 8.25|fork|x″ = −4x|x′ = v|v′ = −4x
-8.26|cycle|(1, 0)|(0, 1)|(−1, 0)|(0, −1)
+8.26|cycle|(0, 1)|(1, 0)|(0, −1)|(−1, 0)
 8.28|bars|N 0, K 120, r 1=0|N 30, K 120, r 1=22.5|N 60, K 120, r 1=30|N 90, K 120, r 1=22.5|N 120, K 120, r 1=0
 9.6|flow|A|B|C
 9.7|flow|A → B, 3|B → C, 5|C → D, 4|Итого 12/Total 12
@@ -260,10 +260,10 @@ SP.higher.addFigures(`
 9.23|cycle|A|B|C|D
 9.27|pair|A|B|C|D
 9.29|fork|B|A|C|D
-10.5|flow|12, 11.7|12 − 11.7|0.3
+10.5|flow|12 и 11,7/12 and 11.7|12 − 11,7/12 − 11.7|0,3/0.3
 10.7|pair|Шаг 1/Step 1|Максимум 0,5/Maximum 0.5|Шаг 0,1/Step 0.1|Максимум 0,05/Maximum 0.05
 10.9|bars|h²=1|(h ÷ 2)²=0.25|(h ÷ 4)²=0.0625
-10.11|flow|x₀ = 2|x₁ = 4|x₂ = 5|x₃ = 5.5
+10.11|flow|x₀ = 0|x₁ = 2|x₂ = 8 ÷ 3|x₃ = 26 ÷ 9
 10.14|fork|Остановка/Stopping|Малый шаг/Small step|Малая невязка/Small residual
 10.15|bars|a 4=4|a −7=7|a 2=2
 10.16|flow|3y = 9|y = 3|x = 8 − 3|x = 5
@@ -274,11 +274,11 @@ SP.higher.addFigures(`
 11.8|pair|1 ⊕ 1|0|1 ⊕ 0|1
 11.9|pair|0 ↔ 0|1|1 ↔ 0|0
 11.10|bars|n 1=2|n 2=4|n 3=8|n 4=16
-11.12|fork|P ∧ ¬P|P = 1 → 0|P = 0 → 0
+11.12|fork|P ∧ ¬P|1 ∧ 0 = 0|0 ∧ 1 = 0
 11.16|flow|P ∨ (P ∧ Q)|Поглощение/Absorption|P
 11.18|flow|P → Q|Контрапозиция/Contraposition|¬Q → ¬P
 11.22|flow|A|B|C
-11.25|fork|P(x) ∶ x = 2|P(2) → 1|P(5) → 0
+11.25|fork|P(x) ∶ x = 2|P(2) = 1|P(5) = 0
 11.28|flow|¬∀x P(x)|Смена квантора/Quantifier change|∃x ¬P(x)
 12.5|fork|7 − 3i|Re = 7|Im = −3
 12.6|cycle|1|i|−1|−i
@@ -286,60 +286,60 @@ SP.higher.addFigures(`
 12.10|pair|exp(iπ)|−1|exp(iπ ÷ 2)|i
 12.11|cycle|3|3i|−3|−3i
 12.13|fork|z⁴ = 1|1|i|−1|−i
-12.19|pair|2|0.5|i|−i
+12.19|pair|2|0,5/0.5|i|−i
 12.20|pair|uₓ|vᵧ|uᵧ|−vₓ
 12.25|fork|Расстояние d/Distance d|Меньше R → сходится/Below R → converges|d = R → проверка/d = R → check|Больше R → расходится/Above R → diverges
 12.30|flow|3 + (−1)|Σ Res = 2|2πi · 2 = 4πi
-13.5|flow|x₀ = 7|x₁ = 2|Δx = −5
-13.8|bars|t 1, a 4=2|t 2, a 4=8|t 3, a 4=18
+13.5|flow|x₀ = 7 м/x₀ = 7 m|x₁ = 2 м/x₁ = 2 m|Δx = −5 м/Δx = −5 m
+13.8|bars|Из покоя, 1 с, путь в м/From rest, 1 s, distance in m=2|Из покоя, 2 с, путь в м/From rest, 2 s, distance in m=8|Из покоя, 3 с, путь в м/From rest, 3 s, distance in m=18
 13.10|pair|A → B|9 Н вправо/9 N right|B → A|9 Н влево/9 N left
-13.15|flow|m = 4|vₓ = −3|pₓ = −12
-13.18|bars|v 1, m 2=1|v 2, m 2=4|v 3, m 2=9
+13.15|flow|m = 4 кг/m = 4 kg|vₓ = −3 м·с⁻¹/vₓ = −3 m·s⁻¹|pₓ = −12 кг·м·с⁻¹/pₓ = −12 kg·m·s⁻¹
+13.18|bars|2 кг, 1 м·с⁻¹, Дж/2 kg, 1 m·s⁻¹, J=1|2 кг, 2 м·с⁻¹, Дж/2 kg, 2 m·s⁻¹, J=4|2 кг, 3 м·с⁻¹, Дж/2 kg, 3 m·s⁻¹, J=9
 13.20|flow|24 кг/24 kg|3 м³/3 m³|8 кг на м³/8 kg per m³
 13.22|bars|1 м, кПа/1 m, kPa=10|2 м, кПа/2 m, kPa=20|3 м, кПа/3 m, kPa=30
 13.26|pair|T = 1 с/T = 1 s|1 Гц/1 Hz|T = 0,25 с/T = 0.25 s|4 Гц/4 Hz
-13.27|cycle|Максимум/Maximum|Равновесие вниз/Equilibrium downward|Минимум/Minimum|Равновесие вверх/Equilibrium upward
+13.27|cycle|Максимум/Maximum|Через центр к минимуму/Through centre toward minimum|Минимум/Minimum|Через центр к максимуму/Through centre toward maximum
 13.29|flow|Источник/Source|Стена/Wall|Приёмник у источника/Receiver at source
 14.5|flow|r(t) = (2t, 3)|Производная/Derivative|v = (2, 0)
 14.6|flow|x = 2t, y = t²|t = x ÷ 2|y = x² ÷ 4
-14.9|bars|A=20|B=14|A относительно B/A relative to B=6
+14.9|bars|A вдоль оси, м·с⁻¹/A along the axis, m·s⁻¹=20|B вдоль оси, м·с⁻¹/B along the axis, m·s⁻¹=14
 14.12|pair|r = 0|v = 0|r = R|v = ωR
 14.13|fork|Чистое качение/Pure rolling|Центр v = ωR/Centre v = ωR|Контакт v = 0/Contact v = 0
 14.17|fork|Шарнир/Pin joint|Rₓ|Rᵧ
-14.19|flow|q = 3, L = 4|qL = 12|x = L ÷ 2 = 2
-14.21|flow|m = 2, d = 3|md² = 18|I = I₀ + 18
+14.19|flow|q = 3 кН·м⁻¹, L = 4 м/q = 3 kN·m⁻¹, L = 4 m|qL = 12 кН/qL = 12 kN|x = L ÷ 2 = 2 м/x = L ÷ 2 = 2 m
+14.21|flow|m = 2 кг, d = 3 м/m = 2 kg, d = 3 m|md² = 18 кг·м²/md² = 18 kg·m²|I = I₀ + 18 кг·м²/I = I₀ + 18 kg·m²
 14.23|pair|I|ω|3I|ω ÷ 3
-14.28|flow|T = 7, V = 10|L = T − V|L = −3
-15.5|pair|1 эВ/1 eV|1.602 · 10⁻¹⁹ J|2 эВ/2 eV|3.204 · 10⁻¹⁹ J
+14.28|flow|T = 7 Дж, V = 10 Дж/T = 7 J, V = 10 J|L = T − V|L = −3 Дж/L = −3 J
+15.5|pair|1 эВ/1 eV|1,602 · 10⁻¹⁹ Дж/1.602 · 10⁻¹⁹ J|2 эВ/2 eV|3,204 · 10⁻¹⁹ Дж/3.204 · 10⁻¹⁹ J
 15.7|flow|E₂ = 7 эВ/E₂ = 7 eV|E₁ = 2 эВ/E₁ = 2 eV|ΔE = 5 эВ/ΔE = 5 eV
-15.10|bars|0.6²=0.36|0.8²=0.64|Сумма/Sum=1
+15.10|bars|0,6²/0.6²=0.36|0,8²/0.8²=0.64
 15.14|pair|A + A|2A|A + (−A)|0
 15.17|flow|ψ(0)|Фаза во времени/Time-dependent phase|Та же плотность/Same density
-15.21|bars|n 1=1|n 2=4|n 3=9|n 4=16
+15.21|bars|n = 1, в единицах E₁/n = 1, in units of E₁=1|n = 2, в единицах E₁/n = 2, in units of E₁=4|n = 3, в единицах E₁/n = 3, in units of E₁=9|n = 4, в единицах E₁/n = 4, in units of E₁=16
 15.22|pair|n = 1|0 внутренних узлов/0 internal nodes|n = 3|2 внутренних узла/2 internal nodes
 15.26|fork|n = 3|l = 0, s|l = 1, p|l = 2, d
 15.27|fork|l = 1|m = −1|m = 0|m = 1
 15.28|fork|Измерение спина/Spin measurement|+ℏ ÷ 2|−ℏ ÷ 2
 16.5|fork|Открытая система/Open system|Обмен веществом/Matter exchange|Обмен энергией/Energy exchange
-16.10|flow|n = 1, T = 300 K|R ≈ 8.31|pV ≈ 2493 J
+16.10|flow|n = 1 моль, T = 300 K/n = 1 mol, T = 300 K|R ≈ 8,31/R ≈ 8.31|pV ≈ 2493 Дж/pV ≈ 2493 J
 16.11|pair|200 K|p|400 K|2p
 16.13|bars|Газ A, кПа/Gas A, kPa=30|Газ B, кПа/Gas B, kPa=80|Смесь, кПа/Mixture, kPa=110
 16.16|flow|Горячее тело/Hot body|450 Дж/450 J|Холодное тело/Cold body
-16.18|flow|Q = 0, W = 90 J|ΔU = Q − W|ΔU = −90 J
+16.18|flow|Q = 0, W = 90 Дж/Q = 0, W = 90 J|ΔU = Q − W|ΔU = −90 Дж/ΔU = −90 J
 16.22|cycle|Жидкость/Liquid|Испарение/Evaporation|Пар/Vapour|Конденсация/Condensation
 16.24|fork|Тройная точка/Triple point|Твёрдая фаза/Solid|Жидкость/Liquid|Пар/Vapour
 16.28|flow|600 K, 300 K|1 − 300 ÷ 600|η = 50 %
-16.30|flow|ΔH = 9, TΔS = 12|ΔG = ΔH − TΔS|ΔG = −3
+16.30|flow|ΔH = 9 кДж, TΔS = 12 кДж/ΔH = 9 kJ, TΔS = 12 kJ|ΔG = ΔH − TΔS|ΔG = −3 кДж/ΔG = −3 kJ
 17.5|flow|+5, −2|Перераспределение/Redistribution|Σq = +3
 17.8|pair|6 →, 6 ←|0|6 →, 6 →|12 →
 17.9|flow|+q, −q|Σq = 0|Φ = 0
-17.14|bars|U 1, C 2=1|U 2, C 2=4|U 3, C 2=9
+17.14|bars|1 В, энергия в мкДж/1 V, energy in μJ=1|2 В, энергия в мкДж/2 V, energy in μJ=4|3 В, энергия в мкДж/3 V, energy in μJ=9
 17.17|flow|4 Ом/4 Ω|7 Ом/7 Ω|11 Ом/11 Ω
 17.18|fork|Общее напряжение/Shared voltage|Ветвь 6 Ом/6 Ω branch|Ветвь 3 Ом/3 Ω branch
 17.19|fork|Вход 9 А/Input 9 A|Выход 4 А/Output 4 A|Выход 5 А/Output 5 A
 17.24|pair|θ = 0°|Φ = BS|θ = 90°|Φ = 0
 17.25|pair|Поток вверх растёт/Upward flux rises|Поле вниз/Field downward|Поток вверх убывает/Upward flux falls|Поле вверх/Field upward
-17.30|flow|200 витков, 12 В/200 turns, 12 V|Коэффициент 0,25/Ratio 0.25|50 витков, 3 В/50 turns, 3 V
+17.30|flow|200 витков, 12 В/200 turns, 12 V|N₂ = 0,25N₁/N₂ = 0.25N₁|50 витков, 3 В/50 turns, 3 V
 18.5|flow|Предмет/Object|1,5 м до зеркала/1.5 m to mirror|1,5 м за зеркалом/1.5 m behind mirror|Изображение/Image
 18.6|pair|Зеркало 3°/Mirror 3°|Луч 6°/Ray 6°|Зеркало 7°/Mirror 7°|Луч 14°/Ray 14°
 18.8|flow|n₁ = 2, n₂ = 1|sin θ = 0.5|θ = 30°
@@ -353,22 +353,22 @@ SP.higher.addFigures(`
 19.5|flow|8 протонов/8 protons|Z = 8|Q = +8e
 19.7|pair|A = 13, Z = 6|N = 7|A = 14, Z = 7|N = 7
 19.8|bars|A 8, фм/A 8, fm=2.4|A 27, фм/A 27, fm=3.6|A 64, фм/A 64, fm=4.8
-19.11|flow|Σm = 6.05 u|M = 6.01 u|Δm = 0.04 u
+19.11|flow|Σm = 6,05 u/Σm = 6.05 u|M = 6,01 u/M = 6.01 u|Δm = 0,04 u/Δm = 0.04 u
 19.15|fork|Ядро A, Z/Parent A, Z|α ∶ 4, 2|A − 4, Z − 2
 19.16|fork|Нейтрон в ядре/Nuclear neutron|Протон/Proton|Электрон/Electron|Антинейтрино/Antineutrino
 19.19|flow|Возбуждение/Excited state|Испускание γ/Gamma emission|Уровень ниже/Lower level
 19.23|bars|Было/Initial=90|Осталось/Remaining=34|Образовалось/New daughters=56
 19.24|fork|100 %|A ∶ 25 %|B ∶ 75 %
 19.29|pair|N = 400|σ ≈ 20|N = 900|σ ≈ 30
-20.5|pair|1 а. е./1 AU|149,6 млн км/149.6 million km|2 а. е./2 AU|299,2 млн км/299.2 million km
-20.7|flow|10 пк/10 pc|10 × 3.26|32,6 св. года/32.6 light-years
-20.10|bars|m 2=100|m 7=1
+20.5|pair|1 а. е./1 au|149,6 млн км/149.6 million km|2 а. е./2 au|299,2 млн км/299.2 million km
+20.7|flow|10 пк/10 pc|10 × 3,26/10 × 3.26|32,6 св. года/32.6 light-years
+20.10|bars|m = 2, отн. ед./m = 2, rel. units=100|m = 7, отн. ед./m = 7, rel. units=1
 20.12|pair|10 пк/10 pc|m − M = 0|100 пк/100 pc|m − M = 5
-20.14|flow|B = 6.1|V = 6.4|B − V = −0.3
-20.17|bars|1 а. е., лет/1 AU, years=1|4 а. е., лет/4 AU, years=8|9 а. е., лет/9 AU, years=27
-20.19|flow|Rₚ ÷ R★ = 0.2|0.2² = 0.04|Глубина 4 %/Depth 4%
+20.14|flow|B = 6,1/B = 6.1|V = 6,4/V = 6.4|B − V = −0,3/B − V = −0.3
+20.17|bars|1 а. е., лет/1 au, years=1|4 а. е., лет/4 au, years=8|9 а. е., лет/9 au, years=27
+20.19|flow|Rₚ ÷ R★ = 0,2/Rₚ ÷ R★ = 0.2|0,2² = 0,04/0.2² = 0.04|Глубина 4 %/Depth 4%
 20.20|pair|Гравитация/Gravity|Внутрь/Inward|Сила давления/Pressure force|Наружу/Outward
-20.22|pair|Горячая, тусклая/Hot, low luminosity|Слева внизу/Lower left|Холодная, яркая/Cool, high luminosity|Справа вверху/Upper right
+20.22|pair|Горячая, малосветимая/Hot, low luminosity|Слева внизу/Lower left|Холодная, высокой светимости/Cool, high luminosity|Справа вверху/Upper right
 20.29|fork|Одна галактика/One galaxy|Изображение A/Image A|Изображение B/Image B
 21.5|flow|Одна связь C–C/One C–C|Одна связь C=C/One C=C|Осталась связь C–H/One C–H left
 21.7|flow|CH₃OH|CH₃CH₂OH|CH₃CH₂CH₂OH
@@ -391,8 +391,8 @@ SP.higher.addFigures(`
 22.28|flow|+2|3 × (−1)|+2 − 3 = −1
 22.30|fork|Углерод/Carbon|Алмаз/Diamond|Графит/Graphite
 23.5|fork|H₂O|O ∶ δ−|H₁ ∶ δ+|H₂ ∶ δ+
-23.8|bars|pH 6=1|pH 5=10|pH 4=100
-23.9|pair|A⁻ + H⁺|HA|HA|A⁻ + H⁺
+23.8|bars|pH 6 · базовый уровень/pH 6 · reference=1|pH 5 · к уровню pH 6/pH 5 · relative to pH 6=10|pH 4 · к уровню pH 6/pH 4 · relative to pH 6=100
+23.9|pair|A⁻ принимает H⁺/A⁻ accepts H⁺|Образуется HA/HA forms|HA отдаёт H⁺/HA releases H⁺|Остаётся A⁻/A⁻ remains
 23.10|pair|R = H|Глицин/Glycine|R = CH₃|Аланин/Alanine
 23.12|fork|Вторичная структура/Secondary structure|α-спираль/Alpha helix|β-лист/Beta sheet
 23.14|fork|Гемоглобин A/Haemoglobin A|2 α-цепи/2 alpha chains|2 β-цепи/2 beta chains
@@ -421,20 +421,20 @@ SP.higher.addFigures(`
 25.27|flow|Растворённая органика/Dissolved organics|Бактерии/Bacteria|Простейшие/Protozoa
 25.29|pair|От растения/From plant|Соединения углерода/Carbon compounds|От гриба/From fungus|Соединения фосфора/Phosphorus compounds
 26.7|fork|Неживая среда/Abiotic environment|Свет/Light|Температура/Temperature|Солёность/Salinity
-26.9|bars|Свет/Light=90|Вода/Water=65|Предел/Limit=65
+26.9|bars|Свет · растений/Light · plants=90|Вода · растений/Water · plants=65|Общий предел · растений/Overall limit · plants=65
 26.10|flow|50|+9 + 3|−4 − 6|52
 26.14|timeline|100 % поколения/100% of cohort=0|60 % поколения/60% of cohort=2|45 % поколения/45% of cohort=3
 26.16|pair|Вид A/Species A|Утро/Morning|Вид B/Species B|Ночь/Night
 26.20|bars|Чистая/Net=450|Дыхание/Respiration=150|Валовая/Gross=600
 26.22|flow|800 кДж/800 kJ|64 кДж/64 kJ|8 %
-26.27|flow|Общих 2/Shared 2|В объединении 4/Union 4|2 ÷ 4 = 0.5
+26.27|flow|Общих 2/Shared 2|В объединении 4/Union 4|2 ÷ 4 = 0,5/2 ÷ 4 = 0.5
 26.28|fork|Лес 60 га/Forest 60 ha|A ∶ 20 га/A ∶ 20 ha|B ∶ 20 га/B ∶ 20 ha|C ∶ 20 га/C ∶ 20 ha
 26.30|flow|Роща A/Grove A|Лесная полоса/Wooded strip|Роща B/Grove B
 27.5|fork|Гранит/Granite|Кварц/Quartz|Полевой шпат/Feldspar
 27.12|bars|Весь слой, м³/Whole layer, m³=70|Зёрна, м³/Grains, m³=55|Поры, м³/Pores, m³=15
 27.13|flow|Песчинки/Sand grains|Минеральный цемент/Mineral cement|Песчаник/Sandstone
 27.14|flow|Известняк/Limestone|Перекристаллизация/Recrystallisation|Мрамор/Marble
-27.18|pair|Блок смещён влево/Far block moves left|Левый сдвиг/Left-lateral|Блок смещён вправо/Far block moves right|Правый сдвиг/Right-lateral
+27.18|pair|Дальний блок смещён влево/Far block moves left|Левый сдвиг/Left-lateral|Дальний блок смещён вправо/Far block moves right|Правый сдвиг/Right-lateral
 27.20|flow|Песчаник/Sandstone|Внедрение дайки/Dike intrusion|Слой глины/Clay layer
 27.22|flow|Нижние слои/Lower beds|Наклон/Tilting|Размыв/Erosion|Верхние слои/Upper beds
 27.24|timeline|Начало, млн лет/Start, Myr=0|Осталась половина/Half remains=20|Осталась четверть/Quarter remains=40
@@ -498,7 +498,7 @@ SP.higher.addFigures(`
 58.13|flow|Касса 80/Cash 80|Приход 35/Receipt 35|Выдача 15/Payment 15|Остаток 100/Balance 100
 58.18|fork|Долг 460/Debt 460|Уплачено 300/Paid 300|Осталось 160/Outstanding 160
 58.21|flow|Две ранние по 10/Two early units at 10|Одна новая за 12/One later unit at 12|Списано 32/Cost charged 32
-58.25|bars|Выручка/Revenue=800|Себестоимость/Sales cost=540|Валовая прибыль/Gross profit=260
+58.25|bars|Выручка/Revenue=800|Себестоимость/Cost of sales=540|Валовая прибыль/Gross profit=260
 58.28|pair|Куплен станок/Machine purchase|Отток 800/Outflow 800|Продан старый/Old machine sale|Приток 120/Inflow 120
 59.1|flow|Начало 500/Initial 500|Год 1 даёт 30/Year 1 adds 30|Год 2 даёт 30/Year 2 adds 30|Итог 560/Total 560
 59.2|bars|Начало/Initial=1000|Год 1/Year 1=1100|Год 2/Year 2=1210
@@ -507,7 +507,7 @@ SP.higher.addFigures(`
 59.9|flow|Через год 121/121 in one year|Сегодня 110/110 today|Минус затраты 100/Less cost 100|NPV 10
 59.13|bars|Платёж 1/Payment 1=106|Платёж 2/Payment 2=104|Платёж 3/Payment 3=102
 59.18|fork|Годовой купон 40/Annual coupon 40|Выплата 1 · 20/Payment 1 · 20|Выплата 2 · 20/Payment 2 · 20
-59.21|pair|Ставка 10 %/Rate 10%|100|Ставка 20 %/Rate 20%|≈ 91.67
+59.21|pair|Ставка 10 %/Rate 10%|100|Ставка 20 %/Rate 20%|≈ 91,67/≈ 91.67
 59.23|bars|При курсе 6/At rate 6=300|При курсе 5/At rate 5=250
 59.29|flow|Старт −600/Start −600|Год 1 · −400/Year 1 · −400|Год 2 · −200/Year 2 · −200|Год 3 · 0/Year 3 · 0
 60.1|flow|Ожидание 4 дня/Wait 4 days|Цель 2 дня/Target 2 days|Проверка в июне/Check in June
@@ -673,14 +673,14 @@ SP.higher.addFigures(`
 76.1|bars|Вторник · прогноз/Tuesday forecast=300|Суббота · прогноз/Saturday forecast=500
 76.4|pair|Поровну/Equal shares|5 + 5|В отношении 3 к 2/Ratio 3 to 2|6 + 4
 76.5|fork|Опрос/Survey|70% одобряют/70% approve|30% прочие ответы/30% other answers
-76.9|flow|Долгое ожидание/Long wait|Принцип/Normative premise|Сократить задержки/Reduce delays
+76.9|flow|Устранимая задержка/Avoidable delay|Принцип/Normative premise|Сократить ожидание/Reduce waiting
 76.15|fork|Перенос встречи/Meeting moved|Цель · ремонт/Aim · repairs|Эффект · неудобство/Effect · inconvenience
 76.17|pair|Окно 1 · дождь/Window 1 · rain|Книги испорчены/Books damaged|Окно 2/Window 2|Книги целы/Books intact
 76.21|flow|Критерии/Criteria|Оценивание/Assessment|Объяснение/Reasons|Апелляция/Appeal
-76.23|fork|Будущее неизвестно/Future unknown|Возможен достаток/Possible wealth|Возможна нужда/Possible hardship
+76.23|fork|Своё положение неизвестно/Own position unknown|Возможен достаток/Possible wealth|Возможна нужда/Possible hardship
 76.25|flow|Родство/Family tie|Раскрытие связи/Disclosure|Отвод от оценки/Recusal
 76.28|pair|Участник 1/Contributor 1|Сбор архива/Archive assembly|Участник 2/Contributor 2|Анализ/Analysis
-77.3|bars|Путь 1, мин/Route 1, min=40|Путь 2, мин/Route 2, min=28|Экономия, мин/Saved, min=12
+77.3|bars|Путь 1, мин/Route 1, min=40|Путь 2, мин/Route 2, min=28
 77.4|flow|История пассажира/Passenger story|Сопереживание/Empathy|Данные маршрутов/Route data|Масштаб/Scale
 77.11|flow|Измерить очередь/Measure queue|Сравнить варианты/Compare options|Выбрать решение/Select solution
 77.13|cycle|Минута на заказ/Minute per order|Число заказов/Order count|Часы за неделю/Hours per week|Цена минуты/Cost of a minute
@@ -782,7 +782,7 @@ SP.higher.addFigures(`
 30.30|flow|175 см/175 cm|Разделить на 100/Divide by 100|1,75 м/1.75 m
 31.1|fork|Одна книга/One title|Экземпляр 1/Copy 1|Экземпляр 2/Copy 2
 31.2|pair|Клиент 7/Customer 7|Связь есть/Match|Клиент 8/Customer 8|Отказ/Rejected
-31.4|flow|Перенос/Transfer|Списание со склада A/Debit shelf A|Ошибка на Б/Error at B|Откат/Rollback
+31.4|flow|Перенос/Transfer|Списание с полки А/Remove from shelf A|Ошибка на полке Б/Error at shelf B|Откат/Rollback
 31.8|pair|Добавить поле/Add field|Новая схема/New schema|Добавить книгу/Add book|Новые данные/New data
 31.11|fork|Кафедра/Department|Преподаватель 1/Lecturer 1|Преподаватель 2/Lecturer 2
 31.19|bars|Покупки клиента 1/Customer 1 orders=2|Покупки клиента 2/Customer 2 orders=0|Строк после связи/Joined rows=3
@@ -893,9 +893,9 @@ SP.higher.addFigures(`
 42.1|pair|Масштаб 1 к 5/Scale 1 to 5|20 мм из 100/20 mm from 100|Масштаб 2 к 1/Scale 2 to 1|60 мм из 30/60 mm from 30
 42.2|fork|Коробка 80 × 50 × 30/Box 80 × 50 × 30|Сверху 80 × 50/Top 80 × 50|Спереди 80 × 30/Front 80 × 30|Сбоку 50 × 30/Side 50 × 30
 42.3|pair|Ø18|R9|R7|Ø14
-42.11|bars|Весь угол, °/Full angle, °=90|Первая часть, °/First part, °=35|Остаток, °/Rest, °=55
+42.11|bars|Весь угол, °/Whole angle, °=90|Первая часть, °/First part, °=35|Остаток, °/Remainder, °=55
 42.14|bars|Толщина, мм/Thickness, mm=20|Глубина, мм/Depth, mm=12|Остаток, мм/Remaining, mm=8
-42.17|flow|Окружность/Circle|Наклонный вид/Oblique view|Эллипс/Ellipse|Вид по нормали/Normal view|Окружность/Circle
+42.17|flow|Окружность/Circle|Грань под 45°/Face tilted 45°|Эллипс/Ellipse|Вид по нормали/Normal view|Окружность/Circle
 42.23|flow|Ось A/Axis A|12 мм/12 mm|Плоскость/Plane|12 мм/12 mm|Ось B/Axis B
 42.26|bars|I, мм/I, mm=10|II, мм/II, mm=25|III, мм/III, mm=15|Итого, мм/Total, mm=50
 42.27|flow|Нижний предел 19,9 мм/Lower limit 19.9 mm|Номинал 20 мм/Nominal 20 mm|Верхний предел 20,1 мм/Upper limit 20.1 mm
@@ -908,7 +908,7 @@ SP.higher.addFigures(`
 43.14|flow|A (0, 2, 6)|Середина (2, 5, 4)/Midpoint (2, 5, 4)|B (4, 8, 2)
 43.18|flow|x + z равно 4/x + z is 4|z равно 0/z is 0|x равен 4/x is 4
 43.22|flow|Высота 1/Height 1|Середина на высоте 4/Midpoint at height 4|Высота 7/Height 7
-43.28|flow|Радиус 3 см/Radius 3 cm|Дуга 6π см/Arc 6π cm|Высота 10 см/Height 10 cm|Площадь 60π см²/Area 60π cm²
+43.28|flow|Радиус 3 см/Radius 3 cm|Длина окружности 6π см/Circumference 6π cm|Высота 10 см/Height 10 cm|Площадь 60π см²/Area 60π cm²
 43.30|flow|3 + 4 + 5|Периметр 12/Perimeter 12|12 × 7|84
 44.1|flow|Сила 600 Н/Force 600 N|Площадь 20 мм²/Area 20 mm²|30 МПа/30 MPa
 44.4|bars|Момент при 0,6 м/Moment at 0.6 m=60|Момент при 1,2 м/Moment at 1.2 m=120
@@ -951,15 +951,15 @@ SP.higher.addFigures(`
 47.28|flow|Вход 1,27 В/Input 1.27 V|Уровень 1,3 В/Level 1.3 V|Ошибка +0,03 В/Error +0.03 V
 47.30|flow|Код 150/Code 150|Шаг 2 мВ/Step 2 mV|Выход 300 мВ/Output 300 mV
 48.1|fork|Вход 2 + 3 мА/In 2 + 3 mA|Выход 1 мА/Out 1 mA|Выход 4 мА/Out 4 mA
-48.3|pair|2,4 В против 2 В/2.4 V vs 2 V|Высокий уровень/High|1,8 В против 2 В/1.8 V vs 2 V|Низкий уровень/Low
+48.3|pair|Плюс 2,4 В, минус 2 В/+ input 2.4 V, − input 2 V|Высокий уровень/High output|Плюс 1,8 В, минус 2 В/+ input 1.8 V, − input 2 V|Низкий уровень/Low output
 48.6|cycle|0 В/0 V|Подъём на 12 В/Rise 12 V|Спад на 7 В/Drop 7 V|Спад на 5 В/Drop 5 V
 48.8|bars|Без нагрузки, В/Unloaded, V=3|Под нагрузкой, В/Loaded, V=2
 48.12|bars|Старт, В/Initial, V=10|Через τ, В/After τ, V=3.68|Через 2τ, В/After 2τ, V=1.35
-48.19|pair|Полоса 50 Гц/Bandwidth 50 Hz|Q → 20|Полоса 100 Гц/Bandwidth 100 Hz|Q → 10
+48.19|pair|1000 Гц, полоса 50 Гц/1000 Hz, width 50 Hz|Q = 20|1000 Гц, полоса 100 Гц/1000 Hz, width 100 Hz|Q = 10
 48.22|flow|Вход +0,3 В/Input +0.3 V|Усиление −2/Gain −2|Выход −0,6 В/Output −0.6 V
 48.27|pair|0 XOR 1|1|1 XOR 1|0
 48.28|fork|Входы 1 и 1/Inputs 1 and 1|Сумма 0/Sum 0|Перенос 1/Carry 1
-48.30|flow|На фронте D → 1/D at edge → 1|Записана 1/1 stored|D → 0|Выход ещё 1/Output still 1
+48.30|flow|До фронта D = 1/D = 1 before the edge|На фронте записана 1/Edge captures 1|Позже D = 0/Later D = 0|Выход ещё 1/Output still 1
 49.1|pair|20 зубьев/20 teeth|600 об в мин/600 rpm|60 зубьев/60 teeth|200 об в мин/200 rpm
 49.3|fork|Нагрузка на опору/Bearing load|Вдоль оси/Axial|Поперёк оси/Radial
 49.5|flow|Двигатель/Motor|Шкив/Pulley|Вал/Shaft|Шестерня/Gear
@@ -967,7 +967,7 @@ SP.higher.addFigures(`
 49.13|flow|20 зубьев ↻/20 teeth ↻|30 зубьев ↺/30 teeth ↺|40 зубьев ↻/40 teeth ↻
 49.14|bars|Вход, об в мин/Input, rpm=1200|После I, об в мин/After I, rpm=400|После II, об в мин/After II, rpm=100
 49.20|fork|M12 × 1,5/M12 × 1.5|Диаметр 12 мм/Diameter 12 mm|Шаг 1,5 мм/Pitch 1.5 mm
-49.22|pair|Площадь 100 мм²/Area 100 mm²|10 МПа/10 MPa|Площадь 200 мм²/Area 200 mm²|5 МПа/5 MPa
+49.22|pair|1000 Н на 100 мм²/1000 N on 100 mm²|10 МПа/10 MPa|1000 Н на 200 мм²/1000 N on 200 mm²|5 МПа/5 MPa
 49.26|bars|Вход, Вт/Input, W=1000|Ступень I, Вт/Stage I, W=900|Ступень II, Вт/Stage II, W=720
 49.29|flow|Сплошная плёнка/Continuous film|Разделение поверхностей/Separated surfaces|Сдвиг масла/Oil shear
 50.2|bars|1 м, прирост кПа/1 m, rise in kPa=10|2 м, прирост кПа/2 m, rise in kPa=20
@@ -980,18 +980,18 @@ SP.higher.addFigures(`
 50.21|bars|Стенка, см в с/Wall, cm per s=0|Средняя, см в с/Mean, cm per s=30|Ось, см в с/Centre, cm per s=60
 50.27|fork|Вал 800 Вт/Shaft 800 W|Жидкость 600 Вт/Fluid 600 W|Потери 200 Вт/Losses 200 W
 50.30|flow|Низкое давление/Low pressure|Паровые полости/Vapour cavities|Схлопывание/Collapse|Риск повреждения/Damage risk
-51.1|flow|Скорость 15 м за с/Ground speed 15 m per s|Встречный ветер 4 м за с/Headwind 4 m per s|Поток 19 м за с/Airspeed 19 m per s
-51.2|bars|10 м за с, Па/10 m per s, Pa=60|20 м за с, Па/20 m per s, Pa=240
+51.1|flow|Путевая 15 м·с⁻¹/Ground speed 15 m·s⁻¹|Встречный ветер 4 м·с⁻¹/Headwind 4 m·s⁻¹|Воздушная 19 м·с⁻¹/Airspeed 19 m·s⁻¹
+51.2|bars|10 м·с⁻¹, Па/10 m·s⁻¹, Pa=60|20 м·с⁻¹, Па/20 m·s⁻¹, Pa=240
 51.5|flow|Передняя кромка/Leading edge|Четверть · 0,3 м/Quarter · 0.3 m|Задняя кромка · 1,2 м/Trailing edge · 1.2 m
 51.6|fork|Размах 1,5 м/Span 1.5 m|Слева 0,75 м/Left 0.75 m|Справа 0,75 м/Right 0.75 m
 51.12|fork|Полное 100 250 Па/Total 100 250 Pa|Статическое 100 000 Па/Static 100 000 Pa|Напор 250 Па/Dynamic 250 Pa
-51.17|bars|Стенка, м за с/Wall, m per s=0|Граница, м за с/Edge, m per s=19.8|Внешняя, м за с/Outer, m per s=20
+51.17|bars|У стенки, м·с⁻¹/Wall, m·s⁻¹=0|Граница, м·с⁻¹/Edge, m·s⁻¹=19.8|Вне слоя, м·с⁻¹/Outer flow, m·s⁻¹=20
 51.18|flow|Рост давления/Pressure rise|Замедление/Deceleration|Возможный отрыв/Possible separation|Зона возврата/Recirculation
 51.19|bars|Первый замер CL/First CL=0.8|Второй CL/Second CL=1.2|Третий CL/Third CL=1
 51.26|pair|Тяга/Thrust|25 Н вперёд/25 N forward|Сопротивление/Drag|25 Н назад/25 N backward
 51.29|pair|Исходное крыло/Original wing|10 м²/10 m²|Модель 1 к 5/Model 1 to 5|0,4 м²/0.4 m²
 52.1|flow|Метки 10 и 20 мл/Marks 10 and 20 mL|5 интервалов/5 intervals|Шаг 2 мл/Step 2 mL
-52.2|pair|Показание 102 г/Reading 102 g|Смещение +2 г/Bias +2 g|Поправка −2 г/Correction −2 g|Опора 100 г/Reference 100 g
+52.2|pair|102 г при опорных 100 г/102 g for a 100 g reference|Смещение +2 г/Bias +2 g|Поправка −2 г/Correction −2 g|После поправки 100 г/Corrected value 100 g
 52.5|fork|Диаметр трубки/Tube diameter|Какое сечение/Section|Направление/Direction|Температура/Temperature
 52.9|flow|45 пикселей/45 pixels|По 0,2 мм/0.2 mm each|Длина 9 мм/Length 9 mm
 52.14|pair|За 3 часа/Over 3 hours|Сдвиг 6 мВ/Shift 6 mV|В среднем за час/Mean per hour|Сдвиг 2 мВ/Shift 2 mV
@@ -999,7 +999,7 @@ SP.higher.addFigures(`
 52.19|flow|Запись 81 мм/Entry 81 mm|Проверка журнала/Check records|8,1 мм/8.1 mm|Отметка об исправлении/Document correction
 52.23|bars|Вклад A, мкм/Term A, µm=3|Вклад B, мкм/Term B, µm=4|Суммарная, мкм/Combined, µm=5
 52.28|flow|Результат взвешивания/Weighing result|Калибровка весов/Scale calibration|Гиря/Weight|Эталон лаборатории/Lab standard
-52.30|flow|12,3467 мм/12.3467 mm|Неопределённость 0,04 мм/Uncertainty 0.04 mm|12,35 ± 0,04 мм/12.35 ± 0.04 mm
+52.30|flow|12,3467 мм/12.3467 mm|U = 0,04 мм при k = 2/U = 0.04 mm at k = 2|(12,35 ± 0,04) мм/(12.35 ± 0.04) mm
 53.2|cycle|Измерить уровень/Measure level|Сравнить с заданием/Compare with target|Изменить приток/Adjust inflow|Получить новый уровень/New level
 53.5|flow|Мощность/Power|Бак с нагревателем/Heated tank|Температура воды/Water temperature
 53.7|pair|1 В/1 V|0 см/0 cm|3 В/3 V|40 см/40 cm
@@ -1008,7 +1008,7 @@ SP.higher.addFigures(`
 53.18|timeline|Пик A, с/Peak A, s=1|Пик B, с/Peak B, s=3|Пик C, с/Peak C, s=5
 53.19|bars|Пик 1, мм/Peak 1, mm=8|Пик 2, мм/Peak 2, mm=4|Пик 3, мм/Peak 3, mm=2
 53.23|fork|Запрос 115 %/Demand 115%|Доступно 100 %/Available 100%|Разрыв 15 п. п./Gap 15 pp
-53.27|flow|6 · 9 · 12|Среднее 9/Mean 9|9 · 12 · 15|Среднее 12/Mean 12
+53.27|flow|6, 9 и 12/6, 9 and 12|Среднее 9/Mean 9|9, 12 и 15/9, 12 and 15|Среднее 12/Mean 12
 53.29|flow|8|−4|2|−1
 54.1|fork|Оценка риска/Risk assessment|Вероятность/Likelihood|Тяжесть последствий/Severity
 54.5|flow|Изменение условий/Conditions change|Осмотр/Inspect|Сообщение/Report|Устранение проблемы/Resolve issue

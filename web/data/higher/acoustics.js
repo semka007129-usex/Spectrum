@@ -26,7 +26,7 @@ SP.higher.addFilms({
   ],
   "48.9": [
     "higher_sound_beats",
-    "Послушай тоны 300 и 302 Гц по отдельности, затем их сумму. Справа показана огибающая, слева — сложение векторов во вращающейся системе отсчёта. Почему вместе тоны дают два биения в секунду?|Hear 300 and 302 Hz separately, then together. The right plot shows the envelope. The left shows vector addition in a rotating frame. Why does the sum produce two beats per second?"
+    "Сначала звучат тоны 300 и 302 Гц по отдельности, затем их сумма. Справа видна огибающая амплитуды, слева складываются векторы. Чем ближе их направления, тем больше сумма по модулю. Сколько раз за секунду один вектор догоняет другой при разности частот 2 Гц?|Hear 300 Hz and 302 Hz separately and then together. The right plot shows the amplitude envelope. The vectors on the left add to a larger magnitude when they are more closely aligned. At a frequency difference of 2 Hz, how many times per second does one catch up with the other?"
   ],
   "48.12": [
     "higher_sound_decay",
@@ -42,7 +42,7 @@ SP.higher.addFilms({
   ],
   "53.30": [
     "higher_sound_phase",
-    "Слышна сумма двух синусоид одинаковой амплитуды с периодом 4 мс. Второй сигнал запаздывает сначала на 0, затем на 1 и 2 мс. При каком сдвиге фаз сумма обращается в ноль?|You hear the sum of two equal-amplitude sinusoids with a 4 ms period. The second lags by 0, then 1 and 2 ms. At which phase shift does the sum vanish?"
+    "Звучит сумма двух синусоид одинаковой амплитуды с периодом 4 мс. Задержка второго сигнала меняется по шагам от 0 до 1 и 2 мс, затем возвращается через 1 мс к нулю. При каком сдвиге фаз сигналы гасят друг друга?|You hear the sum of two equal-amplitude sinusoids with a 4 ms period. The second signal’s delay goes from 0 to 1 to 2 ms, then back through 1 ms to zero. At what phase shift do the signals cancel?"
   ],
   "103.26": [
     "higher_sound_bits",

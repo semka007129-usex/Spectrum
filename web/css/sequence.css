@@ -1,0 +1,20 @@
+/* School pathways and links back from section reviews. */
+.route-step {
+  box-sizing:border-box; width:100%; min-width:0; display:flex; align-items:center;
+  gap:14px; padding:11px 16px; text-align:left; font-size:15px; line-height:1.45;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius-s);
+  color:var(--ink); cursor:pointer; transition:border-color .15s, background-color .15s;
+}
+.route-step span:first-child { font-size:13px; font-weight:800; color:var(--accent); }
+.route-step b { min-width:0; overflow-wrap:anywhere; }
+.route-step span:last-child { margin-left:auto; color:var(--accent); font-size:19px; line-height:1; }
+.route-step:hover, .route-step:focus-visible { background:var(--accent-soft); border-color:var(--accent); }
+.route-review { font-size:16px; margin:0 0 24px; }
+.route-review summary { font-weight:750; color:var(--accent); cursor:pointer; }
+.route-review .route-step { margin:8px 0; }
+.result > .route-step { margin-top:22px; background:var(--accent-soft); }
+@media (max-width:620px) {
+  .route-step { display:grid; grid-template-columns:1fr auto; gap:4px 8px; }
+  .route-step b { grid-column:1; }
+  .route-step span:last-child { grid-column:2; grid-row:1/3; }
+}

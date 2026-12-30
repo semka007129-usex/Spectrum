@@ -16,7 +16,7 @@
     if (n === 0) { steps.push({ h: pre + S("0", "ok"), t: SP.courseText.english ? `The numerator is zero, so the fraction is zero.` : "Числитель равен 0 — значит, и вся дробь равна 0." }); return; }
     const g = gcd(n, d);
     if (g > 1) {
-      steps.push({ h: pre + F(`${n} : ${g}`, `${d} : ${g}`, "hot"), t: SP.courseText.english ? `Simplify the fraction by dividing the numerator and denominator by ${g}.` : `Дробь можно **сократить**: числитель и знаменатель делятся на ${g}. Делим оба на ${g}.` });
+      steps.push({ h: pre + F(`${n} ${SP.courseText.english?"÷":":"} ${g}`, `${d} ${SP.courseText.english?"÷":":"} ${g}`, "hot"), t: SP.courseText.english ? `Simplify the fraction by dividing the numerator and denominator by ${g}.` : `Дробь можно **сократить**: числитель и знаменатель делятся на ${g}. Делим оба на ${g}.` });
       n /= g; d /= g;
       steps.push({ h: pre + (d === 1 ? S(n, "ok") : F(n, d, "ok")), t: SP.courseText.english ? `${d === 1 ? "The denominator is 1. The result is " + n : "In simplest form: " + SP.frac(n, d)}.` : d === 1 ? `Знаменатель стал 1 — получилось целое число ${n}.` : `После сокращения: ${SP.frac(n, d)}. Дальше не сокращается.` });
       pre += F(n, d) + S(" = ");
@@ -33,7 +33,7 @@
   }
 
   function plan(op, [a, b, c, d]) {
-    const steps = [], sign = { "+": " + ", "−": " − ", "×": " · ", ":": " : " }[op];
+    const steps = [], sign = { "+": " + ", "−": " − ", "×": " · ", ":": SP.courseText.english?" ÷ ":" : " }[op];
     const start = F(a, b) + S(sign) + F(c, d);
     steps.push({ h: start + S(" = ?", "sm"), t: SP.courseText.english ? `${({"+": "Add", "−": "Subtract", "×": "Multiply", ":": "Divide"})[op]} the fractions.` : { "+": "Нужно сложить две дроби.", "−": "Нужно из первой дроби вычесть вторую.", "×": "Нужно перемножить две дроби.", ":": "Нужно разделить одну дробь на другую." }[op] });
     if (op === "+" || op === "−") {
@@ -46,7 +46,7 @@
         finish(steps, pre + F(n, b) + S(" = "), n, b);
       } else {
         const L = lcm(b, d), k1 = L / b, k2 = L / d;
-        steps.push({ h: K(a, b, k1, "hot") + S(sign) + K(c, d, k2, "hot"), t: SP.courseText.english ? `The least common denominator is LCM(${b}, ${d}) = ${L}. Find the multipliers: ${L} ÷ ${b} = ${k1} and ${L} ÷ ${d} = ${k2}.` : `Знаменатели **разные** (${b} и ${d}) — сначала приводим дроби к **общему знаменателю**. Наименьшее общее кратное: НОК(${b}, ${d}) = ${L}. Дополнительные множители: ${L} : ${b} = ${k1}, ${L} : ${d} = ${k2} — пишем их над дробями.` });
+        steps.push({ h: K(a, b, k1, "hot") + S(sign) + K(c, d, k2, "hot"), t: SP.courseText.english ? `Use the LCM of the two denominators. LCM(${b}, ${d}) = ${L}. Find the multipliers: ${L} ÷ ${b} = ${k1} and ${L} ÷ ${d} = ${k2}.` : `Знаменатели **разные** (${b} и ${d}) — сначала приводим дроби к **общему знаменателю**. Наименьшее общее кратное: НОК(${b}, ${d}) = ${L}. Дополнительные множители: ${L} : ${b} = ${k1}, ${L} : ${d} = ${k2} — пишем их над дробями.` });
         const A = a * k1, C = c * k2;
         steps.push({ h: start + S(" = ") + F(A, L, "hot") + S(sign) + F(C, L, "hot"), t: SP.courseText.english ? `Multiply each numerator and denominator by the corresponding multiplier: ${SP.frac(a, b)} = ${SP.frac(A, L)}, ${SP.frac(c, d)} = ${SP.frac(C, L)}.` : `Умножаем числитель и знаменатель каждой дроби на её дополнительный множитель: ${SP.frac(a, b)} = ${SP.frac(A, L)}, ${SP.frac(c, d)} = ${SP.frac(C, L)}.` });
         const n = pm(A, C);
@@ -77,32 +77,36 @@
     ":": [[2, 3, 1, 4], [3, 5, 9, 10], [5, 6, 5, 12]],
   };
   const RANDOM = op => {
-    for (;;) {
+    for (let tries=0; tries<160; tries++) {
       const b = R(2, 12), d = R(2, 12), a = R(1, b - 1), c = R(1, d - 1);
       if (gcd(a, b) > 1 || gcd(c, d) > 1) continue;
       if (op === "−" && a / b <= c / d) continue;
       return [a, b, c, d];
     }
+    return EX[op][1].slice();
   };
   const NAME = { "+": "Сложение", "−": "Вычитание", "×": "Умножение", ":": "Деление" };
 
   SP.W.fracop = function (o) {
-    const box = SP.wbox(o.title || "Действия с дробями · по шагам");
+    const en=SP.courseText.english;
+    const names=en?{ "+":"Addition", "−":"Subtraction", "×":"Multiplication", ":":"Division" }:NAME;
+    const box = SP.wbox(o.title || (en?"Fraction operations · step by step":"Действия с дробями · по шагам"));
+    box.setAttribute("translate","no");
     const ops = o.ops || ["+", "−", "×", ":"];
     const lists = {};
     ops.forEach(p => lists[p] = ((o.examples || {})[p] || EX[p]).map(x => x.slice()));
     let op = ops[0], ex = 0, steps, step = 0, timer = null;
     const opTabs = el("div", { class: "colm-tabs" }), exTabs = el("div", { class: "colm-tabs" });
     const view = el("div", { class: "fop" }), expl = el("div", { class: "colm-expl" }), count = el("span", { class: "colm-count" });
-    const bPrev = el("button", { class: "wbtn", text: "◀ Назад", onclick: () => go(step - 1) });
-    const bNext = el("button", { class: "wbtn colm-next", text: "Дальше ▶", onclick: () => go(step + 1) });
+    const bPrev = el("button", { class: "wbtn", text: en ? "◀ Back" : "◀ Назад", onclick: () => go(step - 1) });
+    const bNext = el("button", { class: "wbtn colm-next", text: en?"Next ▶":"Дальше ▶", onclick: () => go(step + 1) });
     const playLabel = SP.courseText.english ? "▶ Auto" : "▶ Сам";
     const bAuto = el("button", { class: "wbtn", text: playLabel, onclick: () => auto() });
     const stop = () => { if (timer) { clearInterval(timer); timer = null; bAuto.textContent = playLabel; } };
     const auto = () => {
       if (timer) return stop();
       if (step >= steps.length - 1) go(0);
-      bAuto.textContent = "❚❚ Пауза";
+      bAuto.textContent = en?"❚❚ Pause":"❚❚ Пауза";
       timer = setInterval(() => { if (!box.isConnected || step >= steps.length - 1) return stop(); go(step + 1); }, 3200);
     };
     SP.onLeave(stop);
@@ -115,13 +119,13 @@
     };
     const tabs = () => {
       opTabs.innerHTML = ""; exTabs.innerHTML = "";
-      if (ops.length > 1) ops.forEach(p => opTabs.append(el("button", { class: "colm-tab" + (p === op ? " on" : ""), text: NAME[p] + " " + p, onclick: () => { op = p; ex = 0; build(); } })));
-      lists[op].forEach((x, i) => exTabs.append(el("button", { class: "colm-tab" + (i === ex ? " on" : ""), html: `${SP.frac(x[0], x[1])} ${op} ${SP.frac(x[2], x[3])}`, onclick: () => { ex = i; build(); } })));
-      exTabs.append(el("button", { class: "colm-tab", text: "🎲 Новый пример", onclick: () => { const l = lists[op]; l.push(RANDOM(op)); if (l.length > 6) l.splice(3, 1); ex = l.length - 1; build(); } }));
+      if (ops.length > 1) ops.forEach(p => opTabs.append(el("button", { class: "colm-tab" + (p === op ? " on" : ""), text: names[p] + " " + (en && p===":"?"÷":p), onclick: () => { op = p; ex = 0; build(); } })));
+      lists[op].forEach((x, i) => exTabs.append(el("button", { class: "colm-tab" + (i === ex ? " on" : ""), html: `${SP.frac(x[0], x[1])} ${en&&op===":"?"÷":op} ${SP.frac(x[2], x[3])}`, onclick: () => { ex = i; build(); } })));
+      exTabs.append(el("button", { class: "colm-tab", text: en?"🎲 New example":"🎲 Новый пример", onclick: () => { const l = lists[op]; l.push(RANDOM(op)); if (l.length > 6) l.splice(3, 1); ex = l.length - 1; build(); } }));
     };
     const build = () => { stop(); steps = plan(op, lists[op][ex]); tabs(); go(0); };
     box.append(opTabs, exTabs, view, expl, el("div", { class: "wctrl colm-ctrl" }, bPrev, bNext, bAuto,
-      el("button", { class: "wbtn", text: "↻ Заново", onclick: () => { stop(); go(0); } }), count));
+      el("button", { class: "wbtn", text: en?"↻ Restart":"↻ Заново", onclick: () => { stop(); go(0); } }), count));
     build();
     return box;
   };

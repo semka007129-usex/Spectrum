@@ -80,7 +80,7 @@
       const hot = [ca, cb];
       if (borrow) {
         hot.push(P.items.find(x => x.k === "dot" && x.c === col));
-        if (da === 0) { t += `здесь 0, а мы из него заняли 1 — значит, занимаем и у соседа слева: 0 превращается в 9. `; cur = 9; }
+        if (da === 0) { t += `здесь 0. Размениваем 1 ${UNIT1[i + 1]} слева на 10 единиц этого разряда. Одну передаём вправо, остаётся 9. `; cur = 9; }
         else { cur = da - 1; t += `над ${da} стоит точка — мы заняли у него 1, осталось ${cur}. `; }
       }
       let next = 0;
@@ -96,8 +96,12 @@
       const out = lead ? null : P.cell(3, col, r, "res");
       if (lead) t += " Ноль в начале числа не пишут.";
       if (SP.courseText.english) {
-        t = placeEn[i] + ": " + (borrow ? "Subtract 1 for the previous column. " : "") +
-          (next ? "Borrow from the column on the left. " : "") + `${cur} − ${db} = ${r}.` +
+        const regroup = borrow && da === 0;
+        t = placeEn[i] + ": " + (regroup
+          ? "Exchange 1 from the left for 10 in this column. Pass 1 to the right, leaving 9. "
+          : (borrow ? "We passed 1 to the right. That leaves " + (da - 1) + ". " : "") +
+            (next ? "Exchange 1 from the left for 10 in this column. " : "")) +
+          `${cur} − ${db} = ${r}.` +
           (lead ? " Omit the leading zero." : "");
       }
       hot.push(out);
@@ -111,13 +115,18 @@
   /* ---------- умножение ---------- */
   function mul(a, b) {
     if (String(b).length > String(a).length) [a, b] = [b, a];
-    const P = plan(), p = a * b, n = String(p).length;
+    const P = plan(), p = a * b, n = Math.max(String(a).length, String(p).length);
     const A = digs(a).reverse(), B = digs(b).reverse();
     const ra = P.num(1, n, a), rb = P.num(2, n, b);
     const sc = n - String(a).length - 0.15;
     P.cell(1.5, sc, "×", "sign");
     P.line(3, sc, n + 1.05);
     P.step(SP.courseText.english ? `Align ${a} and ${b} on the right. Write × on the left and draw a line.` : `Записываем ${a} и ${b} друг под другом, выравнивая по правому краю. Знак «×» — слева, между числами.`);
+    if (!p) {
+      const zero=P.cell(3,n,0,"res");
+      P.step(SP.courseText.english ? `A factor is zero, so ${a} × ${b} = 0.` : `Один из множителей равен нулю, поэтому ${a} × ${b} = 0.`,[ra,rb,zero]);
+      return P;
+    }
     if (B.length === 1) {
       let carry = 0, carryCell = null;
       for (let i = 0; i < A.length; i++) {
@@ -161,13 +170,15 @@
       P.step(SP.courseText.english ? `Add the partial products. Empty spaces on the right count as zeros. ${parts.map(q => q.x).join(" + ")} = ${p}.` : `Складываем неполные произведения (пустые клетки справа — это нули): ${parts.map(q => q.x).join(" + ")} = ${p}.`, [parts.map(q => q.cells), res]);
     } else { // все остальные цифры — нули
       P.items.forEach(x => { if (x.k === "part") x.k = "res"; });
+      for (let j=0;j<B.length-1;j++) P.cell(3,n-j,0,"res");
     }
-    P.step(`Ответ: ${a} × ${b} = ${p}.`, P.items.filter(x => x.k === "res"));
+    P.step(SP.courseText.english ? `Answer: ${a} × ${b} = ${p}.` : `Ответ: ${a} × ${b} = ${p}.`, P.items.filter(x => x.k === "res"));
     return P;
   }
 
   /* ---------- деление уголком ---------- */
   function div(a, b) {
+    if (!b) throw new RangeError(SP.courseText.english ? "Division by zero" : "На ноль делить нельзя");
     const P = plan(), D = digs(a), L = D.length, q = Math.floor(a / b), rest = a % b;
     const top = P.num(0, L, a);
     const qx = L + 1, qLen = String(q).length;   // делитель — сразу за чертой, в своих клетках
@@ -183,6 +194,7 @@
       const k = Math.floor(cur / b), pr = k * b, col = idx + 1;
       const qd = P.cell(1, qx + qk++, k, "res");
       if (k === 0) {
+        if(idx===L-1)curCells.slice(-String(cur).length).forEach(cell=>{cell.k="rest";});
         P.step(SP.courseText.english ? `${cur} is less than ${b}. Write 0 in the quotient.` : `${cur} меньше ${b} — в частное пишем 0.`, [curCells, qd]);
       } else {
         const prCells = P.num(row + 1, col, pr);
@@ -214,30 +226,42 @@
   const OPS = { "+": add, "−": sub, "-": sub, "×": mul, "*": mul, ":": div, "/": div };
   /** случайный пример «по силам» для каждого действия */
   const RANDOM = {
-    "+": () => { for (;;) { const a = R(15, 899), b = R(15, 899); if ((a % 10) + (b % 10) > 9) return [a, b]; } },
-    "−": () => { for (;;) { const a = R(120, 950), b = R(15, a - 10); if (b % 10 > a % 10) return [a, b]; } },
-    "×": big => big ? [R(12, 98), R(12, 49)] : [R(12, 399), R(3, 9)],
-    ":": () => { const b = R(2, 9), q = R(12, 199), r = Math.random() < .35 ? R(1, b - 1) : 0; return [q * b + r, b]; },
+    "+": o => {
+      if(o.wide)return [R(1080,472650),R(1245,499999)];
+      const tens=R(o.within100?1:10,o.within100?7:o.within1000?80:89);
+      const digit=R(1,9), limit=o.within100?8:o.within1000?98:178;
+      return [10*tens+digit,10*R(o.within100?1:10,Math.min(89,limit-tens))+R(10-digit,9)];
+    },
+    "−": o => {
+      if(o.wide){const a=R(6600,999999);return [a,R(1065,a-1200)];}
+      const tens=R(o.within100?3:21,o.within100?9:99);
+      const digit=R(0,8);
+      return [10*tens+digit,10*R(o.within100?1:10,tens-2)+R(digit+1,9)];
+    },
+    "×": o => o.wide ? [R(1010,3999),R(2,25)] : o.big ? [R(12, 98), R(12, 49)] : [R(12, 399), R(3, 9)],
+    ":": o => { const b = o.wide ? R(3,25) : R(2, 9), q = o.wide ? R(405,3999) : R(12, 199), r = Math.random() < .35 ? R(1, b - 1) : 0; return [q * b + r, b]; },
   };
   const NAME = { "+": "Сложение", "−": "Вычитание", "×": "Умножение", ":": "Деление" };
 
   SP.W.column = function (o) {
     const op = { "-": "−", "*": "×", "/": ":" }[o.op] || o.op || "+";
-    const box = SP.wbox(o.title || NAME[op] + " в столбик · по шагам");
+    const en=SP.courseText.english;
+    const name={"+":"Column addition","−":"Column subtraction","×":"Long multiplication",":":"Long division"}[op];
+    const box = SP.wbox(o.title || (en ? name+" · step by step" : NAME[op] + " в столбик · по шагам"));
     const list = (o.examples || [[o.a ?? 47, o.b ?? 38]]).map(x => x.slice());
     let ex = 0, P, step = 0, nodes = [], timer = null;
     const W = 40, H = 40;   // 1.5: одна цифра = одна квадратная тетрадная клетка (сетка рисуется на самом поле, .colm)
-    const stage = el("div", { class: "colm" }), expl = el("div", { class: "colm-expl" }), count = el("span", { class: "colm-count" });
-    const tabs = el("div", { class: "colm-tabs" });
-    const bPrev = el("button", { class: "wbtn", text: "◀ Назад", onclick: () => go(step - 1) });
-    const bNext = el("button", { class: "wbtn colm-next", text: "Дальше ▶", onclick: () => go(step + 1) });
-    const playLabel = SP.courseText.english ? "▶ Auto" : "▶ Сам";
+    const stage = el("div", { class: "colm" }), expl = el("div", { class: "colm-expl", translate:"no", role:"status" }), count = el("span", { class: "colm-count" });
+    const tabs = el("div", { class: "colm-tabs", translate:"no" });
+    const bPrev = el("button", { class: "wbtn", text: en ? "◀ Back" : "◀ Назад", onclick: () => go(step - 1) });
+    const bNext = el("button", { class: "wbtn colm-next", text: en ? "Next ▶" : "Дальше ▶", onclick: () => go(step + 1) });
+    const playLabel = SP.courseText.english ? "▶ Auto" : "▶ Автопоказ";
     const bAuto = el("button", { class: "wbtn", text: playLabel, onclick: () => auto() });
     const stop = () => { if (timer) { clearInterval(timer); timer = null; bAuto.textContent = playLabel; } };
     const auto = () => {
       if (timer) return stop();
       if (step >= P.steps.length - 1) go(0);
-      bAuto.textContent = "❚❚ Пауза";
+      bAuto.textContent = en ? "❚❚ Pause" : "❚❚ Пауза";
       timer = setInterval(() => { if (!box.isConnected || step >= P.steps.length - 1) return stop(); go(step + 1); }, 2600);
     };
     SP.onLeave(stop);
@@ -277,13 +301,14 @@
     };
     const tabFor = (x, i) => el("button", { class: "colm-tab", text: `${x[0]} ${op} ${x[1]}`, onclick: () => { stop(); ex = i; build(); } });
     list.forEach((x, i) => tabs.append(tabFor(x, i)));
-    const ctrl = el("div", { class: "wctrl colm-ctrl" }, bPrev, bNext, bAuto,
-      el("button", { class: "wbtn", text: "↻ Заново", onclick: () => { stop(); go(0); } }),
-      o.random ? el("button", { class: "wbtn", text: "🎲 Новый пример", onclick: () => {
-        stop(); list.push(RANDOM[op](o.big)); if (list.length > 6) { list.splice(o.examples ? o.examples.length : 1, 1); }
+    const ctrl = el("div", { class: "wctrl colm-ctrl", translate:"no" }, bPrev, bNext, bAuto,
+      el("button", { class: "wbtn", text: en ? "↻ Restart" : "↻ Заново", onclick: () => { stop(); go(0); } }),
+      o.random ? el("button", { class: "wbtn", text: en ? "🎲 New example" : "🎲 Новый пример", onclick: () => {
+        stop(); list.push(RANDOM[op](o)); const fixed=o.examples?.length||1;
+        if (list.length > fixed+3) list.splice(fixed,1);
         tabs.innerHTML = ""; list.forEach((x, i) => tabs.append(tabFor(x, i))); ex = list.length - 1; build();
       } }) : null, count);
-    box.append(list.length > 1 || o.random ? tabs : el("span"), el("div", { class: "colm-wrap" }, stage), expl, ctrl);
+    box.append(list.length > 1 || o.random ? tabs : el("span"), el("div", { class: "colm-wrap", translate:"no" }, stage), expl, ctrl);
     build();
     return box;
   };

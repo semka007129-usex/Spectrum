@@ -106,7 +106,7 @@ SP.higher.addFilms({
   ],
   "6.21": [
     "higher_6_21",
-    "Число успехов в 12 независимых испытаниях. Найди ось симметрии распределения.|Successes in 12 independent trials. Find the distribution’s axis of symmetry."
+    "Число успехов в 12 независимых испытаниях при p = 0,5. Найди ось симметрии распределения.|Successes in 12 independent trials with p = 0.5. Find the distribution’s axis of symmetry."
   ],
   "6.23": [
     "higher_6_23",
@@ -114,7 +114,7 @@ SP.higher.addFilms({
   ],
   "6.24": [
     "higher_6_24",
-    "Вероятность ждать дольше t в экспоненциальной модели. Сравни доли на двух равных интервалах.|Probability of waiting longer than t in an exponential model. Compare ratios over two equal intervals."
+    "S(t) — вероятность ждать дольше t. Сравни отношения S(2)/S(0) и S(4)/S(2). Почему для двух равных интервалов они совпадают?|S(t) is the probability of waiting longer than t. Compare S(2)/S(0) and S(4)/S(2). Why are these ratios equal over intervals of the same length?"
   ],
   "7.2": [
     "higher_7_2",
@@ -150,7 +150,7 @@ SP.higher.addFilms({
   ],
   "10.28": [
     "higher_10_28",
-    "Синим показано точное решение, зелёным — ломаная явного метода Эйлера. Как меняется разрыв?|Blue is the exact solution and green the explicit Euler polygon. How does the gap change?"
+    "Для роста y′ = y синяя кривая даёт точное решение, зелёная ломаная — шаги явного метода Эйлера. Сравни значения при t = 0 и t = 1.|For growth y′ = y, the blue curve is the exact solution and the green segments show forward Euler steps. Compare the values at t = 0 and t = 1."
   ],
   "12.5": [
     "higher_12_5",
@@ -242,7 +242,7 @@ SP.higher.addFilms({
   ],
   "16.28": [
     "higher_16_28",
-    "Идеальный цикл Карно. Температура холодильника 300 К. Останови ролик на КПД 0,5.|Ideal Carnot cycle with a 300 K cold reservoir. Pause at efficiency 0.5."
+    "КПД обратимой машины Карно при температуре холодильника 300 K. При какой температуре нагревателя КПД близок к 0,5?|Efficiency of a reversible Carnot engine with a cold reservoir at 300 K. At what hot reservoir temperature is the efficiency close to 0.5?"
   ],
   "17.7": [
     "higher_17_7",
@@ -302,15 +302,15 @@ SP.higher.addFilms({
   ],
   "24.26": [
     "higher_24_26",
-    "Модель Харди — Вайнберга для двух аллелей. Найди максимум зелёной кривой частоты гетерозигот.|Hardy–Weinberg model for two alleles. Locate the maximum of the green heterozygote-frequency curve."
+    "Модель Харди — Вайнберга для двух аллелей. Найди максимум кривой 2p(1 − p) для гетерозигот. При каком p он достигается?|Hardy–Weinberg model for two alleles. Find the maximum of the heterozygote frequency curve 2p(1 − p). At what value of p does it occur?"
   ],
   "26.12": [
     "higher_26_12",
-    "Модель популяции при постоянной ёмкости среды K. Посмотри, как замедляется рост.|Population model with fixed carrying capacity K. Watch growth slow down."
+    "Здесь K = 50, а начальная численность равна 10. Пока N растёт до половины K, кривая становится круче. Что происходит с её наклоном после N = 25?|Here K = 50 and the initial population is 10. The curve gets steeper as N rises to half of K. What happens to its slope after N = 25?"
   ],
   "38.14": [
     "higher_38_14",
-    "Показано значение потерь после каждого шага градиентного спуска из w = 7 с шагом 0,2. Значения w задаёт формула сверху.|Loss after each gradient descent step starting at w = 7 with learning rate 0.2. The formula above gives w."
+    "Для потери L = (w − 3)² наклон равен 2(w − 3). При старте с w = 7 и скорости обучения 0,2 первый шаг даёт w = 5,4 и L = 5,76. Сравните с графиком последующих шагов.|For loss L = (w − 3)² the slope is 2(w − 3). Starting at w = 7 with learning rate 0.2 gives w = 5.4 and L = 5.76 after one step. Compare this with the graph for later steps."
   ],
   "39.15": [
     "higher_39_15",
@@ -322,7 +322,7 @@ SP.higher.addFilms({
   ],
   "44.24": [
     "higher_44_24",
-    "Консоль с силой на свободном конце. В условных единицах сравни модуль малого прогиба при длинах 2 и 4.|Cantilever with an end load. Compare small deflection magnitudes at lengths 2 and 4 in model units."
+    "При неизменной поперечной силе на конце консоли длина L дана в метрах, прогиб δ в миллиметрах. Сравни прогибы при L = 2 м и L = 4 м.|A cantilever carries a constant transverse tip load. Length L is in metres and deflection δ in millimetres. Compare deflections at L = 2 m and L = 4 m."
   ],
   "46.22": [
     "higher_46_22",
@@ -330,7 +330,7 @@ SP.higher.addFilms({
   ],
   "47.19": [
     "higher_47_19",
-    "Синяя синусоида ограничена на уровнях −2 и 2. Где форма выходного сигнала отличается от исходной?|Blue sine wave clipped at −2 and 2. Where does the output differ from the input?"
+    "Синим показана исходная синусоида. Зелёная кривая показывает выход при ограничении на уровнях −2 и +2. В каких местах кривые расходятся?|Blue shows the original sine wave. Green shows the output clipped at −2 and +2. Where do the curves diverge?"
   ],
   "50.21": [
     "higher_50_21",
@@ -338,7 +338,7 @@ SP.higher.addFilms({
   ],
   "53.19": [
     "higher_53_19",
-    "Затухающие колебания. Сравни два соседних положительных пика.|Damped oscillation. Compare two successive positive peaks."
+    "У этой кривой равновесие на нуле. Сравни два соседних положительных пика. Первый близок к 0,86, второй к 0,46. Какую долю первого составляет второй? Для этой анимации использована другая модель затухания, чем в числовом примере.|Here equilibrium is at zero. Compare two successive positive peaks. The first is about 0.86 and the second about 0.46. What fraction of the first is the second? This animation uses a different decay model from the numerical example."
   ],
   "56.17": [
     "higher_56_17",

@@ -49,13 +49,27 @@ SP.livingWorldData = Object.create(null);
         el("span", { class: "lw-image-caption", text: en ? "Image resized or compressed for this reference." : "Изображение масштабировано или сжато для справочника." })));
 
     const botanical = category === "plants" || category === "fungi";
-    const taxonomy = Object.entries(ranks).filter(([rank]) => species.taxonomy[rank]).map(([rank, [ru, english]]) => {
-      if (botanical) ru = ru.replace(/тип/i, value => value === "Тип" ? "Отдел" : "отдел")
-        .replace(/отряд/i, value => value === "Отряд" ? "Порядок" : "порядок");
-      const taxon = species.taxonomy[rank];
-      const value = ["genus", "subgenus", "species", "subspecies"].includes(rank) ? el("i", { text: taxon }) : taxon;
-      return el("div", null, el("dt", { text: en ? english : ru }), el("dd", null, value));
-    });
+    let scientific = en;
+    const lineage = el("dl", { class:"lw-taxonomy" });
+    function drawLineage() {
+      const taxonomy = Object.entries(ranks).filter(([rank]) => species.taxonomy[rank]).map(([rank, [ru, english]]) => {
+        if (botanical) ru = ru.replace(/тип/i, value => value === "Тип" ? "Отдел" : "отдел")
+          .replace(/отряд/i, value => value === "Отряд" ? "Порядок" : "порядок");
+        const taxon = species.taxonomy[rank];
+        const native = SP.taxonNamesRU[rank]?.[taxon] || (rank === "species" ? species.name.ru : taxon);
+        const italic = category === "viruses" || ["genus","subgenus","species","subspecies"].includes(rank);
+        const value = scientific ? (italic ? el("i", { text: taxon }) : taxon) : native;
+        return el("div", null, el("dt", { text: en ? english : ru }), el("dd", null, value));
+      });
+      lineage.replaceChildren(...taxonomy);
+    }
+    drawLineage();
+    const switchNames = en ? null : el("button", {type:"button",class:"btn small lw-toggle","aria-pressed":"false",
+      text:"Научные названия", onclick:()=>{
+        scientific = !scientific;
+        switchNames.setAttribute("aria-pressed", String(scientific));
+        drawLineage();
+      }});
     const body = el("div", { class: "modal-body lw-dialog-body" },
       el("div", { class: "lw-overview" }, figure,
         el("div", null,
@@ -65,8 +79,9 @@ SP.livingWorldData = Object.create(null);
           el("h4", { text: category === "viruses" ? (en ? "Natural hosts" : "Природные хозяева") : (en ? "Range and habitat" : "Ареал и среда обитания") }),
           el("p", { text: species.habitat[language] }))),
       el("div", { class: "lw-fact" }, el("h4", { text: en ? "Did you know?" : "Интересный факт" }), el("p", { text: species.fact[language] })),
-      el("h4", { text: en ? "Taxonomic classification" : "Систематическое положение" }),
-      el("dl", { class: "lw-taxonomy" }, taxonomy),
+      el("div", {class:"lw-tax-head"}, el("h4", { text: en ? "Taxonomic classification" : "Систематическое положение" }), switchNames),
+      lineage,
+      !en && el("p",{class:"lw-tax-help",text:"У редких групп без общепринятого русского названия дано чтение кириллицей. Кнопка «Научные названия» показывает исходную запись."}),
       el("h4", { text: en ? "Sources" : "Источники" }),
       el("ul", { class: "lw-sources" }, species.sources.map(source =>
         el("li", null, el("a", { href: source.url, text: bilingual(source.label, language) })))));

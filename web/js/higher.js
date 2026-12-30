@@ -20,17 +20,76 @@ SP.higher = (() => {
   const entries = new Map(), initial = new Map(), modules = new Map(), exercises = new Map(), intro = new Map();
   let cases = {}, readings = {};
   function addDepth(rows, references) { cases = rows; readings = references; }
-  const sizes = [4, 5, 5, 5, 5, 6];
-  const count = sizes.reduce((n, size) => n + size, 0);
+  // The original files supply 30 immutable topic IDs and six review IDs.
+  // A subject's study order and length are independent of this storage format.
+  const baseCount = 30, reviewCount = 6;
   function catalog(raw) {
     for (const row of lines(raw)) {
       const [id, icon, ru, en] = fields(row);
       const n = Number(id);
       const faculty = n > 100 ? faculties[n === 103 ? 2 : 1] : faculties.find(f => n <= f.end);
-      const entry = { n, id: "uni" + id, icon: SP.ICONS["uni"+id] ? "uni"+id : icon, faculty, get title() { return tr(ru, en); } };
+      const entry = { n, id: "uni" + id, icon: SP.ICONS["uni"+id] ? "uni"+id : icon, faculty,
+        count: baseCount+1, get title() { return tr(ru, en); } };
       entries.set(entry.id, entry);
       faculty.entries.push(entry);
     }
+  }
+  // Compact lists belong to the initial catalogue so a progress bar can be
+  // drawn before the lesson files have been loaded. Unchanged sections keep
+  // the order defined in curriculum.js. Topic 31 opens every subject.
+  function route(n, ...path) {
+    const entry = entries.get("uni"+n);
+    if (!entry || entry.path || path.length!==reviewCount) throw Error("Invalid study path "+n);
+    entry.path = path.map(item => Array.isArray(item) ? item : [item]);
+    entry.count = Math.max(baseCount+1,...entry.path.flatMap(([,list])=>list||[]));
+  }
+  const totalLessons = () => [...entries.values()].reduce((sum,entry)=>sum+entry.count,0);
+  const lessonCount = n => n.toLocaleString(SP.i18n.locale) + tr(
+    " " + plural(n,"урок","урока","уроков"), " lessons");
+  function summary(subject) {
+    const entry = entries.get(subject.id);
+    return lessonCount(entry.count) + " · " + reviewCount + tr(" контрольных"," review tests");
+  }
+  const additional = new Map();
+  // Leading zeroes in fixed-width binary words carry information. A
+  // decimal answer box accepts numerically equivalent shorter spellings.
+  const isDecimal = value => /^[−-]?(?:0|[1-9]\d*)(?:[.,]\d+)?$/.test(value);
+  function primers(raw) {
+    const rows = lines(raw);
+    for (let i=0; i<rows.length; i+=3) {
+      const [key,mode,truth] = fields(rows[i]);
+      const [ru,en] = rows.slice(i+1,i+3).map(fields);
+      if (additional.has(key) || !/^[01]$/.test(truth) || !en || ru.length!==en.length ||
+          ru.length<16 || !ru.every(Boolean) || !en.every(Boolean))
+        throw Error("Invalid foundation lesson "+key);
+      additional.set(key,{ru,en,truth:truth==="1",mode});
+    }
+  }
+  function primer(n,ref,lang,indexOnly) {
+    const key = n+"."+ref, item = additional.get(key);
+    if (!item) throw Error("Missing foundation lesson "+key);
+    const [title,term,opening,idea,text,example,question,correct,other,statement,prompt,right,wrong,reason] = item[lang];
+    if (indexOnly) return {ref,title,term};
+    const numeric=[item.ru,item.en].every(row=>row.slice(11,13).every(isDecimal));
+    return {ref,title,term,opening,idea,def:idea,example,question,options:[correct,other],judgement:[statement,item.truth],
+      parallelExample:item[lang==="ru"?"en":"ru"][5],depth:{text,prompt,right,wrong,reason,numeric}};
+  }
+  function arrange(entry, original, lang, indexOnly) {
+    const all = new Map(original.flatMap(s=>s.topics.map(t=>[t.ref,t])));
+    for (let ref=baseCount+1; ref<=entry.count; ref++) all.set(ref,primer(entry.n,ref,lang,indexOnly));
+    const path = entry.path || original.map(s=>[s.ref]);
+    const ordered = path.map(([ref,ids,ru,en],index)=>{
+      const source = original.find(s=>s.ref===ref);
+      const topics = ids ? ids.map(i=>all.get(i)) : source.topics.slice();
+      if (index===0) topics.unshift(all.get(31));
+      const title = ru ? tr(ru,en) : source.title;
+      return {title,ref,topics};
+    });
+    const refs = ordered.flatMap(s=>s.topics.map(t=>t?.ref));
+    if (new Set(ordered.map(s=>s.ref)).size!==reviewCount || refs.length!==entry.count ||
+        new Set(refs).size!==entry.count || refs.includes(undefined))
+      throw Error("Invalid lesson order "+entry.n);
+    return ordered;
   }
   // Keep the text compact on startup. Build blocks, activities and tasks on demand.
   function add(first, raw) {
@@ -50,7 +109,8 @@ SP.higher = (() => {
     }
   }
   function keys(entry) {
-    if (!entry.keys) entry.keys = Array.from({ length: count + sizes.length }, (_, i) =>
+    const {count} = entry;
+    if (!entry.keys) entry.keys = Array.from({ length: count + reviewCount }, (_, i) =>
       entry.id + "." + (i < count ? i + 1 : "r" + (i - count + 1)));
     return entry.keys;
   }
@@ -89,7 +149,8 @@ SP.higher = (() => {
     }
     // Keep progress, links, media and questions bound to an immutable topic id.
     // The displayed sequence can change without moving any of those references.
-    // Searching the catalogue should never build 3,090 sets of exercises.
+    // Searching the catalogue should never build full sets of exercises.
+    const count = baseCount;
     const bank = !indexOnly && exercises.has(entry.n) ? lines(exercises.get(entry.n)) : [];
     const order = SP.higher.order?.[entry.n];
     if ((!indexOnly && bank.length!==count-4) || (order && (order.length!==count || new Set(order).size!==count ||
@@ -103,7 +164,7 @@ SP.higher = (() => {
         const row = cases[entry.n+"."+ref];
         if (row) {
           const parts=row.split("|"), [text,prompt,right,wrong,reason] = parts.slice(en?5:0);
-          const numeric=[2,3,7,8].every(i=>/^[−-]?\d+(?:[.,]\d+)?$/.test(parts[i]));
+          const numeric=[2,3,7,8].every(i=>isDecimal(parts[i]));
           t.depth = {text,prompt,right,wrong,reason,numeric};
         }
         if (ref<=4) {
@@ -122,20 +183,22 @@ SP.higher = (() => {
       if (order) section.topics.sort((a,b)=>order.indexOf(a.ref)-order.indexOf(b.ref));
     }
     if (order) sections.sort((a,b)=>order.indexOf(a.topics[0].ref)-order.indexOf(b.topics[0].ref));
-    if (indexOnly) entry.index = { lang, sections };
-    else { entry.parsed = { lang, sections }; entry.index = null; }
-    return sections;
+    const ordered = arrange(entry,sections,lang,indexOnly);
+    if (indexOnly) entry.index = { lang, sections:ordered };
+    else { entry.parsed = { lang, sections:ordered }; entry.index = null; }
+    return ordered;
   }
   function subject(id) {
     const entry = entries.get(id);
-    const s = { id, n: entry.n, title: entry.title, higher: true, color: entry.faculty.color, icon: entry.icon,
+    const s = { id, n: entry.n, title: entry.title, count: entry.count, higher: true, color: entry.faculty.color, icon: entry.icon,
       group: entry.faculty.title, lessons: [], sources: SP.higher.sources(entry.n) };
     for (const [ru, en, url] of readings[entry.n] || []) {
       if (!s.sources.some(item => item[1] === url)) s.sources.push([tr(ru,en),url]);
     }
     const sections = [];
     let num = 0;
-    read(entry).forEach(({ title, topics, ref }) => {
+    const ordered = read(entry);
+    ordered.forEach(({ title, topics, ref }, moduleIndex) => {
       const section = { title, lessons: [] };
       sections.push(section);
       function addLesson(idx) {
@@ -144,7 +207,7 @@ SP.higher = (() => {
         if (!control) num++;
         let blocks, tasks;
         const lesson = {
-          id: key.split(".")[1], key, num, subject: s, control, section: title,
+          id: key.split(".")[1], key, num, subject: s, control, section: title, moduleIndex,
           title: control ? tr("Контрольная работа", "Review test") : topics[idx].title,
           terms: topics.map(t => [t.term, t.def]),
           get blocks() { return blocks || (blocks = SP.higher.blocks(this, topics, idx)); },
@@ -202,7 +265,8 @@ SP.higher = (() => {
     });
     return true;
   }
-  return { tr, entries, faculties, sizes, count, catalog, add, addDepth, extend, exercise, introQuiz, subject, lesson, progress, read,
+  return { tr, entries, faculties, baseCount, reviewCount, route, primers, additional, summary,
+    get totalLessons() { return totalLessons(); }, lessonCount, catalog, add, addDepth, extend, exercise, introQuiz, subject, lesson, progress, read,
     load, waitForPage,
     get workshops() { return [this.scienceWorkshop, this.techWorkshop, this.societyWorkshop, this.caseWorkshop]; }
   };
@@ -211,7 +275,7 @@ SP.higher = (() => {
 
 // Return to the same group and search after leaving a subject.
 SP.pages.higher = function (params = {}) {
-  const { tr, entries, faculties, count, progress, read } = SP.higher;
+  const { tr, entries, faculties, summary, progress, read } = SP.higher;
   const title = tr("Высший курс", "Higher education");
   const totals = progress();
   const normalize = SP.courseQuery;
@@ -237,7 +301,7 @@ SP.pages.higher = function (params = {}) {
         }
         const topic = section && section.topics.find(t => normalize(t.title + " " + t.term).includes(q));
         grid.append(tile({ title: entry.title, icon: entry.icon, color: entry.faculty.color },
-          tr(count + " уроков · 6 контрольных", count + " lessons · 6 tests"), progress([entry]),
+          summary(entry), progress([entry]),
           () => {
             params.scroll = $("#view").scrollTop;
             const topicKey = topic && entry.id + "." + topic.ref;
@@ -255,7 +319,7 @@ SP.pages.higher = function (params = {}) {
     el("div", { class: "wrap u-wrap", translate: "no" },
       el("div", { class: "page-head" }, el("h1", { text: title }),
         el("p", { text: tr("Выбери предмет", "Choose a subject") +
-          " · " + (entries.size * count).toLocaleString(SP.i18n.locale) + tr(" уроков", " lessons") +
+          " · " + SP.higher.lessonCount(SP.higher.totalLessons) +
           (totals.done ? tr(" · Зачтено с контрольными: ", " · Passed including tests: ") + totals.done + "/" + totals.total : "") })),
       tools,
       resume && el("button", { class: "u-resume", onclick: () => {

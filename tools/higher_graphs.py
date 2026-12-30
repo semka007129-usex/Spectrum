@@ -96,7 +96,7 @@ graph("26.12","N = K / (1 + 4 exp(−t))    •    K = 50",(0,6),lambda t:(50/(1
 graph("38.14","L(w) = (w − 3)²     •     w(n) = 3 + 4 · 0.6^n",(0,10),lambda n:16*.6**(2*n),"Показано значение потерь после каждого шага градиентного спуска из w = 7 с шагом 0,2. Значения w задаёт формула сверху.","Loss after each gradient descent step starting at w = 7 with learning rate 0.2. The formula above gives w.","n","L","points")
 plane("39.15","x = 2 cos t − sin t     •     y = 2 sin t + cos t",pi,lambda t:(2*cos(t)-sin(t),2*sin(t)+cos(t)),"Поворот точки (2, 1) вокруг начала координат на пол-оборота. Где окажется точка?","Rotate (2, 1) through half a turn around the origin. Predict the endpoint.")
 graph("39.22","h = fH / z      •     fH = 120",(1,10),lambda z:120/z,"Высота проекции h при росте глубины z. Объект не меняет своего размера и параллелен плоскости кадра.","Projected height h as depth z increases. Object size is fixed, parallel to the image plane.","z","h")
-graph("44.24","δ = FL³ / (3EI)     •     F/(3EI) = 0.01",(0,5),lambda l:.01*l**3,"Консоль с силой на свободном конце. В условных единицах сравни модуль малого прогиба при длинах 2 и 4.","Cantilever with an end load. Compare small deflection magnitudes at lengths 2 and 4 in model units.","L","δ")
+graph("44.24","δ = FL³ / (3EI)     •     F/(3EI) = 0.01 mm/m³",(0,5),lambda l:.01*l**3,"При неизменной поперечной силе на конце консоли длина L дана в метрах, прогиб δ в миллиметрах. Сравни прогибы при L = 2 м и L = 4 м.","A cantilever carries a constant transverse tip load. Length L is in metres and deflection δ in millimetres. Compare deflections at L = 2 m and L = 4 m.","L (m)","δ (mm)")
 graph("46.22","sin t     •     sin(t − π/3)",(0,4*pi),lambda t:(sin(t),sin(t-pi/3)),"Зелёный сигнал отстаёт от синего. Сравни положения соседних максимумов двух сигналов.","Green lags blue. Compare neighbouring peaks of the two signals.","t","u")
 graph("47.19","u = 3 sin t     •     −2 ≤ v ≤ 2",(0,4*pi),lambda t:(3*sin(t),min(2,max(-2,3*sin(t)))),"Синяя синусоида ограничена на уровнях −2 и 2. Где форма выходного сигнала отличается от исходной?","Blue sine wave clipped at −2 and 2. Where does the output differ from the input?","t","u")
 graph("50.21","v = 1 − x²     •     x = r / R",(-1,1),lambda x:1-x*x,"Нормированный профиль установившегося ламинарного течения в круглой трубе. Здесь r — координата вдоль диаметра от оси со знаком.","Normalised fully developed laminar flow in a circular pipe. Here r is signed position across the diameter from the axis.","x","v")
@@ -172,6 +172,12 @@ def render(key,entry):
     with subprocess.Popen(args,stdin=subprocess.PIPE) as p:
         for i in range(10*RATE):
             u=max(0,min(1,(i-.6*RATE)/(8.7*RATE)))
+            if key=="44.24":
+                # Hold the two readings requested in the lesson at exactly 2 m and 4 m.
+                for start,stop,left,right in ((9,51,0,.4),(51,65,.4,.4),(65,107,.4,.8),(107,121,.8,.8),(121,140,.8,1)):
+                    if start<=i<=stop:
+                        u=left+(right-left)*(i-start)/(stop-start)
+                        break
             j=round(samples*u)
             canvas=bg.copy()
             m.draw=ImageDraw.Draw(canvas)

@@ -290,10 +290,10 @@ SP.extend("physics", { into: "Электродинамика и современ
   },
   {
     id: "relativity", title: "Специальная теория относительности", grade: "11",
-    lead: "Скорость света — предел. Время замедляется, а масса — это энергия: E = mc².",
+    lead: "Два наблюдателя движутся друг относительно друга. Совпадут ли их измерения времени и скорости света в вакууме? Разберёмся, чем энергия покоя тела связана с его массой.",
     blocks: [
       P("В **1905 году** **Альберт Эйнштейн** построил специальную теорию относительности (СТО). Она основана на двух постулатах и меняет привычные представления о пространстве и времени при скоростях, близких к скорости света."),
-      T(["Постулат или следствие", "Смысл"], [["1-й постулат", "законы природы одинаковы во всех инерциальных системах отсчёта"], ["2-й постулат", "скорость света в вакууме одинакова для всех наблюдателей: c ≈ 300 000 км/с"], ["Предельная скорость", "ни одно тело не может двигаться быстрее света"], ["Замедление времени", "движущиеся часы идут медленнее (заметно лишь при скоростях, близких к c)"], ["Энергия и масса", "E = m · c² — масса содержит огромную энергию"]]),
+      T(["Постулат или следствие", "Смысл"], [["1-й постулат", "законы природы одинаковы во всех инерциальных системах отсчёта"], ["2-й постулат", "скорость света в вакууме одинакова для всех наблюдателей: c ≈ 300 000 км/с"], ["Предельная скорость", "тело с ненулевой массой нельзя разогнать до скорости света в вакууме"], ["Замедление времени", "в данной инерциальной системе движущиеся относительно неё часы идут медленнее покоящихся в ней часов"], ["Энергия и масса", "E₀ = mc² — энергия покоя тела массы m, где c — скорость света в вакууме"]]),
       PICS([["img/photo/einstein.jpg", "Альберт Эйнштейн", "Нобелевская премия 1921 года — за объяснение фотоэффекта."]], "Учёный · нажми"),
       NOTE("Поправки теории относительности учитываются в спутниковой навигации **ГЛОНАСС** и **GPS**: без них ошибка определения координат росла бы примерно на 10 км в сутки.", "Где это нужно", "fact"),
     ],
@@ -314,7 +314,7 @@ SP.extend("physics", { into: "Практикум: решаем задачи по
     id: "pr-momentum", title: "Практикум: импульс и законы сохранения", grade: "9–10",
     lead: "Столкновения, выстрелы, прыжки с лодки — задачи на сохранение импульса и энергии.",
     blocks: [
-      HOW,
+      { ...HOW },
       T(["Закон / формула", "Запись"], [["Импульс", "p = m · v"], ["Сохранение импульса", "m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′"], ["Неупругий удар (тела слиплись)", "v = (m₁v₁ + m₂v₂) / (m₁ + m₂)"], ["Отдача (было в покое)", "m₁v₁ = m₂v₂"], ["Кинетическая энергия", "Eк = m · v² / 2"], ["Потенциальная энергия", "Eп = m · g · h"]]),
       CALC({ title: "Калькулятор: скорость после неупругого удара", f: "(m1*v1+m2*v2)/(m1+m2)", show: "(m₁v₁ + m₂v₂) / (m₁ + m₂)", out: ["v", "общая скорость", "м/с"], digits: 2, inputs: [["m1", "масса 1", "кг", 2], ["v1", "скорость 1", "м/с", 3], ["m2", "масса 2", "кг", 1], ["v2", "скорость 2 (против — со знаком минус)", "м/с", 0]] }),
       SOLVE("Тележка массой 2 кг, движущаяся со скоростью 3 м/с, сцепляется с неподвижной тележкой массой 1 кг. Найди скорость после сцепки.", [["Дано", "m₁ = 2 кг, v₁ = 3 м/с, m₂ = 1 кг, v₂ = 0"], ["Закон сохранения импульса", "m₁v₁ = (m₁ + m₂)v"], ["Решение", "v = 6 / 3 = 2 м/с"], ["Ответ", "2 м/с"]], "Задача 1"),
@@ -333,9 +333,9 @@ SP.extend("physics", { into: "Практикум: решаем задачи по
     id: "pr-electro", title: "Практикум: работа и мощность тока, расход электроэнергии", grade: "8",
     lead: "Считаем, сколько электроэнергии тратят приборы и сколько это стоит.",
     blocks: [
-      HOW,
+      { ...HOW },
       T(["Формула", "Что найдём"], [["P = U · I", "мощность"], ["A = P · t", "работа (энергия); в кВт·ч — P в кВт, t в часах"], ["Стоимость = A · тариф", "плата за электричество"], ["Q = I² · R · t", "теплота в проводнике"], ["I = P / U", "сила тока прибора"]]),
-      CALC({ title: "Калькулятор: стоимость работы прибора", f: "P/1000*t*c", show: "P(кВт) · t(ч) · тариф", out: ["S", "стоимость", "р."], digits: 2, inputs: [["P", "мощность", "Вт", 2000], ["t", "время работы", "ч", 0.25], ["c", "тариф", "р./кВт·ч", 6]] }),
+      CALC({ title: "Калькулятор: стоимость работы прибора", f: "P/1000*t*c", show: "(P / 1 000) · t · c", out: ["S", "стоимость", "р."], digits: 2, inputs: [["P", "мощность", "Вт", 2000], ["t", "время работы", "ч", 0.25], ["c", "тариф", "р./кВт·ч", 6]] }),
       SOLVE("Чайник мощностью 2 кВт работает 6 минут. Сколько стоит вскипятить воду при тарифе 6 р. за кВт·ч?", [["Время в часах", "6 мин = 0,1 ч"], ["Энергия", "A = 2 кВт · 0,1 ч = 0,2 кВт·ч"], ["Стоимость", "0,2 · 6 = 1,2 р."], ["Ответ", "1 р. 20 к."]], "Задача 1"),
       SOLVE("Какая сила тока в утюге мощностью 1100 Вт при напряжении 220 В?", [["Формула", "I = P / U"], ["Вычисление", "I = 1100 / 220 = 5 А"], ["Ответ", "5 А"]], "Задача 2"),
     ],
@@ -352,7 +352,7 @@ SP.extend("physics", { into: "Практикум: решаем задачи по
     id: "pr-thermo", title: "Практикум: газовые законы и термодинамика", grade: "10",
     lead: "Уравнение Менделеева — Клапейрона, изопроцессы и КПД — задачи ЕГЭ с калькулятором.",
     blocks: [
-      HOW,
+      { ...HOW },
       T(["Закон", "Формула", "Условие"], [["Менделеева — Клапейрона", "pV = νRT, R = 8,31 Дж/(моль·К)", "любое состояние газа"], ["Бойля — Мариотта (изотермический)", "p₁V₁ = p₂V₂", "T = const"], ["Гей-Люссака (изобарный)", "V₁/T₁ = V₂/T₂", "p = const"], ["Шарля (изохорный)", "p₁/T₁ = p₂/T₂", "V = const"], ["Работа газа при p = const", "A = p · ΔV", ""], ["Первый закон термодинамики", "Q = ΔU + A", ""]]),
       CALC({ title: "Калькулятор: давление газа", f: "nu*8.31*T/V", show: "p = νRT / V", out: ["p", "давление", "Па"], digits: 0, inputs: [["nu", "количество вещества ν", "моль", 2], ["T", "температура T", "К", 300], ["V", "объём V", "м³", 0.05]] }),
       SOLVE("Газ при постоянной температуре сжали с 6 л до 2 л. Начальное давление 100 кПа. Найди конечное давление.", [["Закон Бойля — Мариотта", "p₁V₁ = p₂V₂"], ["Решение", "p₂ = 100 · 6 / 2 = 300 кПа"], ["Ответ", "300 кПа"]], "Задача 1"),
@@ -373,15 +373,122 @@ SP.extend("physics", { into: "Практикум: решаем задачи по
 SP.gen("physics", ["density"], () => { const rho = pick([900, 1000, 2700, 7800, 11300]), V = pick([0.001, 0.002, 0.005, 0.01]); return num(generatedPrompt("Find the mass of an object with volume {0} m³ and density {1} kg/m³.")`Найди массу тела объёмом ${String(V).replace(".", ",")} м³ из вещества плотностью ${rho} кг/м³.`, fmt(rho * V), { post: "кг" }); });
 SP.gen("physics", ["gravity-weight"], () => { const m = R(2, 90); return num(generatedPrompt("Find the gravitational force on an object of mass {0} kg (g = 10 N/kg).")`Найди силу тяжести, действующую на тело массой ${m} кг (g = 10 Н/кг).`, m * 10, { post: "Н" }); });
 SP.gen("physics", ["friction"], () => { const k = R(1, 9) * 50, x = R(1, 10); return num(generatedPrompt("A spring with stiffness {0} N/m stretches by {1} cm. Find the magnitude of the spring force.")`Пружину жёсткостью ${k} Н/м растянули на ${x} см. Найди силу упругости.`, fmt(k * x / 100), { post: "Н" }); });
-SP.gen("physics", ["atm-pressure"], () => { const F = R(1, 9) * 50, s1 = pick([5, 10, 20]), k = R(5, 50); return num(generatedPrompt("In a hydraulic press, a force of {1} N acts on a piston of area {0} cm². The other piston has area {2} cm². Find the force on that piston.")`Гидравлический пресс: на малый поршень площадью ${s1} см² давят с силой ${F} Н. Площадь большого поршня ${s1 * k} см². Найди силу на большом поршне.`, F * k, { post: "Н" }); });
-SP.gen("physics", ["momentum", "pr-momentum"], () => { const m = R(1, 9), v = R(2, 20); return num(generatedPrompt("Find the momentum of a body of mass {0} kg moving at {1} m/s.")`Найди импульс тела массой ${m} кг, движущегося со скоростью ${v} м/с.`, m * v, { post: "кг·м/с" }); });
-SP.gen("physics", ["circular"], () => { const v = R(2, 10) * 2, Rr = pick([10, 20, 40, 50, 100]); return num(generatedPrompt("An object travels in a circle of radius {0} m at {1} m/s. Find its centripetal acceleration.")`Тело движется по окружности радиусом ${Rr} м со скоростью ${v} м/с. Найди центростремительное ускорение.`, fmt(v * v / Rr), { post: "м/с²" }); });
+SP.gen("physics", ["atm-pressure"], () => { const F = R(1, 9) * 50, s1 = pick([5, 10, 20]), k = R(5, 50); return num(generatedPrompt("In an ideal hydraulic press with equal piston heights, a force of {1} N acts on a piston of area {0} cm². The other piston has area {2} cm². Find the force on that piston.")`В идеальном гидравлическом прессе поршни на одной высоте. На малый поршень площадью ${s1} см² давят с силой ${F} Н. Площадь большого поршня ${s1 * k} см². Найди силу на большом поршне.`, F * k, { post: "Н" }); });
+SP.gen("physics", ["momentum", "pr-momentum"], () => { const m = R(1, 9), v = R(2, 20); return num(generatedPrompt("Find the magnitude of the momentum of a body with mass {0} kg moving at {1} m/s.")`Найди модуль импульса тела массой ${m} кг, движущегося со скоростью ${v} м/с.`, m * v, { post: "кг·м/с" }); });
+SP.gen("physics", ["circular"], () => { const v = R(2, 10) * 2, Rr = pick([10, 20, 40, 50, 100]); return num(generatedPrompt("An object moves uniformly in a circle of radius {0} m at {1} m/s. Find its centripetal acceleration.")`Тело равномерно движется по окружности радиусом ${Rr} м со скоростью ${v} м/с. Найди центростремительное ускорение.`, fmt(v * v / Rr), { post: "м/с²" }); });
 SP.gen("physics", ["phase"], () => { const m = R(1, 9); return num(generatedPrompt("How much heat is needed to melt {0} kg of ice at 0 °C (λ = 340 kJ/kg)?")`Сколько теплоты нужно, чтобы расплавить ${m} кг льда при 0 °C (λ = 340 кДж/кг)?`, m * 340, { post: "кДж" }); });
-SP.gen("physics", ["engines", "thermodynamics"], () => { const Q = R(2, 10) * 100, p = pick([20, 25, 30, 40, 50]); return num(generatedPrompt("An engine takes in {0} kJ of heat and does {1} kJ of work. Find its efficiency.")`Двигатель получил ${Q} кДж теплоты и совершил работу ${Q * p / 100} кДж. Найди КПД.`, p, { post: "%" }); });
+SP.gen("physics", ["engines", "thermodynamics"], () => { const Q = R(2, 10) * 100, p = pick([20, 25, 30, 40, 50]); return num(generatedPrompt("In one cycle a heat engine absorbs {0} kJ from its hot reservoir and does {1} kJ of net work. Find its efficiency.")`За цикл двигатель получил от нагревателя ${Q} кДж теплоты и совершил полезную работу ${Q * p / 100} кДж. Найди КПД.`, p, { post: "%" }); });
 SP.gen("physics", ["current-power", "pr-electro"], () => { const P = pick([100, 500, 1000, 1500, 2000]), t = pick([2, 4, 5, 10]); return num(generatedPrompt("A {0} W device runs for {1} h. How much energy does it use?")`Прибор мощностью ${P} Вт работал ${t} ч. Сколько энергии он израсходовал?`, fmt(P * t / 1000), { post: "кВт·ч" }); });
-SP.gen("physics", ["lenses"], () => { const F = pick([0.1, 0.125, 0.2, 0.25, 0.5, 1]); return num(generatedPrompt("A lens has a focal length of {0} m. Find its optical power.")`Фокусное расстояние линзы ${String(F).replace(".", ",")} м. Найди её оптическую силу.`, fmt(1 / F), { post: "дптр" }); });
-SP.gen("physics", ["mkt"], () => { const t = R(-50, 120); return num(generatedPrompt("Convert {0} °C to kelvins.")`Переведи ${t} °C в кельвины.`, t + 273, { post: "К" }); });
+SP.gen("physics", ["lenses"], () => { const F = pick([0.1, 0.125, 0.2, 0.25, 0.5, 1]); return num(generatedPrompt("A converging lens in air has a focal length of {0} m. Find its optical power.")`Фокусное расстояние собирающей линзы в воздухе ${String(F).replace(".", ",")} м. Найди её оптическую силу.`, fmt(1 / F), { post: "дптр" }); });
+SP.gen("physics", ["mkt"], () => { const t = R(-50, 120); return num(generatedPrompt("Convert {0} °C to kelvins, rounded to the nearest kelvin. Use T = t + 273.15.")`Переведи ${t} °C в кельвины и округли до целого. Используй T = t + 273,15.`, Math.round(t + 273.15), { post: "К" }); });
 SP.gen("physics", ["em-waves"], () => { const f = pick([50, 100, 150, 300]); return num(generatedPrompt("Find the wavelength for a radio frequency of {0} MHz (c = 3 × 10⁸ m/s).")`Найди длину волны радиостанции с частотой ${f} МГц (c = 3·10⁸ м/с).`, fmt(300 / f), { post: "м" }); });
-SP.gen("physics", ["pr-thermo"], () => { const p = R(1, 5) * 50, V1 = R(2, 6) * 2, k = pick([2, 4]); return num(generatedPrompt("At constant temperature, a gas is compressed from {0} L to {1} L. Its initial pressure is {2} kPa. Find its final pressure.")`При T = const газ сжали с ${V1} л до ${fmt(V1 / k)} л. Начальное давление ${p} кПа. Найди конечное давление.`, p * k, { post: "кПа" }); });
+SP.gen("physics", ["pr-thermo","gas-laws"], () => { const p = R(1, 5) * 50, V1 = R(2, 6) * 2, k = pick([2, 4]); return num(generatedPrompt("At constant temperature, a fixed amount of ideal gas is compressed from {0} L to {1} L. Its initial pressure is {2} kPa. Find its final pressure.")`Постоянное количество идеального газа при неизменной температуре сжали с ${V1} л до ${fmt(V1 / k)} л. Начальное давление ${p} кПа. Найди конечное давление.`, p * k, { post: "кПа" }); });
+
+// Vary the physical condition as well as the numbers. Keep the two languages
+// on exactly the same samples and show units in the response controls.
+SP.gen("physics", ["mkt"], () => {
+  const M=pick([4,18,28,32,44]),m=R(2,18)*M;
+  return num(generatedPrompt("A sample has mass {0} g and molar mass {1} g/mol. Find the amount of substance.")`Масса образца ${m} г, молярная масса ${M} г/моль. Найди количество вещества.`, m/M, {post:"моль"});
+});
+SP.gen("physics", ["mkt"], () => {
+  const n=R(2,14),M=pick([4,18,28,32,44]);
+  return num(generatedPrompt("A sample contains {0} mol of a substance of molar mass {1} g/mol. What is its mass?")`В образце ${n} моль вещества с молярной массой ${M} г/моль. Найди массу образца.`, n*M, {post:"г"});
+});
+SP.gen("physics", ["gas-laws"], () => {
+  const p=R(2,15)*10,T=pick([200,250,300,350]),k=pick([2,3]);
+  return num(generatedPrompt("A fixed sample of ideal gas at {0} kPa is heated from {1} K to {2} K at constant volume. Find the final pressure.")`Данную порцию идеального газа при давлении ${p} кПа нагрели от ${T} K до ${k*T} K при неизменном объёме. Найди конечное давление.`, p*k, {post:"кПа"});
+});
+SP.gen("physics", ["gas-laws"], () => {
+  const v=R(3,25),T=pick([300,400,500,600]);
+  return num(generatedPrompt("A fixed sample of ideal gas occupies {0} L at {1} K. Find its volume after cooling to {2} K at constant pressure.")`Порция идеального газа занимает ${v} л при ${T} K. Найди объём после охлаждения до ${T/2} K при постоянном давлении.`, fmt(v/2), {post:"л"});
+});
+SP.gen("physics", ["gas-laws"], () => {
+  const a=R(15,35),b=R(45,90);
+  return num(generatedPrompt("The two components of an ideal gas mixture have partial pressures of {0} kPa and {1} kPa. Find the total pressure.")`У двух компонентов смеси идеальных газов парциальные давления ${a} кПа и ${b} кПа. Чему равно полное давление смеси?`, a+b, {post:"кПа"});
+});
+SP.gen("physics", ["s25-humidity"], () => {
+  const sat=pick([1000,1500,2000,2500,3000,3500]),p=sat*R(2,9)/10;
+  return num(generatedPrompt("Water vapour has a partial pressure of {0} Pa. The saturation vapour pressure is {1} Pa. Find the relative humidity as a percentage.")`Парциальное давление водяного пара ${p} Па, давление насыщения ${sat} Па. Найди относительную влажность в процентах.`,100*p/sat,{post:"%"});
+});
+SP.gen("physics", ["s25-humidity"], () => {
+  const h=R(3,18)*5,sat=R(12,40)*100;
+  return num(generatedPrompt("The relative humidity is {0}%. The saturation vapour pressure is {1} Pa. Find the partial pressure of water vapour.")`Относительная влажность ${h} %, давление насыщения ${sat} Па. Найди парциальное давление водяного пара.`,h*sat/100,{post:"Па"});
+});
+SP.gen("physics", ["thermodynamics","pr-thermo"], () => {
+  const q=R(3,12)*100,a=R(1,11)*50;
+  return num(generatedPrompt("A gas absorbs {0} J of heat and does {1} J of work. Find the signed change in internal energy.")`Газ получил ${q} Дж теплоты и совершил работу ${a} Дж. Найди изменение внутренней энергии с учётом знака.`, q-a, {post:"Дж"});
+});
+SP.gen("physics", ["thermodynamics","pr-thermo"], () => {
+  const t=pick([400,500,600,700,800,900]),eta=R(3,12)*5;
+  return num(generatedPrompt("A Carnot engine works between {0} K and {1} K. Find its efficiency as a percentage.")`Машина Карно работает между ${t} K и ${t*(100-eta)/100} K. Найди её КПД в процентах.`, eta, {post:"%"});
+});
+SP.gen("physics", ["s25-pvwork","pr-thermo"], () => {
+  const p=R(3,25)*10,v=R(3,12),d=pick([-2,-1,1,2,3,4]);
+  return num(generatedPrompt("A gas changes volume slowly from {0} L to {1} L at a constant pressure of {2} kPa. Find the signed work done by the gas.")`Объём газа медленно изменился с ${v} л до ${v+d} л при постоянном давлении ${p} кПа. Найди работу самого газа с учётом знака.`, p*d, {post:"Дж"});
+});
+SP.gen("physics", ["induction"], () => {
+  const u=R(4,24)*10,n=pick([500,1000,1500]),r=pick([2,5,10]);
+  return num(generatedPrompt("An ideal transformer has {0} V across its primary. There are {1} primary and {2} secondary turns. Find the secondary voltage.")`На первичной обмотке идеального трансформатора ${u} В. У неё ${n} витков, у вторичной ${n/r} витков. Найди вторичное напряжение.`,u/r,{post:"В"});
+});
+SP.gen("physics", ["induction"], () => {
+  const u=R(2,16)*2,n=pick([40,80,120,160]),k=R(2,8);
+  return num(generatedPrompt("An ideal transformer has {0} primary turns. It raises the voltage from {1} V to {2} V. How many turns are in the secondary winding?")`Первичная обмотка идеального трансформатора содержит ${n} витков. Напряжение повышается с ${u} В до ${u*k} В. Сколько витков во вторичной обмотке?`,n*k);
+});
+SP.gen("physics", ["induction"], () => {
+  const N=R(2,12)*100,f=R(1,8),t=pick([1,2,5,10]);
+  return num(generatedPrompt("A coil has {0} turns. The flux through each changes uniformly by {1} mWb in {2} s. Find the magnitude of the induced emf.")`В катушке ${N} витков. Поток через каждый виток равномерно изменился на ${f} мВб за ${t} с. Найди модуль ЭДС индукции.`,fmt(N*f/(1000*t)),{post:"В"});
+});
+SP.gen("physics", ["induction"], () => {
+  const f=pick([25,40,50,60,100,200]),t=R(2,9);
+  return num(generatedPrompt("A sinusoidal current has a frequency of {0} Hz. How many times does it reverse direction in {1} s, starting at a peak?")`Частота синусоидального тока ${f} Гц. Сколько раз за ${t} с ток сменит направление, если начать отсчёт с максимума?`,2*f*t);
+});
+SP.gen("physics", ["em-waves"], () => {
+  const l=pick([2,3,4,5,6,10,12,15,20,25,30,50,60,75]);
+  return num(generatedPrompt("A radio wave in a vacuum has wavelength {0} m. Find its frequency in MHz using c = 300 million m/s.")`В вакууме длина радиоволны ${l} м. Найди частоту в МГц, считая c = 300 млн м/с.`,300/l,{post:"МГц"});
+});
+SP.gen("physics", ["em-waves"], () => {
+  const t=R(2,25);
+  return num(generatedPrompt("A radar echo returns after {0} microseconds. Find the distance to the target if the pulse travels 300 metres per microsecond.")`Сигнал радара вернулся через ${t} мкс. Найди расстояние до цели, если за микросекунду сигнал проходит 300 метров.`,150*t,{post:"м"});
+});
+SP.gen("physics", ["wave-optics"], () => {
+  const lambda=R(18,39)*20;
+  return num(generatedPrompt("Two sources start in phase. The wavelength in the medium is {0} nm. With no extra phase shifts, what is the least positive path difference giving an interference minimum?")`Два источника колеблются синфазно. Длина волны в среде ${lambda} нм. Какова наименьшая положительная разность хода для минимума интерференции, если дополнительных сдвигов фазы нет?`,lambda/2,{post:"нм"});
+});
+SP.gen("physics", ["wave-optics"], () => {
+  const lambda=R(19,38)*20,m=R(2,8);
+  return num(generatedPrompt("Two waves start in phase, with wavelength {0} nm. A maximum occurs when the path difference is {1} wavelengths. Find this path difference.")`Две волны с длиной волны ${lambda} нм исходят от синфазных источников. В точке максимума разность хода равна ${m}λ. Найди разность хода.`,lambda*m,{post:"нм"});
+});
+SP.gen("physics", ["wave-optics"], () => {
+  const lambda=R(19,38)*20,m=R(1,4);
+  return num(generatedPrompt("Light of wavelength {0} nm strikes a grating normally. A maximum of order {1} occurs at 30° to the normal. Find the grating spacing.")`Свет с длиной волны ${lambda} нм падает нормально на решётку. Максимум порядка ${m} наблюдается под углом 30° к нормали. Найди период решётки.`,2*lambda*m,{post:"нм"});
+});
+SP.gen("physics", ["quantum"], () => {
+  const W=R(2,6),E=W+R(1,9);
+  return num(generatedPrompt("A photon of energy {0} eV ejects an electron from a metal with work function {1} eV. What is the greatest possible kinetic energy of the electron?")`Фотон с энергией ${E} эВ выбил электрон из металла с работой выхода ${W} эВ. Какова наибольшая возможная кинетическая энергия электрона?`,E-W,{post:"эВ"});
+});
+SP.gen("physics", ["quantum"], () => {
+  const W=R(2,6),K=R(1,12);
+  return num(generatedPrompt("The work function is {0} eV. The maximum electron kinetic energy is {1} eV. Find the photon energy in the single-photon effect.")`Работа выхода равна ${W} эВ. Максимальная кинетическая энергия электрона ${K} эВ. Найди энергию фотона при однофотонном фотоэффекте.`,W+K,{post:"эВ"});
+});
+SP.gen("physics", ["quantum"], () => {
+  const K=R(1,12),E=K+R(2,6);
+  return num(generatedPrompt("In single-photon emission the maximum kinetic energy is {0} eV for photons of energy {1} eV. Find the work function.")`В однофотонном режиме максимальная кинетическая энергия электрона ${K} эВ при энергии фотона ${E} эВ. Определи работу выхода.`,E-K,{post:"эВ"});
+});
+SP.gen("physics", ["relativity"], () => {
+  const sec=R(1,15)*4;
+  return num(generatedPrompt("A spacecraft moves at 60% of light speed relative to a lab. Its onboard clock measures {0} s between two events at that clock. What interval does the lab measure?")`Корабль движется со скоростью 60 % скорости света относительно лаборатории. Между двумя событиями у бортовых часов по этим часам прошло ${sec} с. Какой интервал измерят в лаборатории?`,sec*5/4,{post:"с"});
+});
+SP.gen("physics", ["relativity"], () => {
+  const len=R(2,60)*5;
+  return num(generatedPrompt("A spacecraft of rest length {0} m moves lengthwise at 80% of light speed relative to a lab. What length does the lab measure?")`Длина покоя корабля ${len} м. Он движется вдоль своей оси со скоростью 80 % скорости света относительно лаборатории. Какую длину измерят в лаборатории?`,len*3/5,{post:"м"});
+});
+SP.gen("physics", ["s25-polarizer"], () => {
+  const q=R(2,40)*4,angle=pick([30,45,60]);
+  return num(generatedPrompt("After the first ideal linear polarizer the intensity is {0} units. The axes are {1}° apart. Find the intensity in the same units after the second ideal polarizer.")`После первого идеального линейного фильтра интенсивность ${q} условных единиц. Угол между осями фильтров ${angle}°. Найди интенсивность в тех же единицах после второго идеального фильтра.`,q*({30:3,45:2,60:1}[angle])/4);
+});
+SP.gen("physics", ["s25-parallax"], () => {
+  const d=pick([2,4,5,8,10,20,25,40,50,100]);
+  return num(generatedPrompt("A star has a maximum full six-month parallax shift of {0} arcseconds. Assume negligible measurement error. Find its distance.")`Полный максимальный параллактический сдвиг за полгода равен ${fmt(2/d)}″. Погрешностью можно пренебречь. Найди расстояние до звезды.`,d,{post:"пк"});
+});
 
 })();

@@ -37,7 +37,7 @@ def measure(browser, root, lang, rate):
           low_power: !!SP.lowPower
         })""")
         row["js_heap_mib"] = round(used / 1048576, 2)
-        if errors or row["lang"] != lang or row["count"] != 1140:
+        if errors or row["lang"] != lang or row["count"] != {"2.0.0": 1140, "2.5.0": 1374}.get(row["version"], 1374):
             raise RuntimeError((row, errors))
         return row
 

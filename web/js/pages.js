@@ -110,7 +110,7 @@ SP.guides = {
   basic: { art: "innokenty", eyes: [[460,257,39,41], [575,270,39,41]],
     name: "Иннокентий", en: "Innokenty",
     bio: "Проводник по базовому курсу. В его книге между формулами спрятаны карты и засушенные листья. Спроси его о чём угодно, и он откроет нужную страницу.",
-    bioEn: "Your guide to the basic course. He keeps maps and pressed leaves among the formulas in his book. Ask him anything and he’ll find the right page." },
+    bioEn: "Your guide to the core curriculum. He keeps maps and pressed leaves among the formulas in his book. Ask him anything and he’ll find the right page." },
   higher: { art: "professor", eyes: [[419,253,40,44], [532,269,41,43]],
     name: "Профессор Печин", en: "Professor Pechin",
     bio: "Преподаватель высшего курса. Однажды он объяснил производную на примере остывающего чая. С тех пор студенты приносят на лекции по две кружки.",
@@ -182,6 +182,13 @@ SP.privacySection = function () {
 };
 
 SP.pages.about = function () {
+  const school = SP.subjects.flatMap(s=>s.lessons);
+  const lessons = school.filter(l=>!l.control && !l.exam && !l.practice).length;
+  const exams = school.filter(l=>l.exam).length;
+  const reviews = school.length - lessons - exams;
+  const fields = SP.higher.faculties.length;
+  const higherReviews = SP.higher.reviewCount * SP.higher.entries.size;
+  const en = SP.courseText.english;
   const contact = (icon, color, label, value, action) => el("button", { class: "contact", onclick: action },
     el("div", { class: "ci", style: { background: color } }, SP.icon(icon)), el("div", null, el("small", { text: label }), el("b", { text: value })));
   const copy = async (txt, msg) => {
@@ -194,11 +201,18 @@ SP.pages.about = function () {
       el("div", { class: "about-hero" }, el("img", { src: "img/logo.png", alt: "Spectrum" }),
         el("div", null, el("h1", { text: "Spectrum" }), el("p", { text: "Интерактивные образовательные курсы · версия " + SP.version }))),
       el("div", { class: "card" }, el("h2", { text: "О программе" }),
-        el("p", { text: "Spectrum — бесплатная программа для самостоятельного обучения школьников и студентов. Каждый урок — это короткие объяснения простым языком, анимации, интерактивные схемы и задания, которые можно трогать руками: перетаскивать, собирать, проверять." }),
-        el("p", { text: "Spectrum ориентирован на российские образовательные стандарты (ФГОС). Учиться можно на русском и английском языках. Прогресс сохраняется на твоём компьютере. Зелёная рамка отмечает уроки, пройденные без ошибок, красная — уроки с ошибками." }),
-        el("p", { html: SP.i18n.language === "en"
-          ? `The <b>Basic course</b> includes ${SP.subjects.length} subjects and ${SP.totalProgress().total} lessons. <b>Higher education</b> covers ${SP.higher.entries.size} subjects in eight fields. Each subject has 30 lessons and six review tests.`
-          : `В разделе «<b>Базовый курс</b>» доступно ${SP.subjects.length} школьных предметов и ${SP.totalProgress().total} уроков. В разделе «<b>Высший курс</b>» — ${SP.higher.entries.size} предмета по восьми направлениям. В каждом предмете 30 уроков и шесть контрольных работ.` }),
+        el("p", { translate:"no", text: en
+          ? "Spectrum is a free self-study app for school and university students. Explore an example, try an interactive model and check your reasoning with practice questions."
+          : "Spectrum — бесплатная программа для самостоятельного обучения школьников и студентов. Начни с примера, исследуй интерактивную модель и проверь свои рассуждения в заданиях." }),
+        el("p", { translate:"no", text: en
+          ? "The school curriculum follows Russian educational standards. You can study in Russian or English. Progress is stored on your device. For lesson exercises, a green border means all answers are correct. Practice exams have their own targets, shown with the results. A red border means the activity needs another attempt."
+          : "Школьные курсы ориентированы на российские образовательные стандарты (ФГОС). Учиться можно на русском и английском языках. Прогресс хранится на твоём устройстве. Урок получает зелёную рамку за все правильные ответы. У тренировочных экзаменов свои пороги, они указаны на экране результата. Красная рамка означает, что стоит попробовать ещё раз." }),
+        el("p", { translate:"no" }, el("b",{text:en ? "Core curriculum" : "Базовый курс"}), en
+          ? " · " + SP.subjects.length + " subjects, " + lessons + " lessons, " + reviews + " practice and review activities, " + exams + " exams."
+          : " · Предметов — " + SP.subjects.length + ", уроков — " + lessons + ", тренировочных и контрольных работ — " + reviews + ", экзаменов — " + exams + "."),
+        el("p", { translate:"no" }, el("b",{text:en ? "Higher education" : "Высший курс"}), en
+          ? " · " + fields + " fields, " + SP.higher.entries.size + " subjects, " + SP.higher.totalLessons + " lessons and " + higherReviews + " review tests."
+          : " · Направлений — " + fields + ", дисциплин — " + SP.higher.entries.size + ", уроков — " + SP.higher.totalLessons + ", контрольных работ — " + higherReviews + "."),
         el("p", { class: "about-edition", translate: "no", text: SP.i18n.language === "en"
           ? "The 2026 edition uses sources available in 2026. Statistics refer to the periods indicated. Check the law in force on the date of the event."
           : "Материалы этой версии подготовлены по источникам, доступным в 2026 году. Статистика относится к указанным периодам. Правовые нормы сверяй с редакцией закона на дату события." })),
@@ -226,7 +240,7 @@ SP.pages.about = function () {
       el("div", { class: "card" }, el("h2", { text: "Авторские права" }),
         el("div", { class: "license", html: `
           <p>© 2026 mrsemkaz. Все права защищены. Программа Spectrum, её код, дизайн, иллюстрации и учебные тексты являются объектами авторского права (ст. 1259 ГК РФ).</p>
-          <p>${SP.i18n.language === 'en' ? "Learning materials draw on textbooks from the federal list and publicly available sources. Each lesson lists its sources under Lesson material. Art reproductions are in the public domain and come from Wikimedia Commons. Photographs, music and video come from Wikimedia Commons and other sources under the terms stated with the individual media. Living World cards list the creator, license and original source for each illustration. Flags are from flagcdn.com. The base map is from Natural Earth (public domain). The Globe uses NASA Blue Marble imagery, Natural Earth terrain and Leaflet (© Volodymyr Agafonkin, BSD-2). The Russian and English–Russian dictionaries use Wiktionary data (ru.wiktionary.org, CC BY-SA 4.0, via Wiktextract and kaikki.org), with vocabulary chosen using FrequencyWords (H. Dave, CC BY-SA 4.0) and lesson materials. OGE and EGE tasks are practice questions modelled on FIPI sample papers. Manrope and Lora are distributed under SIL Open Font License 1.1. Microsoft Edge WebView2 © Microsoft Corporation." : "Учебные материалы составлены на основе школьных учебников, входящих в федеральный перечень, и открытых источников; ссылки на источники приведены в каждом уроке в окне «Материал». Репродукции картин — произведения, перешедшие в общественное достояние (Wikimedia Commons). Фотографии взяты из Wikimedia Commons и других источников. В карточках «Живого мира» под каждой иллюстрацией указаны автор, лицензия и ссылка на оригинал. Музыкальные записи и видео — Wikimedia Commons (общественное достояние, CC BY, CC BY-SA). Флаги — flagcdn.com. Картографическая основа — Natural Earth (общественное достояние). Карта раздела «Глобус» — снимки NASA Blue Marble и рельеф Natural Earth (общественное достояние), движок карты — Leaflet (© В. Агафонкин, лицензия BSD-2). Русский и англо-русский словари Справочника составлены по материалам Викисловаря (ru.wiktionary.org, лицензия CC BY-SA 4.0; выгрузка wiktextract, kaikki.org), слова подобраны по частотному словарю FrequencyWords (H. Dave, CC BY-SA 4.0) и текстам уроков. Задания в формате ОГЭ и ЕГЭ составлены по структуре демоверсий ФИПИ и являются тренировочными. Шрифты Manrope и Lora распространяются по лицензии SIL Open Font License 1.1. Компонент Microsoft Edge WebView2 © Microsoft Corporation."}</p>` })),
+          <p>${SP.i18n.language === 'en' ? "Learning materials draw on textbooks from the federal list and publicly available sources. Open the lesson materials for sources and further reading. The images, recordings and videos come from Wikimedia Commons and other collections or were created for Spectrum. See the credits for attribution and licensing. Living World cards list the creator, license and original source for each illustration. Flags are from flagcdn.com. The base map is from Natural Earth (public domain). The Globe uses NASA Blue Marble imagery, Natural Earth terrain and Leaflet (© Volodymyr Agafonkin, BSD-2). The Russian and English–Russian dictionaries use Wiktionary data (ru.wiktionary.org, CC BY-SA 4.0, via Wiktextract and kaikki.org), with vocabulary chosen using FrequencyWords (H. Dave, CC BY-SA 4.0) and lesson materials. The practice papers are original exercises based on FIPI exam materials and FIOKO assessment guidelines. Manrope and Lora are distributed under SIL Open Font License 1.1. Microsoft Edge WebView2 © Microsoft Corporation." : "Учебные материалы опираются на школьные учебники из федерального перечня и открытые источники. Ссылки для чтения приведены в материалах уроков. В программе использованы изображения, аудиозаписи и видео из Wikimedia Commons и других коллекций, а также материалы, созданные для Spectrum. Сведения об авторах и лицензиях приведены в подписях и списках источников. В карточках «Живого мира» под каждой иллюстрацией указаны автор, лицензия и ссылка на оригинал. Флаги — flagcdn.com. Картографическая основа — Natural Earth (общественное достояние). Карта раздела «Глобус» — снимки NASA Blue Marble и рельеф Natural Earth (общественное достояние), движок карты — Leaflet (© В. Агафонкин, лицензия BSD-2). Русский и англо-русский словари Справочника составлены по материалам Викисловаря (ru.wiktionary.org, лицензия CC BY-SA 4.0; выгрузка wiktextract, kaikki.org), слова подобраны по частотному словарю FrequencyWords (H. Dave, CC BY-SA 4.0) и текстам уроков. Тренировочные варианты ОГЭ и ЕГЭ ориентированы на материалы ФИПИ, а задания ВПР — на материалы ФИОКО. Шрифты Manrope и Lora распространяются по лицензии SIL Open Font License 1.1. Компонент Microsoft Edge WebView2 © Microsoft Corporation."}</p>` })),
       el("div", { class: "card" }, el("h2", { text: "Управление" }),
         el("div", { class: "keys", html: `<kbd>F11</kbd><span>полноэкранный режим (как в играх) — вкл/выкл</span><kbd>Esc</kbd><span>назад / закрыть окно / выйти из полноэкранного режима</span><kbd>Мышь ◂</kbd><span>боковая кнопка мыши «назад»</span><kbd>Клик</kbd><span>по анимации — пауза / продолжить</span>` }))));
 };
@@ -285,13 +299,16 @@ SP.pages.basic = function (params = {}) {
       if (hit && !topic) continue;
       if (s.group !== lastGroup) { grid.append(el("div", { class: "grade-label", text: s.group })); lastGroup = s.group; }
       const p = SP.subjectProgress(s);
-      const info = course.english ? `${course.grade(s.grades)} · ${course.count(p.total, "lesson")}` :
-        `${s.grades} · ${p.total} ${plural(p.total, "урок", "урока", "уроков")}`;
+      const lessons = s.lessons.filter(l => !l.control && !l.exam && !l.practice).length;
+      const works = p.total - lessons;
+      const info = course.english
+        ? `${course.grade(s.grades)} · ${course.count(lessons, "lesson")} · ${works} ${works === 1 ? "activity" : "activities"}`
+        : `${s.grades} · ${lessons} ${plural(lessons, "урок", "урока", "уроков")} · ${works} ${plural(works, "работа", "работы", "работ")}`;
       grid.append(el("button", { class: "subject-btn", style: q ? { animation: "none" } : { animationDelay: (i++ * 0.03) + "s" }, onclick: () => {
         params.scroll = $("#view").scrollTop;
         SP.app.go("subject", { id: s.id, part: topic?.part, focus: topic?.focus, topicKey: topic?.topicKey });
       } }, SP.subjectIcon(s.icon, s.color),
-        el("div", null, el("div", { class: "name", text: s.title }), el("div", { class: "meta", text: info + (p.done ? " · ✓ " + p.done : "") }),
+        el("div", null, el("div", { class: "name", text: s.title }), el("div", { class: "meta", translate: "no", text: info + (p.done ? ` · ✓ ${p.done}/${p.total}` : "") }),
           topic ? el("div", { class: "u-preview", text: topic.label }) : null),
         el("div", { class: "bar", style: { width: (p.done / p.total * 100) + "%" } })));
     }
@@ -339,6 +356,11 @@ SP.pages.subject = function (params) {
 
   const drawPart = () => {
     content.innerHTML = "";
+    if (!s.higher && !parts[active].sections.every(sec => sec.practice)) {
+      const current = new Set(parts[active].sections.flatMap(sec => sec.lessons));
+      const first = SP.sequence.start(s, params.grade, current);
+      if (first) content.append(first);
+    }
     for (const sec of parts[active].sections) {
       const ls = sec.lessons.filter(fits);
       if (!ls.length) continue;
@@ -347,10 +369,10 @@ SP.pages.subject = function (params) {
         el("div", { class: "lesson-grid" }, ls.map(l => {
           const st = SP.store.status(l.key);
           const rec = SP.store.get(l.key);
-          const sub = st === "done" ? (course.english ? "Completed ✓" : "Пройден ✓") : st === "fail" ? `${course.english ? "Needs review" : "Есть ошибки"} · ${rec.score}/${rec.max}` : (s.higher ? SP.higher.label(l) : course.grade(l.grade));
+          const sub = st === "done" ? (course.english ? "Completed ✓" : "Пройдено ✓") : st === "fail" ? `${course.english ? "Needs review" : "Есть ошибки"} · ${rec.score}/${rec.max}` : (s.higher ? SP.higher.label(l) : course.grade(l.grade));
           const kind = l.exam ? (l.exam.kind === "ОГЭ" ? " exam oge" : " exam ege") : l.control ? " control" : l.practice ? " practice" : "";
           const badge = l.exam ? course.exam(l.exam.kind) : l.control ? (course.english ? "R" : "К") : l.practice ? (course.english ? "P" : "П") : l.num;
-          const minutes = l.exam?.time;
+          const minutes = l.exam?.policy?.minutes?.join(" + ") || l.exam?.time;
           const tasks = l.exam?.tasks.length;
           const examSummary = l.exam && (course.english
             ? `${course.count(tasks, "task")} · ${minutes} min`
@@ -362,7 +384,7 @@ SP.pages.subject = function (params) {
             el("div", { class: "num", text: badge }), el("div", null, el("div", { class: "t", text: l.exam ? SP.examTitle(l) : course.title(l) }), sub2 ? el("div", { class: "s", text: sub2 }) : null));
         }))));
     }
-    if (!content.childElementCount) content.append(el("p", { class: "gf-empty", text: course.english ? `No lessons for grade ${params.grade} here. Choose another tab or select All.` : `Здесь нет уроков для ${params.grade} класса — выбери другую вкладку или «все».` }));
+    if (!$(".section", content)) content.append(el("p", { class: "gf-empty", text: course.english ? `No lessons for grade ${params.grade} here. Choose another tab or select All.` : `Здесь нет уроков для ${params.grade} класса — выбери другую вкладку или «все».` }));
   };
   drawPart();
   const gfilter = gmax > gmin ? el("div", { class: "grade-filter" }, el("span", { class: "gf-l", text: "Класс" }),
@@ -377,7 +399,7 @@ SP.pages.subject = function (params) {
 
   if (!s.higher) SP.checkSubjectDone(s);
   if (params.focus) requestAnimationFrame(() => {
-    const section = $$(".section", content)[parts[0].sections.findIndex(sec => sec.title === params.focus)];
+    const section = $$(".section", content)[parts[active].sections.filter(sec=>sec.lessons.some(fits)).findIndex(sec => sec.title === params.focus)];
     const hit = $(".u-found", content);
     if (hit?.isConnected) hit.scrollIntoView({ block: "center" });
     else if (section?.isConnected) section.scrollIntoView({ block: "start" });
@@ -387,10 +409,12 @@ SP.pages.subject = function (params) {
     el("div", { class: "wrap" },
       el("div", { class: "subject-hero" },
         SP.subjectIcon(s.icon, s.color),
-        el("div", null, el("h1", { text: s.title }), el("p", { text: s.higher ? s.group + SP.higher.tr(" · 30 уроков и 6 контрольных", " · 30 lessons and 6 review tests") : (course.english ? course.grade(s.grades) : s.grades) + " · " + SP.i18n.translate(s.desc) })),
+        el("div", null, el("h1", { text: s.title }), el("p", { text: s.higher ? s.group + " · " + SP.higher.summary(s) : (course.english ? course.grade(s.grades) : s.grades) + " · " + SP.i18n.translate(s.desc) })),
         el("div", { class: "stats" },
-          el("div", { class: "num", text: `${p.done} / ${p.total}` }), el("div", { class: "lbl", text: "уроков пройдено без ошибок" }),
+          el("div", { class: "num", text: `${p.done} / ${p.total}` }), el("div", { class: "lbl", translate: "no", text: course.english ? "lessons and activities completed" : "уроков и работ пройдено" }),
           el("div", { class: "pbar" }, el("i", { class: "g", style: { width: p.done / p.total * 100 + "%" } }), el("i", { class: "r", style: { width: p.fail / p.total * 100 + "%" } })))),
-      el("div", { class: "legend", html: '<span><i></i>не начат</span><span><i class="g"></i>пройден без ошибок</span><span><i class="r"></i>есть ошибки — попробуй ещё раз</span>' }),
+      el("div", { class: "legend", translate: "no", html: course.english
+        ? '<span><i></i>not yet graded</span><span><i class="g"></i>completed</span><span><i class="r"></i>try again</span>'
+        : '<span><i></i>нет результата</span><span><i class="g"></i>пройдено</span><span><i class="r"></i>попробуй ещё раз</span>' }),
       gfilter, tabs, content));
 };

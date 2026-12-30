@@ -1,5 +1,40 @@
 "use strict";
 Object.assign(SP.CREDITS, {
+  "img/photo/waterweed.jpg": {
+    "author": "Cimice50",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Cloroplasti_Elodea.jpg",
+    "title": "File:Cloroplasti Elodea.jpg"
+  },
+  "img/photo/sagittal.jpg": {
+    "author": "everyone's idle",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:MRI_brain_sagittal_section.jpg",
+    "title": "File:MRI brain sagittal section.jpg"
+  },
+  "img/photo/conchoidal.jpg": {
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Conchoidally-fractured_quartz_3.jpg",
+    "title": "File:Conchoidally-fractured quartz 3.jpg"
+  },
+  "img/photo/mobilelidar.jpg": {
+    "author": "S. Winkvist",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:LIDAR_equipped_mobile_robot.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LIDAR_equipped_mobile_robot.jpg",
+    "title": "File:LIDAR equipped mobile robot.jpg"
+  },
+  "img/photo/grainVT.jpg": {
+    "author": "Edward Pleshakov",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:CrystalGrain.jpg",
+    "title": "File:CrystalGrain.jpg"
+  },
   "img/photo/higher_001.jpg": {
     "author": "Cancella",
     "license": "CC BY-SA 4.0",
@@ -3928,10 +3963,10 @@ Object.assign(SP.CREDITS, {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en"
   },
   "media/video/v_mitosis.webm": {
-    "title": "File:An-epigenetic-regulator-emerges-as-microtubule-minus-end-binding-and-stabilizing-factor-in-mitosis-ncomms8889-s3.ogv",
-    "author": "Meunier S, Shvedunova M, Van Nguyen N, Avila L, Vernos I, Akhtar A",
+    "title": "File:An-epigenetic-regulator-emerges-as-microtubule-minus-end-binding-and-stabilizing-factor-in-mitosis-ncomms8889-s2.ogv",
+    "author": "Meunier S, Shvedunova M, Van Nguyen N, Avila L, Vernos I, Akhtar A · 2015 · Spectrum, 0.2× (WebM)",
     "license": "CC BY 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:An-epigenetic-regulator-emerges-as-microtubule-minus-end-binding-and-stabilizing-factor-in-mitosis-ncomms8889-s3.ogv",
+    "page": "https://commons.wikimedia.org/wiki/File:An-epigenetic-regulator-emerges-as-microtubule-minus-end-binding-and-stabilizing-factor-in-mitosis-ncomms8889-s2.ogv",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
   },
   "img/photo/skin_histology.jpg": {

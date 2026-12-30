@@ -85,6 +85,13 @@ function referenceText(text) {
   return referenceEnglish[text] || SP.i18n.translate(text);
 }
 
+// Practice uses the same translated names as the portrait cards.
+SP.rulerNames = values => {
+  if (SP.i18n.language !== "en") return values;
+  const byName = new Map(SP.RULERS.flatMap(era => era.list.map(([name, , , , , en]) => [name, en?.name])));
+  return values.map(name => referenceText(byName.get(name) || name));
+};
+
 function reignYears(years) {
   if (SP.i18n.language !== "en") return years;
   return years.replace(/^ок\. /, "c. ")
@@ -145,8 +152,8 @@ function rulerCards(heading, groups) {
 
 /** Правители России: карточки по эпохам (используется и в уроке истории) */
 SP.W.rulers = function (o) {
-  const groups = SP.RULERS.map(({ era, list }) => [era, list.map(([name, years, title, image, description]) => ({
-    name, years, title, image, description,
+  const groups = SP.RULERS.map(({ era, list }) => [era, list.map(([name, years, title, image, description, english]) => ({
+    name, years, title, image, description, ...(SP.i18n.language === "en" && english),
   }))]);
   return rulerCards(o && o.title || "Правители России · нажми на карточку", groups);
 };
@@ -175,7 +182,7 @@ SP.collectFormulas = function () {
       if (l.control || l.practice || l.exam) continue;
       const walk = bs => { for (const b of bs || []) {
         if (!b) continue;
-        if (b.b === "table") for (const r of b.rows) { const t = r.map(c => stripHtml(SP.md(c))).join(" | "); if (/=/.test(t) && /[A-Za-zα-ωρλνηπ]/.test(t)) rows.push([l, r]); }
+        if (b.b === "table") for (const r of b.rows) { const t = r.map(c => stripHtml(SP.md(c,false))).join(" | "); if (/=/.test(t) && /[A-Za-zα-ωρλνηπ]/.test(t)) rows.push([l, r]); }
         if (b.b === "row") { walk(b.left); walk(b.right); }
         if (b.b === "tabs") for (const [, x] of b.tabs) walk(x);
         if (b.b === "more") walk(b.blocks);
@@ -196,10 +203,14 @@ SP.pages.ref = function (params) {
     ["abbr", "Сокращения", () => { const pg = SP.pages.abbr({ embedded: true }); const w = el("div"); w.append(...pg.querySelector(".abbr-page").children); return w; }],
     ["formulas", "Формулы", () => {
       const w = el("div");
-      w.append(el("p", { class: "whint", text: "Все формулы из уроков. Нажми на строку — увидишь, что означает каждая буква. Нажми на название урока — откроется урок." }));
+      const wording=(l,c)=>SP.courseText.english?
+        SP.schoolEnglish?.[l.subject.id]?.[c] ?? SP.i18n.revision(c,l.key) ?? referenceText(c):c;
+      w.append(el("p",{class:"whint",translate:"no",text:SP.courseText.english?
+        "Select a marked formula for its symbols. Select a lesson title to see the formula in context.":
+        "Выбери отмеченную строку, чтобы увидеть обозначения. Нажми на название урока, чтобы открыть объяснение формулы."}));
       for (const [s, rows] of SP.collectFormulas()) {
-        const tb = el("table", { class: "t" }, el("tbody", null, rows.map(([l, r]) => el("tr", null, r.map(c => el("td", { html: SP.md(referenceText(c)) })),
-          el("td", null, el("a", { href: "#", text: referenceText(l.title), onclick: e => { e.preventDefault(); e.stopPropagation(); SP.app.go("lesson", { key: l.key }); } }))))));
+        const tb = el("table", { class: "t" }, el("tbody", null, rows.map(([l, r]) => el("tr", { "data-lesson":l.key }, r.map(c => el("td", { html: SP.md(wording(l,c),false) })),
+          el("td", null, el("a", { href: "#", text: wording(l,l.title), onclick: e => { e.preventDefault(); e.stopPropagation(); SP.app.go("lesson", { key: l.key }); } }))))));
         const grades = SP.courseText.english ? SP.courseText.grade(s.grades) : s.grades;
         const card = el("div", { class: "card" }, el("h2", null, SP.subjectIcon(s.icon, s.color, "ico-s"), " " + referenceText(s.title) + " · " + grades), el("div", { class: "table-wrap" }, tb));
         SP.formulas.enhance(card, { subject: s });

@@ -4,7 +4,7 @@
 "use strict";
 (function () {
 
-const HOW = NOTE("1) Сделай **чертёж** и отметь на нём всё, что дано. 2) Вспомни, какие теоремы и формулы связывают данные и искомое. 3) Запиши решение по шагам с обоснованием. 4) Проверь ответ: стороны положительны, углы треугольника в сумме 180°.", "Как решать геометрическую задачу");
+const howToSolve = () => NOTE("1) Сделай **чертёж** и отметь на нём всё, что дано. 2) Вспомни, какие теоремы и формулы связывают данные и искомое. 3) Запиши решение по шагам с обоснованием. 4) Проверь ответ: стороны положительны, углы треугольника в сумме 180°.", "Как решать геометрическую задачу");
 const S = (svg, cap, w) => SVG(svg.replace("<svg ", `<svg style="max-width:${w || 440}px;margin:0 auto" `), cap);
 
 /* ---------- Новый раздел: наглядная геометрия 5–6 класса ---------- */
@@ -259,7 +259,7 @@ SP.extend("math511", { part: "Геометрия", sections: [{
       id: "g-pr-triangles", title: "Практикум: треугольники — Пифагор, подобие, тригонометрия, Герон", grade: "8–9",
       lead: "Типовые задачи ОГЭ на треугольники: стороны, углы, площади — с калькуляторами и разборами.",
       blocks: [
-        HOW,
+        howToSolve(),
         T(["Задача", "Инструмент"], [["Две стороны прямоугольного → третья", "теорема Пифагора: c² = a² + b²"], ["Острый угол и сторона прямоугольного", "sin, cos, tg: катет = гипотенуза · sin (противолежащего угла)"], ["Подобные треугольники", "стороны пропорциональны, площади относятся как k²"], ["Три стороны → площадь", "формула Герона: S = √(p(p − a)(p − b)(p − c)), p — полупериметр"], ["Сторона и высота", "S = ½ · a · h"]]),
         CALC({ title: "Калькулятор: формула Герона", f: "sqrt(((a+b+c)/2)*((a+b+c)/2-a)*((a+b+c)/2-b)*((a+b+c)/2-c))", show: "√(p(p − a)(p − b)(p − c))", out: ["S", "площадь", ""], digits: 2, inputs: [["a", "a", "", 13], ["b", "b", "", 14], ["c", "c", "", 15]] }),
         SOLVE("Найди площадь треугольника со сторонами 13, 14 и 15.", [["Полупериметр", "p = (13 + 14 + 15) / 2 = 21"], ["Формула Герона", "S = √(21 · 8 · 7 · 6) = √7056"], ["Ответ", "S = 84"]], "Задача 1"),
@@ -280,7 +280,7 @@ SP.extend("math511", { part: "Геометрия", sections: [{
       id: "g-pr-stereo", title: "Практикум: стереометрия ЕГЭ — объёмы и площади поверхностей", grade: "10–11",
       lead: "Во сколько раз увеличится объём? Найди площадь поверхности. Типовые задачи ЕГЭ с калькуляторами.",
       blocks: [
-        HOW,
+        howToSolve(),
         T(["Тело", "Объём", "Площадь поверхности"], [["Куб", "V = a³", "S = 6a²"], ["Прямоугольный параллелепипед", "V = abc", "S = 2(ab + bc + ac)"], ["Призма", "V = S_осн · h", "S = 2S_осн + S_бок"], ["Пирамида", "V = ⅓ S_осн · h", "S = S_осн + S_бок"], ["Цилиндр", "V = πR²h", "S = 2πR² + 2πRh"], ["Конус", "V = ⅓ πR²h", "S = πR² + πRl"], ["Шар", "V = 4/3 πR³", "S = 4πR²"]]),
         NOTE("Если все линейные размеры тела увеличить в **k** раз, то площадь поверхности увеличится в **k²** раз, а объём — в **k³** раз. Ребро куба ×2 → объём ×8.", "Главный приём ЕГЭ", "ok"),
         CALC({ title: "Калькулятор: объём конуса", f: "PI*r*r*h/3", show: "⅓ · π · R² · h", out: ["V", "объём", ""], digits: 2, inputs: [["r", "радиус основания R", "", 3], ["h", "высота h", "", 4]] }),
@@ -303,7 +303,7 @@ SP.extend("math511", { part: "Геометрия", sections: [{
 /* ---------- Генераторы тренажёра ---------- */
 SP.gen("math511", ["g-angles5"], () => { const a = R(10, 170); return num(generatedPrompt("Angle AOB is a straight angle and ∠AOC = {0}°. Find ∠COB.")`Угол AOB развёрнутый, ∠AOC = ${a}°. Найди ∠COB.`, 180 - a, { post: "°" }); });
 SP.gen("math511", ["g-visual5"], () => { const a = R(2, 9), b = R(2, 9), c = R(2, 9); return num(generatedPrompt("Find the volume of a rectangular prism measuring {0} × {1} × {2} cm.")`Найди объём прямоугольного параллелепипеда ${a} × ${b} × ${c} см.`, a * b * c, { post: "см³" }); });
-SP.gen("math511", ["g-symmetry6"], () => { const x = R(-9, 9) || 3, y = R(-9, 9) || 2; return choice(generatedPrompt("What is the reflection of A({0}, {1}) across the origin?")`Точка A(${x}; ${y}). Какая точка ей симметрична относительно начала координат?`, `(${-x}; ${-y})`, [`(${x}; ${-y})`, `(${-x}; ${y})`, `(${y}; ${x})`]); });
+SP.gen("math511", ["g-symmetry6"], () => { const x = R(-9, 9) || 3, y = R(-9, 9) || 2; return choice(generatedPrompt("What is the reflection of A({0}, {1}) across the origin?")`Точка A(${x}; ${y}). Какая точка ей симметрична относительно начала координат?`, `(${-x}; ${-y})`, [`(${x}; ${-y})`, `(${-x}; ${y})`, `(${x}; ${y})`]); });
 SP.gen("math511", ["g-isosceles"], () => { const v = R(10, 80) * 2; return num(generatedPrompt("The vertex angle of an isosceles triangle is {0}°. Find a base angle.")`Угол при вершине равнобедренного треугольника ${v}°. Найди угол при основании.`, (180 - v) / 2, { post: "°" }); });
 SP.gen("math511", ["g-right-tri"], () => { const c = R(2, 20) * 2; return num(generatedPrompt("A right triangle has a hypotenuse of {0} and an acute angle of 30°. Find the leg opposite that angle.")`Гипотенуза прямоугольного треугольника ${c}, один острый угол 30°. Найди катет против этого угла.`, c / 2); });
 SP.gen("math511", ["g-construct"], () => { const a = R(2, 9), b = R(2, 9), c = R(2, 16); const ok = a + b > c && a + c > b && b + c > a; return choice(generatedPrompt("Can a triangle have sides of lengths {0}, {1}, and {2}?")`Существует ли треугольник со сторонами ${a}, ${b} и ${c}?`, ok ? "да" : "нет", [ok ? "нет" : "да"]); });
@@ -311,10 +311,10 @@ SP.gen("math511", ["g-construct"], () => { const a = R(2, 9), b = R(2, 9), c = R
 SP.gen("math511", ["g-trig-laws"], () => { const [b, c, ang, a] = pick([[3, 8, 60, 7], [5, 8, 60, 7], [8, 15, 60, 13], [5, 3, 120, 7], [7, 8, 120, 13]]); return num(generatedPrompt("Two sides of a triangle are {0} and {1}, with an included angle of {2}°. Find the third side.")`Стороны треугольника ${b} и ${c}, угол между ними ${ang}°. Найди третью сторону.`, a); });
 SP.gen("math511", ["g-polygons"], () => { const n = pick([5, 6, 8, 9, 10, 12]); return num(generatedPrompt("Find an interior angle of a regular polygon with {0} sides.")`Найди угол правильного ${n}-угольника.`, 180 * (n - 2) / n, { post: "°" }); });
 SP.gen("math511", ["g-polygons"], () => { const n = R(5, 12); return num(generatedPrompt("Find the sum of the interior angles of a convex polygon with {0} sides.")`Найди сумму углов выпуклого ${n}-угольника.`, 180 * (n - 2), { post: "°" }); });
-SP.gen("math511", ["g-perp"], () => { const [a, b, c] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]]); return num(generatedPrompt("The perpendicular distance to a plane is {0} and an oblique segment has length {1}. Find the length of its projection onto the plane.")`Перпендикуляр к плоскости равен ${a}, наклонная — ${c}. Найди проекцию наклонной.`, b); });
+SP.gen("math511", ["g-perp"], () => { const [a, b, c] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]]); return num(generatedPrompt("A point is {0} units from a plane. An oblique segment of length {1} joins that point to the plane. Find the length of its projection.")`Из одной точки к плоскости проведены перпендикуляр длины ${a} и наклонная длины ${c}. Найди длину проекции наклонной.`, b); });
 SP.gen("math511", ["g-space-coords"], () => { const [dx, dy, dz, d] = pick([[3, 4, 0, 5], [2, 3, 6, 7], [1, 2, 2, 3], [6, 2, 3, 7], [4, 4, 2, 6]]); const x = R(-3, 3), y = R(-3, 3), z = R(-3, 3); return num(generatedPrompt("Find the distance between A({0}, {1}, {2}) and B({3}, {4}, {5}).")`Найди расстояние между точками A(${x}; ${y}; ${z}) и B(${x + dx}; ${y + dy}; ${z + dz}).`, d); });
 SP.gen("math511", ["g-pr-triangles"], () => { const [a, b, c] = pick([[6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20]]); return num(generatedPrompt("A right triangle has legs {0} and {1}. Find its area.")`Катеты прямоугольного треугольника ${a} и ${b}. Найди площадь.`, a * b / 2); });
-SP.gen("math511", ["g-pr-stereo"], () => { const k = R(2, 5); return num(generatedPrompt("Each edge of a cube grows by a factor of {0}. By what factor does its volume grow?")`Ребро куба увеличили в ${k} раза. Во сколько раз увеличился объём?`, k ** 3); });
+SP.gen("math511", ["g-pr-stereo"], () => { const k = R(2, 5); return num(generatedPrompt("Each edge of a cube grows by a factor of {0}. By what factor does its volume grow?")`Отношение нового ребра куба к прежнему равно ${k}. Во сколько раз увеличился объём?`, k ** 3); });
 SP.gen("math511", ["g-pr-stereo"], () => { const s = R(2, 30), h = R(2, 10) * 3; return num(generatedPrompt("Find the volume of a pyramid with base area {0} and height {1}.")`Найди объём пирамиды с площадью основания ${s} и высотой ${h}.`, s * h / 3); });
 
 })();

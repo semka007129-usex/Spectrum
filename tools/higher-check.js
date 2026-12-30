@@ -10,33 +10,51 @@ const base = read("js/lesson.js");
 const context = vm.createContext({ SP: { pages:{}, i18n:{}, courseText:{}, W:{}, T:{}, KIND:{}, CREDITS:{}, store:{status:()=>""} } });
 const run = (s, filename) => vm.runInContext(s, context, { filename });
 const SP = context.SP;
-run(read("js/core.js").split("\n").filter(l => l.startsWith("function shuffle(")).join("\n"),"core.js");
+run(read("js/core.js").split("\n").filter(l => /^function (shuffle|plural)\(/.test(l)).join("\n"),"core.js");
 run(base.slice(base.indexOf("const H ="),base.indexOf("SP.W =")), "lesson.js");
 run(read("js/widgets-plus.js").split("\n").find(x => x.startsWith("const VIDEO =")), "video.js");
 run(read("js/icons.js").split("SP.icon =")[0], "icons.js");
+// Load the shared credit register before course-specific additions, as
+// index.html does. Subject credits must survive into registry validation.
+run(read("js/credits.js"), "js/credits.js");
 for (const file of sources) run(read(file), file);
 const u = SP.higher;
 const registry = new Map(), numeric = [];
 const exportDir = path.resolve(__dirname, "../build");
-run(read("js/credits.js"), "js/credits.js");
-run(read("data/higher/credits.js"), "data/higher/credits.js");
 check(u.entries.size === 103 && u.faculties.length === 8,"Catalog size");
+check(u.prompts?.size===u.entries.size*u.baseCount,"Incomplete original lesson introductions");
+check(u.concepts?.size===u.entries.size,"Incomplete subject dictionaries");
+check(u.additional.size===u.totalLessons-u.entries.size*u.baseCount,"Orphan foundation lessons");
+check(u.baseCount===30 && u.reviewCount===6,"Original ID ranges");
 for (const lang of ["ru","en"]) {
   SP.i18n.language = lang;
   SP.i18n.locale = lang === "en" ? "en-US" : "ru-RU";
   SP.courseText.english = lang === "en";
   const keys = new Set(), media = new Set(), types = {};
   let lessons = 0, tests = 0, labs = 0, tasks = 0;
-  let untranslated = 0, studios = 0, charts = 0, boards = 0, activities = 0;
+  const openings=new Set();
+  let untranslated = 0, studios = 0, charts = 0, boards = 0, activities = 0, refreshers = 0;
   for (const e of u.entries.values()) {
     check(SP.ICONS[e.icon], "Missing icon " + e.id);
     const indexed=u.read(e, true);
     const s = u.subject(e.id), topics = new Set(), live = new Set();
     const projection = secs=>JSON.stringify(secs.map(s=>[s.title,s.topics.map(t=>[t.ref,t.title,t.term])]));
     check(projection(indexed)===projection(u.read(e)), "Incorrect search index "+s.id);
-    check(s.sources.length && s.lessons.length === 36, "Missing lessons/sources: " + s.id);
-    check(s.parts[0].sections.map(x=>x.lessons.length-1).sort().join()===u.sizes.slice().sort().join(), "Module sizes: " + s.id);
-    if(u.order[e.n])check(s.lessons.filter(l=>!l.control).map(l=>+l.id).join()===u.order[e.n].join(),"Invalid progression " + s.id);
+    check(s.sources.length && s.count===e.count && s.lessons.length===s.count+u.reviewCount, "Missing lessons/sources: " + s.id);
+    check(u.summary(s).startsWith(String(s.count)+" ") && s.lessons[0].id==="31" && s.lessons.at(-1).control, "Outline "+s.id);
+    const sections=s.parts[0].sections;
+    check(sections.length===u.reviewCount && sections.every(x=>x.lessons.length>=5&&x.lessons.length<=8&&
+      x.lessons.at(-1).control && x.lessons.slice(0,-1).every(l=>!l.control)), "Module sizes: " + s.id);
+    const ids=s.lessons.map(l=>l.id);
+    for(let i=1;i<=s.count;i++)check(ids.includes(String(i)), "Missing topic ID "+s.id+"."+i);
+    for(let i=1;i<=u.reviewCount;i++)check(ids.includes("r"+i), "Missing review ID "+s.id+".r"+i);
+    const ordered=u.read(e), route=e.path;
+    for(const [index, section] of ordered.entries()){
+      if(route)check(section.ref===route[index][0],"Mismatched review "+s.id+"."+section.ref);
+      const expected=route?.[index]?.[1];
+      if(expected)check(section.topics.filter(t=>t.ref!==31).map(t=>t.ref).join()===expected.join(),"Invalid progression "+s.id+"."+section.ref);
+    }
+    if(!route&&u.order[e.n])check(s.lessons.filter(l=>!l.control&&l.id!=="31").map(l=>+l.id).join()===u.order[e.n].join(),"Invalid progression " + s.id);
     for (const section of u.read(e)) {
       for (const t of section.topics) {
         const tag = s.id + " " + t.title;
@@ -54,6 +72,7 @@ for (const lang of ["ru","en"]) {
         check(t.judgement[0] && typeof t.judgement[1]==="boolean", "True/false "+tag);
       }
     }
+    const earlier=[];
     for (const l of s.lessons) {
       const k = l.key;
       check(!keys.has(k), "Duplicate key "+k);
@@ -70,8 +89,20 @@ for (const lang of ["ru","en"]) {
       }
       check(blocks.length >= 4 && blocks.some(b=>b.name==="uNotebook"),"Lesson blocks "+k);
       const studio=blocks.find(b=>b.name==="uStudio")?.o;
-      const visual=blocks.filter(b=>b.name?.startsWith("u")&&!["uNotebook","uInvestigation","uGallery"].includes(b.name));
+      const visual=blocks.filter(b=>b.name?.startsWith("u")&&!["uPrelude","uNotebook","uInvestigation","uGallery"].includes(b.name));
       if(!l.control) {
+        const opening=blocks[0];
+        check(opening.name==="uPrelude" && opening.o.text.length>=16, "Missing opening "+k);
+        const {text,previous,terms}=opening.o;
+        check(terms.length===3&&new Set(terms.map(x=>x[0])).size===3&&
+          terms.every(([a,b])=>!!a&&b.length>=25&&(lang!=="en"||!/[а-яё]/i.test(a+b))),"Invalid subject dictionary "+k);
+        if(lang==="en" && ![78,80,103].includes(s.n) && /[А-Яа-яЁё]{2}/.test(text))untranslated++;
+        check(!openings.has(text),"Duplicate introduction "+k);
+        openings.add(text);
+        check(l.num===earlier.length+1 && previous.map(t=>t.ref).reverse().join()===earlier.join() &&
+          previous.every(t=>t.question&&t.options.length>=2&&t.idea&&t.example&&t.depth.text),"Review chronology "+k);
+        earlier.push(+l.id);
+        if(previous.length)refreshers++;
         const sample=studio?.chart;
         if(studio) {
           studios++;
@@ -83,7 +114,15 @@ for (const lang of ["ru","en"]) {
           check(sample.label && sample.values.length===studio.rows.length && sample.values.every(Number.isFinite),"Chart data "+k);
         }
         if(blocks.some(b=>b.name==="uBoard"))boards++;
-        check(visual.length>0&&(!studio||visual.length===1),"Subject activity missing or redundant "+k);
+        // A workshop can follow a studio. Verify the registration and both
+        // rendered blocks instead of assuming every studio must stand alone.
+        const workshop = u.workshops.filter(w=>w.keys.has(e.n+"."+l.id));
+        check(workshop.length<=1,"Multiple workshop registrations "+k);
+        const extra = workshop[0]?.(l);
+        if (extra) check(visual.filter(b=>b.name===extra.name).length===1,"Workshop mismatch "+k);
+        check(visual.length>0 && (!studio ||
+          (visual[0]?.name==="uStudio" && visual.length===(extra ? 2 : 1) &&
+          (!extra || visual[1].name===extra.name))),"Subject activity missing or redundant "+k);
         check(blocks.some(b=>["uInvestigation","solve"].includes(b.name)||["tabs","more"].includes(b.b)),"Missing applied case "+k);
         activities+=visual.length;
       }
@@ -107,7 +146,7 @@ for (const lang of ["ru","en"]) {
       const videos=blocks.map(b=>b.o?.src).filter(x=>x?.endsWith(".webm"));
       for (const file of [...videos,...figures]) {
         if(file.startsWith("media/video/real_") || file.startsWith("media/video/v_")) live.add(file);
-        if (/^img\/photo\/|^media\/video\/real_/.test(file))
+        if (/^img\/photo\/|^media\/video\/(?!higher_)/.test(file))
           check(SP.CREDITS[file]?.license && SP.CREDITS[file]?.page, "Missing attribution " + file);
       }
       const row = registry.get(k) || {key:k,id:e.n+"."+l.id,n:e.n,num:l.num,review:l.control,
@@ -122,7 +161,12 @@ for (const lang of ["ru","en"]) {
       check(row.studio===(studio?.mode||"")&&row.chart===!!studio?.chart,"Inconsistent activity translation "+k);
       registry.set(k,row);
       if(qs[3]?.type==="input")numeric.push([k,lang,qs[3].q,qs[3].answer[0]].join(" | "));
-      check(qs.length >= (l.control ? 7 : 5) && qs.length<=10,"Questions "+k);
+      check(l.control ? qs.length>=8 && qs.length<=11 : qs.length>=5 && qs.length<=7,"Questions "+k);
+      if(l.control) {
+        const section=ordered[l.moduleIndex];
+        check(l.id==="r"+section.ref && qs.length===section.topics.length+4 &&
+          section.topics.every(t=>qs.some(q=>q.q===t.question&&q.options[0]===t.options[0])),"Review coverage "+k);
+      }
       for (const t of qs) {
         tasks++; types[t.type]=(types[t.type]||0)+1;
         check(t.q && typeof t.q==="string","Prompt "+k);
@@ -141,9 +185,12 @@ for (const lang of ["ru","en"]) {
     }
     check(live.size >= 4, "Need four different documentary clips for " + s.id + ", found " + live.size);
   }
-  check(lessons===3090 && tests===618 && keys.size===u.progress().total,"Totals");
-  check(studios===Object.keys(u.visuals).length && charts===Object.keys(u.series).length && boards===360,"Orphan visuals");
-  console.log({lang,lessons,tests,tasks,labs,media:media.size,types,untranslated,studios,charts,boards,activities});
+  check(!untranslated,"Untranslated content");
+  check(lessons===u.totalLessons && tests===u.reviewCount*u.entries.size && keys.size===u.progress().total,"Totals");
+  check(openings.size===lessons && refreshers===lessons-u.entries.size,"Introductions and review");
+  check(studios===Object.keys(u.visuals).length+u.additional.size && charts===Object.keys(u.series).length && boards===360,"Orphan visuals");
+  console.log({lang,lessons,tests,tasks,labs,media:media.size,types,untranslated,studios,charts,boards,activities,
+    introductions:openings.size,refreshers});
 }
 if (process.argv.includes("--registry")) {
   fs.mkdirSync(exportDir,{recursive:true});

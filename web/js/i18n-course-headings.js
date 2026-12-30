@@ -565,7 +565,7 @@ window.SPECTRUM_INPUT_EN = {
     "esterification",
     "esterification reaction"
   ],
-  "Как называются повторяющиеся звенья полимера?": [
+  "Как называют исходные молекулы, которые соединяются в процессе полимеризации?": [
     "monomers",
     "monomer"
   ],
@@ -682,7 +682,7 @@ Object.assign(window.SPECTRUM_EN, {
   "Как называется тело гриба из тонких нитей?": "What is the network of fine threads forming the body of a fungus called?",
   "Цепь ДНК: А-Т-Г-Ц. Запишите комплементарную цепь ДНК (буквы подряд, без дефисов).": "A DNA strand reads A-T-G-C. Enter the complementary DNA sequence without hyphens.",
   "Цепь ДНК: Т-А-Ц. Запишите иРНК (буквы подряд).": "The DNA template reads T-A-C. Enter the corresponding mRNA sequence without hyphens.",
-  "Как называются повторяющиеся звенья полимера?": "What are the small molecules that join together to form a polymer called?",
+  "Как называют исходные молекулы, которые соединяются в процессе полимеризации?": "What are the starting molecules that join together during polymerisation called?",
   "Как переводится «натюрморт»? (два слова)": "What does the French term “nature morte” mean literally? Give two words.",
   "Как называется точка, в которой сходятся параллельные линии?": "What is the point where parallel lines appear to meet in a perspective drawing?",
   "Как называется направление Малевича? (… изм)": "Which art movement did Kazimir Malevich found?",

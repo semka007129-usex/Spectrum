@@ -2465,6 +2465,8 @@ SP.practiceText = (() => {
   const lesson = () => (SP.app.current()?.params.key || "").split(".")[0].replace(/14$/, "");
   const active = () => SP.i18n.language === "en" && /^(english|literature|russian)$/.test(lesson());
   function known(text) {
+    const reviewed = SP.i18n.revision(text);
+    if (reviewed !== undefined) return reviewed;
     if (Object.hasOwn(prompts, text)) return prompts[text];
     if (lesson() === "literature" && Object.hasOwn(literaryLabels, text)) return literaryLabels[text];
     return Object.hasOwn(labels, text) ? labels[text] : undefined;
@@ -2500,7 +2502,7 @@ SP.practiceText = (() => {
     return t.qEn ? t.qEn() : SP.i18n.translate(q);
   }
   function answer(value, t, role) {
-    if (lesson() === "english" && /перевод|Переведи|Что значит команда|Приём пищи|Времена года|Что такое timetable|Can I try it on|Go straight on|On the other hand/.test(t.q)) return value;
+    if (lesson() === "english" && /перевод|Переведи|Что значит команда|Приём пищи|Времена года|Что такое timetable/.test(t.q)) return value;
     if (lesson() === "russian" && t.type === "sort" && role !== "group") return value;
     if (known(value)) return known(value);
     if (t.type === "tf" && value.includes(" — ")) return value.split(" — ").map(display).join(" — ");

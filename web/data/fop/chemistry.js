@@ -271,11 +271,133 @@ SP.extend("chemistry", { into: "Практикум: формулы, уравне
 
 /* ---------- Генераторы тренажёра ---------- */
 const fromList = (english, russian, list) => () => { const [w, right, ...wrong] = pick(list); return choice(generatedListPrompt(english, russian, w), right, wrong); };
-SP.gen("chemistry", ["bonds"], fromList("What type of bonding does {w} have?", "Какой вид связи в веществе {w}?", [["O₂", "ковалентная неполярная", "ионная", "ковалентная полярная"], ["HCl", "ковалентная полярная", "ионная", "металлическая"], ["NaCl", "ионная", "ковалентная полярная", "металлическая"], ["Cu", "металлическая", "ионная", "ковалентная неполярная"], ["H₂O", "ковалентная полярная", "ковалентная неполярная", "ионная"], ["KF", "ионная", "ковалентная полярная", "металлическая"]]));
-SP.gen("chemistry", ["electrolytes", "pr-ions"], fromList("Which reagent can detect the {w} ion?", "Какой реактив нужен, чтобы обнаружить ион {w}?", [["Cl⁻", "AgNO₃", "BaCl₂", "NaOH"], ["SO₄²⁻", "BaCl₂", "AgNO₃", "HCl"], ["CO₃²⁻", "HCl", "NaOH", "BaCl₂"], ["Cu²⁺", "NaOH", "HCl", "AgNO₃"], ["Fe³⁺", "NaOH", "AgNO₃", "BaCl₂"]]));
-SP.gen("chemistry", ["hydrolysis"], fromList("Is a solution of {w} acidic, neutral, or basic?", "Какая среда у раствора соли {w}?", [["Na₂CO₃", "щелочная", "кислая", "нейтральная"], ["NH₄Cl", "кислая", "щелочная", "нейтральная"], ["NaCl", "нейтральная", "кислая", "щелочная"], ["ZnCl₂", "кислая", "щелочная", "нейтральная"], ["K₂S", "щелочная", "кислая", "нейтральная"], ["KNO₃", "нейтральная", "кислая", "щелочная"]]));
-SP.gen("chemistry", ["kinetics"], () => { const g = pick([2, 3]), d = pick([10, 20, 30]); return num(generatedPrompt("A reaction has a temperature coefficient of {0}. By what factor does its rate increase when the temperature rises by {1} °C?")`Температурный коэффициент реакции равен ${g}. Во сколько раз увеличится скорость при нагревании на ${d} °C?`, g ** (d / 10)); });
+SP.gen("chemistry", ["bonds"], fromList("Which type of bonding do we assign to pure {w} in the school model?", "Какой вид связи соответствует чистому веществу {w} в школьной модели?", [["O₂", "ковалентная неполярная", "ионная", "ковалентная полярная"], ["HCl", "ковалентная полярная", "ионная", "металлическая"], ["NaCl", "ионная", "ковалентная полярная", "металлическая"], ["Cu", "металлическая", "ионная", "ковалентная неполярная"], ["H₂O", "ковалентная полярная", "ковалентная неполярная", "ионная"], ["KF", "ионная", "ковалентная полярная", "металлическая"]]));
+SP.gen("chemistry", ["pr-ions"], fromList("Which proposed reagent matches the test for the {w} ion in the lesson?", "Какой из реактивов соответствует указанной в уроке качественной реакции на ион {w}?", [["Cl⁻", "AgNO₃", "BaCl₂", "NaOH"], ["SO₄²⁻", "BaCl₂", "NaCl", "HCl"], ["CO₃²⁻", "HCl", "NaOH", "NaCl"], ["Cu²⁺", "NaOH", "HCl", "AgNO₃"], ["Fe³⁺", "NaOH", "AgNO₃", "BaCl₂"]]));
+SP.gen("chemistry", ["hydrolysis"], fromList("Is a solution of {w} in pure water at 25 °C acidic, nearly neutral or alkaline?", "Какая среда у раствора соли {w} в чистой воде при 25 °C?", [["Na₂CO₃", "щелочная", "кислая", "нейтральная"], ["NH₄Cl", "кислая", "щелочная", "нейтральная"], ["NaCl", "нейтральная", "кислая", "щелочная"], ["ZnCl₂", "кислая", "щелочная", "нейтральная"], ["K₂S", "щелочная", "кислая", "нейтральная"], ["KNO₃", "нейтральная", "кислая", "щелочная"]]));
+SP.gen("chemistry", ["kinetics"], () => { const g = pick([2, 3]), d = pick([10, 20, 30]); return num(generatedPrompt("The reaction rate increases by a factor of {0} for each 10 °C rise in temperature. By what factor does its rate increase when the temperature rises by {1} °C?")`При повышении температуры на каждые 10 °C скорость реакции возрастает в ${g} раза. Во сколько раз увеличится скорость при нагревании на ${d} °C?`, g ** (d / 10)); });
 SP.gen("chemistry", ["pr-yield"], () => { const t = R(4, 20) * 5, p = pick([50, 60, 75, 80, 90]); return num(generatedPrompt("The theoretical yield is {0} g and the actual yield is {1} g. Find the percentage yield.")`Теоретически можно получить ${t} г продукта, а получили ${fmt(t * p / 100)} г. Найди выход продукта.`, p, { post: "%" }); });
-SP.gen("chemistry", ["pr-yield"], () => { const n = pick([0.1, 0.2, 0.25, 0.5, 1, 2, 3]); return num(generatedPrompt("What volume in liters will {0} mol of gas occupy at standard temperature and pressure?")`Какой объём (л) займут ${fmt(n)} моль газа при нормальных условиях?`, fmt(n * 22.4), { post: "л" }); });
+SP.gen("chemistry", ["pr-yield"], () => { const n = pick([0.1, 0.2, 0.25, 0.5, 1, 2, 3]); return num(generatedPrompt("What volume in liters will {0} mol of ideal gas occupy at 0 °C and 1 atm? Use 22.4 L/mol.")`Какой объём (л) займут ${fmt(n)} моль идеального газа при 0 °C и 1 атм? Считай молярный объём равным 22,4 л/моль.`, fmt(n * 22.4), { post: "л" }); });
+
+// Calculation practice with independent bilingual prompts for each topic.
+SP.gen("chemistry", ["kinetics"], () => {
+  const dt=pick([5,10,20,25,40]), v=R(1,8), end=R(3,10), start=end+dt*v;
+  return num(generatedPrompt("Over {0} s a reactant concentration falls from {1} to {2} mmol/L at constant volume. Find the mean rate of consumption in mmol/(L·s).")`За ${dt} с концентрация реагента упала с ${start} до ${end} ммоль/л при постоянном объёме. Найди среднюю скорость его расходования в ммоль/(л·с).`, v);
+});
+SP.gen("chemistry", ["kinetics"], () => {
+  const t=R(1,4), k=R(3,15);
+  return num(generatedPrompt("The initial rate is {0} units. It doubles for each 10 °C rise. What is the rate after a rise of {1} °C if the rule holds over the whole interval?")`Начальная скорость равна ${k} условным единицам. При каждом повышении температуры на 10 °C она удваивается. Чему равна скорость после повышения на ${10*t} °C, если правило действует во всём интервале?`, k*2**t);
+});
+SP.gen("chemistry", ["s25-equilibrium"], () => {
+  const A=pick([30,35,40,45,50,55,60]), x=R(7,20), y=R(5,13);
+  return num(generatedPrompt("A closed system A ⇌ B starts with {0} particles of A. Then {1} particles of A become B and {2} particles of B become A. How many particles of A are there now?")`В закрытой системе A ⇌ B вначале ${A} частиц A. Затем ${x} частиц A превратились в B, а ${y} частиц B превратились в A. Сколько частиц A стало?`, A-x+y);
+});
+SP.gen("chemistry", ["s25-equilibrium"], () => {
+  const r=pick([8,10,12,15,17,18,19,20,25,30]), t=R(2,6);
+  return num(generatedPrompt("At equilibrium A ⇌ B, an average of {0} particles of A become B per minute. How many reverse conversions are expected over {1} min under the same conditions?")`При равновесии A ⇌ B за минуту в среднем ${r} частиц A превращаются в B. Сколько обратных переходов в среднем будет за ${t} мин при тех же условиях?`, r*t);
+});
+SP.gen("chemistry", ["s25-dispersions"], () => {
+  const b=R(3,12), c=R(2,15);
+  return num(generatedPrompt("A suspension contains {0} g of sand. After standing, {1} g has settled to the bottom. How many grams of sand remain suspended if none was lost?")`Взвесь содержит ${b*c} г песка. После отстаивания на дно осело ${b*(c-1)} г. Сколько граммов песка осталось во взвешенном состоянии, если потерь нет?`, b);
+});
+SP.gen("chemistry", ["hydrolysis"], () => {
+  const k=R(3,17), e=R(5,16);
+  return num(generatedPrompt("For NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺, there were {0} forward and {1} reverse conversions. By how many did the number of H₃O⁺ ions increase due to this reaction?")`По схеме NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺ произошло ${k+e} прямых и ${e} обратных превращений. На сколько увеличилось число ионов H₃O⁺ за счёт этой реакции?`, k);
+});
+SP.gen("chemistry", ["electrolysis"], () => {
+  const n=R(3,24);
+  return num(generatedPrompt("How many electrons did {0} Cu²⁺ ions accept in total when reduced to copper atoms?")`Число ионов Cu²⁺ равно ${n}. Сколько электронов в сумме нужно для их восстановления до атомов меди?`, 2*n);
+});
+SP.gen("chemistry", ["electrolysis"], () => {
+  const n=R(3,26);
+  return num(generatedPrompt("How many Cl₂ molecules form when {0} chloride ions are oxidised according to 2Cl⁻ → Cl₂ + 2e⁻?")`Число хлорид-ионов равно ${2*n}. Сколько молекул Cl₂ образуется по схеме 2Cl⁻ → Cl₂ + 2e⁻?`, n);
+});
+SP.gen("chemistry", ["electrolysis"], () => {
+  const n=R(4,23);
+  return num(generatedPrompt("The overall equation for water electrolysis is 2H₂O → 2H₂ + O₂. How many moles of H₂ form alongside {0} mol of O₂?")`Суммарное уравнение электролиза воды — 2H₂O → 2H₂ + O₂. Сколько моль H₂ образовалось вместе с ${n} моль O₂?`, 2*n);
+});
+SP.gen("chemistry", ["organic"], () => {
+  const n=R(4,21);
+  return num(generatedPrompt("An acyclic alkane molecule contains {0} carbon atoms. How many H atoms does it have?")`Число атомов C в молекуле алкана равно ${n}. Сколько в ней атомов H?`, 2*n+2);
+});
+SP.gen("chemistry", ["organic"], () => {
+  const n=R(3,20);
+  return num(generatedPrompt("An acyclic hydrocarbon with one triple bond and only single bonds otherwise has {0} carbon atoms. How many hydrogen atoms does one molecule contain?")`В молекуле ациклического углеводорода одна тройная связь, остальные одинарные. Число атомов C равно ${n}. Сколько атомов водорода в молекуле?`, 2*n-2);
+});
+SP.gen("chemistry", ["organic"], () => {
+  const n=R(4,17);
+  return num(generatedPrompt("Complete combustion of {0} mol of methane gives water and CO₂. How many moles of O₂ are consumed?")`При полном сгорании ${n} моль метана образовались вода и CO₂. Сколько моль O₂ израсходовано?`, 2*n);
+});
+SP.gen("chemistry", ["isomerism"], () => {
+  const n=R(3,8), k=R(2,9);
+  return num(generatedPrompt("One alkane has {0} carbon atoms per molecule and another has {1}. By how many hydrogen atoms do their formulas differ?")`Число атомов C в молекуле одного алкана равно ${n}, в молекуле другого — ${n+k}. На сколько атомов H различаются их формулы?`, 2*k);
+});
+SP.gen("chemistry", ["s25-esters"], () => {
+  const n=R(2,29);
+  return num(generatedPrompt("How many ester groups are there in {0} triglyceride molecules in total?")`Число молекул триглицерида равно ${n}. Сколько в них сложноэфирных групп в сумме?`, 3*n);
+});
+SP.gen("chemistry", ["s25-glycine"], () => {
+  const n=R(3,24);
+  return num(generatedPrompt("How many oxygen atoms are there in {0} glycine molecules, H₂N–CH₂–COOH, in total?")`Число молекул глицина H₂N–CH₂–COOH равно ${n}. Сколько в них атомов кислорода в сумме?`, 2*n);
+});
+SP.gen("chemistry", ["lifechem"], () => {
+  const n=R(5,24);
+  return num(generatedPrompt("How many peptide bonds are there in a single linear chain of {0} glycine residues?")`Число остатков глицина в одной линейной цепи равно ${n}. Сколько в ней пептидных связей?`, n-1);
+});
+SP.gen("chemistry", ["lifechem"], () => {
+  const f=R(2,17), p=R(3,14), c=R(6,35);
+  return num(generatedPrompt("A sample has {0} g of fat, {1} g of protein and {2} g of digestible carbohydrates. Estimate their total energy in kcal using 9, 4 and 4 kcal/g respectively.")`В образце ${f} г жиров, ${p} г белков и ${c} г усвояемых углеводов. Оцени их суммарную энергетическую ценность в ккал по коэффициентам 9, 4 и 4 ккал/г соответственно.`, 9*f+4*p+4*c);
+});
+SP.gen("chemistry", ["polymers"], () => {
+  const n=R(5,27)*50;
+  return num(generatedPrompt("A polyethylene chain has {0} repeating –CH₂–CH₂– units. How many C atoms are in these units?")`Цепь полиэтилена содержит ${n} звеньев –CH₂–CH₂–. Сколько атомов C приходится на эти звенья?`, 2*n);
+});
+SP.gen("chemistry", ["pr-valence"], () => {
+  const n=R(5,25);
+  return num(generatedPrompt("How many oxygen atoms are present in {0} formula units of Al₂O₃?")`Сколько атомов кислорода приходится на ${n} формульных единиц Al₂O₃?`, 3*n);
+});
+SP.gen("chemistry", ["pr-mass"], () => {
+  const a=R(3,19)*10;
+  return num(generatedPrompt("What mass of oxygen in grams is contained in {0} g of pure CaCO₃ if oxygen accounts for 48% by mass?")`Какая масса кислорода в ${a} г чистого CaCO₃, если массовая доля кислорода равна 48 %? Ответ дай в граммах.`, fmt(a*.48));
+});
+SP.gen("chemistry", ["pr-equations"], () => {
+  const n=R(3,20);
+  return num(generatedPrompt("The reaction 4Al + 3O₂ → 2Al₂O₃ consumes {0} mol of Al. How many moles of O₂ does it consume?")`Для реакции 4Al + 3O₂ → 2Al₂O₃ израсходовали ${4*n} моль Al. Сколько моль O₂ израсходовано?`, 3*n);
+});
+SP.gen("chemistry", ["pr-equations"], () => {
+  const n=R(3,30);
+  return num(generatedPrompt("According to N₂ + 3H₂ → 2NH₃, {0} molecules of NH₃ formed. How many H₂ molecules were consumed?")`По уравнению N₂ + 3H₂ → 2NH₃ число образовавшихся молекул NH₃ равно ${2*n}. Сколько молекул H₂ израсходовано?`, 3*n);
+});
+SP.gen("chemistry", ["pr-stoich"], () => {
+  const n=R(1,14);
+  return num(generatedPrompt("When {0} g of Mg burn completely in oxygen, what mass of MgO forms in grams? The molar masses of Mg and MgO are 24 and 40 g/mol.")`Из ${24*n} г Mg при полном сгорании в кислороде получен MgO. Какова масса MgO в граммах? Молярные массы Mg и MgO равны 24 и 40 г/моль.`, 40*n);
+});
+SP.gen("chemistry", ["pr-stoich"], () => {
+  const n=R(1,15);
+  return num(generatedPrompt("How many grams of CO₂ form when {0} g of pure CaCO₃ decompose completely? CaCO₃ → CaO + CO₂. Use 100 g/mol for CaCO₃ and 44 g/mol for CO₂.")`Какую массу CO₂ в граммах даст полное разложение ${n*50} г чистого CaCO₃? CaCO₃ → CaO + CO₂. Используй 100 г/моль для CaCO₃ и 44 г/моль для CO₂.`, 22*n);
+});
+SP.gen("chemistry", ["pr-solutions"], () => {
+  const m=R(2,9)*50, k=R(2,5);
+  return num(generatedPrompt("Add {1} g of pure water to {0} g of a 20% aqueous sugar solution. Find the new percentage by mass assuming no loss. Round to two decimal places.")`К ${m} г 20 %-го водного раствора сахара добавили ${m*(k-1)} г чистой воды. Найди новую массовую долю сахара в процентах без потерь, округлив до сотых.`, fmt(20/k));
+});
+SP.gen("chemistry", ["pr-solutions"], () => {
+  const m=R(2,8)*50, p=2*R(2,6), q=2*R(8,15);
+  return num(generatedPrompt("Mix two {0} g samples of sugar solution with mass percentages of {1}% and {2}%. Assuming no loss, find the final percentage of sugar by mass.")`Смешаны две порции раствора сахара по ${m} г, одна с массовой долей ${p} %, другая ${q} %. Какова массовая доля сахара в смеси в процентах, если потерь нет?`, (p+q)/2);
+});
+SP.gen("chemistry", ["pr-ions"], () => {
+  const n=R(2,17);
+  return num(generatedPrompt("According to CO₃²⁻ + 2H⁺ → CO₂ + H₂O, how many H⁺ ions are needed for {0} carbonate ions?")`Число карбонат-ионов равно ${n}. Сколько ионов H⁺ нужно для реакции с ними по уравнению CO₃²⁻ + 2H⁺ → CO₂ + H₂O?`, 2*n);
+});
+SP.gen("chemistry", ["pr-yield"], () => {
+  const n=R(2,14), p=pick([5,10,15,20,25]);
+  return num(generatedPrompt("A sample of mass {0} g contains {1}% impurities by mass. How many grams of the main component are present?")`Масса образца ${100*n} г, массовая доля примесей ${p} %. Сколько граммов основного вещества в образце?`, n*(100-p));
+});
+SP.gen("chemistry", ["pr-yield"], () => {
+  const z=R(3,11), h=2*R(2,11)+1;
+  return num(generatedPrompt("For Zn + 2HCl → ZnCl₂ + H₂, the starting amounts are {0} mol of Zn and {1} mol of HCl. How many moles of H₂ form if the limiting reactant reacts completely?")`По уравнению Zn + 2HCl → ZnCl₂ + H₂ взяли ${z} моль Zn и ${h} моль HCl. Сколько моль H₂ получится при полном расходовании лимитирующего реагента?`, fmt(Math.min(z,h/2)));
+});
+SP.gen("chemistry", ["pr-yield"], () => {
+  const m=R(1,10)*20, p=R(10,19)*5;
+  return num(generatedPrompt("The theoretical yield is {0} g. How many grams were obtained at a percentage yield of {1}%?")`Теоретическая масса продукта равна ${m} г. Сколько граммов получили на практике при выходе ${p} %?`, m*p/100);
+});
 
 })();

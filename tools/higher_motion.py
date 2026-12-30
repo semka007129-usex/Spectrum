@@ -123,21 +123,34 @@ def sort(t):
     line([(75,321),(725,321)])
     label(400,366,"i = "+str(idx) if idx>=0 else "1 ≤ 2 ≤ 3 ≤ 4 ≤ 5 ≤ 6",teal)
 def orbit(t):
-    label(400,31,"L₁ = 125      L₂ = 90")
+    # A true plan view keeps link lengths and angles comparable throughout.
+    scale=.655
+    origin=(400,200)
+    label(400,27,"L₁ = 125      L₂ = 90")
     a=pi*.65+t*pi*1.6
     b=a+.9+.65*cos(4*pi*t)
+    def advance(base, length, angle):
+        return base[0]+scale*length*cos(angle), base[1]-scale*length*sin(angle)
     def coords(u,v):
-        x,y=400+125*cos(u),208-125*sin(u)*.65
-        return (x,y),(x+90*cos(v),y-90*sin(v)*.65)
+        elbow=advance(origin,125,u)
+        return elbow,advance(elbow,90,v)
     elbow,end=coords(a,b)
     def pt(k):
         u=pi*.65+k*pi*1.6
         return coords(u,u+.9+.65*cos(4*pi*k))[1]
+    # The outer circle is the locus of the tip when both links align.
+    for r in (215,35):
+        dot(*origin,r*scale,None,soft)
+    line([(236,200),(564,200)],soft)
+    line([(400,53),(400,347)],soft)
+    label(579,200,"x",ink,18)
     trace([pt(k/400) for k in range(int(400*t)+1)],gold)
-    line([(400,208),elbow],blue,12); line([elbow,end],teal,10)
-    for (x,y),c in zip([(400,208),elbow,end],[ink,blue,red]):
-        dot(x,y,11,c); dot(x,y,4,"white")
-    label(400,370,f"θ₁ = {round(a*180/pi)}°        θ₂ = {round((b-a)*180/pi)}°")
+    line([origin,elbow],blue,12)
+    line([elbow,end],teal,10)
+    for (x,y),c in zip([origin,elbow,end],[ink,blue,red]):
+        dot(x,y,11,c)
+        dot(x,y,4,"white")
+    label(400,374,f"θ₁ ≈ {round(a*180/pi)}°        θ₂ ≈ {round((b-a)*180/pi)}°")
 def feedback(t):
     label(400,31,"r = 1        e(t) = r − y(t)")
     axes()

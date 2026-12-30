@@ -3,8 +3,9 @@
   const { tr } = SP.higher;
   // All core exercises are built from ONE localised topic. Only a
   // review test has access to a list of topics from its completed module.
-  const quiz = t => ({type:"single",q:t.question,options:t.options,answer:0});
-  const judge = t => ({type:"tf",q:tr("Проверь утверждение.","Check the statement."),items:[t.judgement]});
+  const quiz = t => ({type:"single",q:t.question,options:t.options,answer:0,reason:t.options[0]+" · "+t.idea});
+  const judge = t => ({type:"tf",q:tr("Проверь утверждение.","Check the statement."),items:[t.judgement],
+    reason:(t.judgement[1]?tr("Верно.","True."):tr("Неверно.","False."))+" "+t.idea});
   const pair = (set, field) => ({
     type: "match", q: field === "def" ? tr("Соедини понятия и определения.", "Match each concept to its definition.")
       : tr("Подбери пример для каждого понятия.", "Match each concept to its example."),
@@ -43,7 +44,7 @@
     };
     const en=SP.i18n.language==="en", a=extract(t.example,en);
     if(!a || a.number!==extract(t.parallelExample,!en)?.number)return null;
-    return {type:"input",q:tr("Заверши расчёт из примера. Введи число.","Complete the worked calculation. Enter a number.")+" "+a.stem+" = ?"+a.unit,answer:[a.number],reason:t.example};
+    return {type:"input",q:tr("Заверши расчёт из примера. Введи число.","Complete the worked calculation. Enter a number.")+" "+a.stem+" = □"+a.unit.replace(/\.$/,""),answer:[a.number],reason:t.example};
   }
   function applied(d) {
     // When the two alternative results are plain numbers, ask for a calculation.
@@ -55,7 +56,7 @@
   // Work from two actual parameter settings. Only vary the result when the
   // final line changes. Earlier statements may hold for both settings.
   function modelTask(l,t) {
-    const m=SP.higher.boards.get(l.subject.n+"."+t.ref);
+    const key=l.subject.n+"."+t.ref, m=SP.higher.boards.get(key);
     if(!m) return;
     const param=typeof m.label==="function"?m.label():m.label;
     const value=m.initial===m.max?m.initial-1:m.initial+1;
@@ -65,9 +66,22 @@
       const alt=m.calculate(x),other=alt.steps.at(-1);
       if(other===answer || sample.steps.includes(other) || alt.steps.includes(answer))continue;
       const given=param+" = "+value;
-      return {type:"single",q:tr("Как закончится разбор при ","Which line completes the example for ")+given+"? "+sample.heading,
+      // In some models both lines are identities, for different inputs.
+      // Specify the object being evaluated, including in the spoken prompt.
+      const target = {
+        "1.2": "g(f(x))", "1.17": "f(a)", "1.27": "n!", "1.30": "y(x)",
+        "2.2": "y′(a)", "2.28": "∂f/∂x (1, y)", "2.29": "∇f(a, 0)",
+        "3.11": "A[2, j]", "3.15": "kT(v)",
+        "6.16": "F(x)", "6.21": "P(X = k)", "6.22": "P(X = k)",
+        "8.29": "T(t)", "9.2": "d(1, k + 1)", "9.6": "d⁺(k)",
+        "10.7": "uₖ", "11.5": "P(x)"
+      }[key];
+      const question=target
+        ? tr("Какая строка соответствует выражению ","Which line corresponds to ")+target+tr(" при "," for ")+given
+        : tr("Как закончится разбор при ","Which line completes the example for ")+given;
+      return {type:"single",q:question+"? "+sample.heading,
         boardExample:sample,options:[answer,other],answer:0,
-        reason:[...sample.steps,tr("Второй расчёт использует ","The other calculation uses ")+param+" = "+x+"."].join(" · ")};
+        reason:[...sample.steps,tr("Другой результат получен при ","The other calculation uses ")+param+" = "+x+"."].join(" · ")};
     }
   }
   function practice(l,t) {
@@ -153,7 +167,7 @@
   function gallery(l,topics) {
     const items=[];
     // The final review also serves as a visual index for the subject.
-    const final=l.num===SP.higher.count;
+    const final=l.num===l.subject.count;
     const ids=new Set(topics.map(t=>String(t.ref)));
     for(const lesson of l.subject.lessons) {
       if(lesson.control||(!final&&!ids.has(lesson.id)))continue;
@@ -183,9 +197,9 @@
         "Explain each term from memory. Open the cards to check, then try the examples without hints.")),
       W("uNotebook",{topics,review:true}),gallery(l,topics),
       H(tr("Разбор примеров","Worked examples")),
-      ...topics.map(t=>MORE(t.term,[P(t.idea),...explanation(t),P(t.example),...(t.note?[NOTE(t.note)]:[])]))
+      ...topics.map(t=>MORE(t.term,[plain(t.idea),...explanation(t),plain(t.example),...(t.note?[noteText(t.note,tr("Важно","Key point"),"fact")]:[])]))
     ].filter(Boolean);
-    const t=topics[idx], subject=l.subject.n, blocks=[], media=SP.higher.media(l);
+    const t=topics[idx], subject=l.subject.n, blocks=SP.higher.opening(l,t), media=SP.higher.media(l);
     const image=media.find(b=>b.b==="img"), videos=media.filter(b=>b!==image);
     const style=(subject*13+t.ref)%7;
     const model=SP.higher.demonstration(l,t);

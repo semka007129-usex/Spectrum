@@ -85,6 +85,12 @@
     "РУССКИЙ СЛОВАРЬ": "RUSSIAN DICTIONARY",
     "АНГЛО-РУССКИЙ СЛОВАРЬ": "ENGLISH–RUSSIAN DICTIONARY",
     "Мелодия": "Melody",
+    "Соотнеси вопрос и ответ.": "Match each question to its answer.",
+    "Соотнеси понятие и его объяснение.": "Match each term with its explanation.",
+    "Соотнеси левую и правую колонки (из разных тем раздела).": "Match the items from different topics in this section.",
+    "Соотнеси слово и перевод.": "Match each word with its translation.",
+    "Верно или неверно? (утверждения из разных тем раздела)": "Decide whether each statement is true or false.",
+    "Расставь события в хронологическом порядке (от раннего к позднему).": "Arrange the events from earliest to latest.",
     "Линейная функция y = kx + b": "Linear function y = kx + b",
     "Таблица Менделеева: как её читать": "How to read the periodic table",
     "I = ширина · высота · i": "I = width · height · i",
@@ -144,7 +150,8 @@
     const patterns = [];
     for (const source of Object.keys(catalog)) {
       folded.set(source.toLowerCase(), catalog[source]);
-      if (source.includes("__SP0__")) patterns.push([source, catalog[source]]);
+      // A caption can be a fragment of a larger template and start at any index.
+      if (/__SP\d+__/.test(source)) patterns.push([source, catalog[source]]);
     }
     templates = patterns
     .map(([source, target]) => {
@@ -169,9 +176,30 @@
   // A Russian spelling example is meaningful only in its course. Never apply
   // these short dictionary entries to a map, a unit or an unrelated subject.
   const primaryKeys = new Set(["russian.sounds", "russian.consonants", "russian.unstressed", "russian.signs"]);
+  function revision(source, key = SP.app?.current?.()?.params?.key) {
+    const subject = SP.lessonIndex?.[key]?.subject?.id;
+    const entry = window.SPECTRUM_SCHOOL_REVIEW_EN?.[subject]?.[source];
+    if (typeof entry === "string") return entry;
+  }
   function courseEntry(source) {
     const route = SP.app?.current?.();
     const key = route?.params?.key || "";
+    // The formula index reuses original rows outside the lesson route. Only
+    // inherit an unambiguous reading from the quantitative subjects here.
+    if (route?.page === "ref" && source.length >= 10) {
+      let candidate;
+      for (const id of ["math14","math511","informatics","physics","chemistry"]) {
+        const label = window.SPECTRUM_SCHOOL_REVIEW_EN?.[id]?.[source];
+        if (typeof label !== "string") continue;
+        if (candidate && candidate !== label) { candidate = null; break; }
+        candidate = label;
+      }
+      if (candidate) return candidate;
+    }
+    const revised = SP.schoolEnglish?.[SP.lessonIndex?.[key]?.subject?.id]?.[source];
+    if (typeof revised === "string") return revised;
+    const entry = revision(source, key);
+    if (entry !== undefined) return entry;
     if (key.startsWith("informatics.") && Object.hasOwn(window.SPECTRUM_CODE_FILES_EN || {}, source))
       return window.SPECTRUM_CODE_FILES_EN[source];
     if (!key.startsWith("russian") || !["lesson", "tasks", "result"].includes(route?.page)) return;
@@ -185,6 +213,9 @@
   function english(text, depth = 0) {
     if (!text || !cyrillic.test(text)) return text;
     const source = text.trim();
+    // Generated practice dates vary between sessions and need no catalogue entry.
+    const date = source.match(/^(\d+(?:[–-]\d+)?)\s*(?:гг?\.\s*)?(до\s+)?н\.\s*э\.$/i);
+    if (date) return text.replace(source, date[1] + (date[2] ? " BCE" : " CE"));
     const scoped = courseEntry(source);
     if (scoped !== undefined) return text.replace(source, () => scoped);
     const normalized = source.replace(/\s+/g, " ");
@@ -257,6 +288,7 @@
 
   SP.i18n = {
     courseEntry,
+    revision,
     get language() { return language; },
     get locale() { return language === "en" ? "en-US" : "ru-RU"; },
     get label() { return language === "en" ? "English" : "Русский"; },

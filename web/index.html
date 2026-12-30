@@ -7,6 +7,7 @@
   <link rel="icon" href="img/logo.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/widgets.css">
+  <link rel="stylesheet" href="css/school250.css">
   <link rel="stylesheet" href="css/extras.css">
   <link rel="stylesheet" href="css/higher.css">
   <link rel="stylesheet" href="css/modes.css">
@@ -20,6 +21,8 @@
   <link rel="stylesheet" href="css/effects.css">
   <link rel="stylesheet" href="css/guide-motion.css">
   <link rel="stylesheet" href="css/guide-dialogue.css">
+  <link rel="stylesheet" href="css/sequence.css">
+  <link rel="stylesheet" href="css/discovery.css">
 </head>
 <body>
   <div id="view"></div>
@@ -42,6 +45,7 @@
   <script src="js/i18n-math-fix.js"></script>
   <script src="js/i18n-course-headings.js"></script>
   <script src="js/i18n-russian-upper.js"></script>
+  <script src="js/i18n-review250.js"></script>
   <script src="js/i18n-russian-primary.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/icons.js"></script>
@@ -52,18 +56,23 @@
   <script src="js/widgets-frac.js"></script>
   <script src="js/widgets-science.js"></script>
   <script src="js/widgets-zoom.js"></script>
+  <script src="data/english-audio.js"></script>
   <script src="js/widgets-human.js"></script>
   <script src="js/widgets-map.js"></script>
   <script src="js/widgets-chem.js"></script>
   <script src="js/credits.js"></script>
+  <script src="data/higher/credits.js"></script>
   <script src="js/widgets-plus.js"></script>
+  <script src="js/formula-keys.js"></script>
   <script src="js/widgets-fop.js"></script>
+  <script src="data/taxonomy-ru.js"></script>
   <script src="js/living-world.js"></script>
   <script src="js/reference.js"></script>
   <!-- 1.7: словари Справочника (данные data/dict-ru.js и data/dict-en.js грузятся при первом открытии) -->
   <script src="js/dict-metrics.js"></script>
   <script src="js/dict.js"></script>
   <script src="js/mapdata.js"></script>
+  <script src="data/country-profiles.js"></script>
   <!-- 1.6: Глобус — движок карты Leaflet (BSD-2), границы/подписи стран, страница -->
   <script src="lib/leaflet/leaflet.js"></script>
   <script src="js/globe-data.js"></script>
@@ -74,6 +83,7 @@
   <script src="js/control-tasks.js"></script>
   <script src="js/mascot.js"></script>
   <script src="js/profile.js"></script>
+  <script src="js/exam-english.js"></script>
   <script src="js/exam.js"></script>
   <script src="js/privacy-text.js"></script>
   <script src="js/pages.js"></script>
@@ -120,10 +130,10 @@
   <script src="data/higher/practice-clinical.js"></script>
   <script src="data/higher/curriculum.js"></script>
   <script src="data/higher/figures.js"></script>
+  <script src="data/higher/figure-questions.js"></script>
   <script src="data/higher/films.js"></script>
   <script src="data/higher/acoustics.js"></script>
   <script src="data/higher/pictures.js"></script>
-  <script src="data/higher/credits.js"></script>
   <script src="data/higher/footage.js"></script>
   <script src="js/higher-interactive.js"></script>
   <script src="js/higher-math.js"></script>
@@ -131,6 +141,9 @@
   <script src="js/higher-studio.js"></script>
   <script src="data/higher/visual.js"></script>
   <script src="data/higher/depth.js"></script>
+  <script src="js/higher-connections.js"></script>
+  <script src="data/higher/bridges.js"></script>
+  <script src="data/higher/campus.js"></script>
   </template>
 
 
@@ -214,6 +227,41 @@
   <script src="data/fop/pictures.js"></script>
   <script src="data/generators.js"></script>
   <script src="data/patches.js"></script>
+  <script src="data/curriculum.js"></script>
+  <script src="data/objectives-en.js"></script>
+  <script src="js/sequence.js"></script>
+  <!-- Examples for individual school lessons -->
+  <script src="js/discovery.js"></script>
+  <script src="js/discovery-labs.js"></script>
+  <script src="data/explorations/art.js"></script>
+  <script src="data/explorations/art14.js"></script>
+  <script src="data/explorations/biology.js"></script>
+  <script src="data/explorations/chemistry.js"></script>
+  <script src="data/explorations/english.js"></script>
+  <script src="data/explorations/english14.js"></script>
+  <script src="data/explorations/geography.js"></script>
+  <script src="data/explorations/history.js"></script>
+  <script src="data/explorations/informatics.js"></script>
+  <script src="data/explorations/literature.js"></script>
+  <script src="data/explorations/literature14.js"></script>
+  <script src="data/explorations/math14.js"></script>
+  <script src="data/explorations/math511.js"></script>
+  <script src="data/explorations/music.js"></script>
+  <script src="data/explorations/music14.js"></script>
+  <script src="data/explorations/obzh.js"></script>
+  <script src="data/explorations/okrmir.js"></script>
+  <script src="data/explorations/pe.js"></script>
+  <script src="data/explorations/pe511.js"></script>
+  <script src="data/explorations/physics.js"></script>
+  <script src="data/explorations/russian.js"></script>
+  <script src="data/explorations/russian14.js"></script>
+  <script src="data/explorations/social.js"></script>
+  <!-- End of school examples -->
+  <script src="js/school250.js"></script>
+  <script src="data/school250-primary.js"></script>
+  <script src="data/school250-humanities.js"></script>
+  <script src="data/school250-stem.js"></script>
+  <script src="data/school250-world.js"></script>
   <!-- Варианты ОГЭ и ЕГЭ (SP.exam) -->
   <script src="data/exams/math.js"></script>
   <script src="data/exams/russian.js"></script>
@@ -226,6 +274,11 @@
   <script src="data/exams/russian2.js"></script>
   <script src="data/exams/sciences2.js"></script>
   <script src="data/exams/humanities3.js"></script>
+  <script src="data/fixes250.js"></script>
+  <script src="data/facts250.js"></script>
+  <script src="data/reviewed-en.js"></script>
+  <script src="data/russian250-en.js"></script>
+  <script src="data/school-checks.js"></script>
   <!-- 1.6: места на карте раздела «Глобус» -->
   <script src="data/globe.js"></script>
 

@@ -10,7 +10,9 @@ from playwright.sync_api import sync_playwright
 
 URL = "http://127.0.0.1:43821/"
 MEDIA = ["media/music/01.ogg", "media/video/v_bear_salmon.webm", "media/audio/bumblebee.oga",
-         "media/voice/en/basic0.ogg", "media/voice/ru/basic0.ogg", "media/audio/anthem_ru.mp3"]
+         "media/voice/en/basic0.ogg", "media/voice/ru/basic0.ogg", "media/audio/anthem_ru.mp3",
+         "media/english/e30101.mp3", "media/english/w039.mp3", "media/english/c082.mp3",
+         "media/english/t721.mp3"]
 
 
 def check(engine, output):
@@ -32,10 +34,10 @@ def check(engine, output):
         page.wait_for_selector(".menu-page .menu-btn")
         page.evaluate("document.fonts.ready")
         info = page.evaluate("""() => ({version:SP.version, subjects:SP.subjects.length,
-          lessons:Object.keys(SP.lessonIndex).length, lang:SP.i18n.language,
+          lessons:Object.keys(SP.lessonIndex).length, lang:SP.i18n.language, clips:SP.englishClips.size,
           fonts:Array.from(document.fonts).map(f=>[f.family,f.status])})""")
         print(name, browser.version, info, flush=True)
-        if (info["subjects"], info["lessons"], info["lang"]) != (23, 1140, "ru"):
+        if (info["version"], info["subjects"], info["lessons"], info["lang"], info["clips"]) != ("2.5.0", 23, 1374, "ru", 1524):
             raise AssertionError(info)
         page.screenshot(path=output / f"{name}-menu.png", animations="disabled")
         page.locator("[data-setting=language]").click()
@@ -44,7 +46,18 @@ def check(engine, output):
         page.wait_for_selector(".subject-btn")
         page.evaluate("SP.app.go('lesson',{key:'physics.electricity'})")
         page.wait_for_function("document.querySelector('#view').textContent.includes('Ohm')")
-        page.wait_for_selector("canvas")
+        # Test the circuit itself. An unrelated canvas elsewhere on the page
+        # would not tell us whether the diagram or the controls are working.
+        circuit = page.locator(".widget").filter(has=page.locator(".circuit-view"))
+        circuit.locator("svg .current-arrows").wait_for(state="visible")
+        switch = circuit.get_by_role("button", name="Open switch", exact=True)
+        if "= 2 A" not in circuit.locator("[role=status]").inner_text():
+            raise AssertionError("Expected 2 A for 6 V across 3 ohms")
+        switch.click()
+        if circuit.locator(".current-arrows, .electron-drift").count() or "I = 0 A" not in circuit.inner_text():
+            raise AssertionError("The open circuit must have no current")
+        circuit.get_by_role("button", name="Close switch", exact=True).click()
+        circuit.locator("svg .electron-drift").wait_for(state="visible")
         page.screenshot(path=output / f"{name}-lesson.png", animations="disabled")
         page.reload(timeout=60000)
         page.wait_for_selector(".menu-page")

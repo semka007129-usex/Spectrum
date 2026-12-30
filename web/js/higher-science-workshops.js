@@ -124,7 +124,7 @@
         for(let i=1;i<=n;i++) { term*=t/i; sum+=term; }
         return sum;
       }
-      const X = t => 280+152*t, Y = y => 202-39*y;
+      const X = t => 280+152*t, Y = y => 184-36*y;
       line(38,Y(0),525,Y(0)); line(280,14,280,228);
       for (const t of [-1.5,-1,0,1,1.5]) txt(X(t),226,fmt(t));
       for (const y of [1,2,3,4]) {line(38,Y(y),525,Y(y),grid,1); txt(24,Y(y)+5,y);}
@@ -143,14 +143,17 @@
     "Поворачивай прямую вокруг начала координат. Найди положение, где проекция исчезнет, а затем положение, где исчезнет перпендикуляр.|Rotate the line through the origin. Make the projection vanish and then make the perpendicular vanish.",
     [["Угол прямой, °|Line angle, °",-90,90,10,5]],
     ({line,dot,txt,arrow},angle) => {
-      const t=rad(angle), x=cos(t), y=-sin(t), d=3*x-3*y, X=258, Y=133;
+      const t=rad(angle), x=cos(t), y=-sin(t), d=3*x-3*y, X=212, Y=119;
       const a=X+24*d*x, b=Y+24*d*y;
-      const span=Math.min(210,101/Math.max(.001,abs(y)));
+      const span=Math.min(184,103/Math.max(.001,abs(y)));
       line(X-span*x,Y-span*y,X+span*x,Y+span*y,"#8697ae",2);
       arrow(X,Y,X+72,Y-72,violet); line(a,b,X+72,Y-72,amber,2,"6 4");
-      arrow(X,Y,a,b,teal); dot(a,b,5); dot(X,Y,4,ink); txt(X-12,Y+19,"O");
-      txt(X+82,Y-80,"v = (3, 3)",violet);
-      txt(24,222,tr("Бирюзовый отрезок — проекция","The teal segment is the projection"),teal,15,"start");
+      arrow(X,Y,a,b,teal); dot(a,b,5); dot(X,Y,4,ink);
+      for(const [row,col,caption] of [[0,violet,"v = (3, 3)"],[1,teal,tr("Проекция","Projection")],[2,amber,tr("Остаток","Residual")]]){
+        const y0=78+row*40;
+        line(406,y0,429,y0,col,3,row===2?"6 4":"none");
+        txt(440,y0+5,caption,col,16,"start");
+      }
       return tr("Проекция","Projection")+" (x = "+fmt(d*x,2)+", y = "+fmt(-d*y,2)+")   ·   "+
         tr("Длина проекции ","Projection length ")+fmt(abs(d))+"   ·   "+
         tr("Остаток ","Residual ")+fmt(hypot(3-d*x,3+d*y));
@@ -362,7 +365,7 @@
 
   experiment("15.22", "Волна между стенками|Wave between walls",
     "Меняй квантовое число частицы в одномерной бесконечной яме. Сопоставь волновую функцию и плотность вероятности. Считай только внутренние узлы.|Vary the quantum number in a one-dimensional infinite well. Compare wavefunction and probability density. Count only interior nodes.",
-    [["n",1,8,3],choice("График|Curve",["ψ","‖ψ‖²"])],
+    [["n",1,8,3],choice("График|Curve",["ψ","∣ψ∣²"])],
     ({line,txt,curve,dot},n,density) => {
       const X=t=>56+448*t, base=density ? 196 : 122;
       line(56,35,56,201,ink,4); line(504,35,504,201,ink,4); line(56,base,504,base,grid);
@@ -372,7 +375,7 @@
       }),density ? violet : teal);
       for(let i=1;i<n;i++) dot(X(i/n),base,5,amber);
       txt(56,227,"0"); txt(504,227,"L");
-      txt(280,25,density ? "L · ‖ψ‖² / 2 = sin²(nπx/L)" : "√(L/2) · ψ = sin(nπx/L)",ink,18);
+      txt(280,25,density ? "L · ∣ψ(x)∣² / 2 = sin²(nπx/L)" : "√(L/2) · ψ = sin(nπx/L)",ink,18);
       return tr("Внутренних узлов ","Interior nodes ")+"n − 1 = "+(n-1)+"   ·   "+
         (n===1 ? tr("Между стенками нулей нет.","No zeros between the walls.") :
           "x/L = "+points(n-1,i=>(i+1)+"/"+n).join(", "));
@@ -411,7 +414,7 @@
         txt(134,y-15,fmt(i,2)+" "+tr("А","A"),c,16);
       }
       txt(280,126,"U = 12 "+tr("В","V"),ink,20);
-      return "I₁ + I₂ = "+fmt(i1+i2)+" "+tr("А","A")+"   ·   R = 12 / (I₁ + I₂) ≈ "+fmt(r1*r2/(r1+r2))+" Ω";
+      return "I₁ + I₂ ≈ "+fmt(i1+i2)+" "+tr("А","A")+"   ·   R = 12 / (I₁ + I₂) ≈ "+fmt(r1*r2/(r1+r2))+" Ω";
     });
 
   experiment("18.8", "Когда луч останется в стекле?|When does light stay in the glass?",
@@ -447,9 +450,44 @@
         (a===216 ? tr(". Объём вырос в восемь раз.",". Volume rose eightfold.") : "");
     });
 
+  experiment("19.30", "Раздели две линии спектра|Separate two spectral lines",
+    "Две линии дают гауссовы пики одинаковой ширины. Высота каждого принята за единицу. Тёмная кривая показывает их сумму без шума, оранжевый отрезок — ширину первого пика на половине высоты. Сужай пики при неизменных энергиях.|Two lines give Gaussian peaks of equal width. Each has unit height. The dark curve shows their sum without noise. The orange segment marks the first peak’s full width at half maximum. Narrow the peaks at fixed energies.",
+    [["Ширина на полувысоте, кэВ|Full width at half maximum, keV",1,10,8],["Разность энергий, кэВ|Energy gap, keV",1,10,3]],
+    ({line,curve,txt,dot},w,d) => {
+      const unit=tr("кэВ","keV"), X=e=>46+(e-90)*16, Y=h=>200-82*h;
+      const peak=(e,centre)=>Math.exp(-4*Math.LN2*((e-centre)/w)**2);
+      line(X(90),Y(0),X(120),Y(0));
+      for(const h of [0,.5,1,1.5,2]){
+        txt(35,Y(h)+5,fmt(h),ink,13,"end");
+        if(h)line(X(90),Y(h),X(120),Y(h),grid,1,"3 5");
+      }
+      for(let e=90;e<=120;e+=5){
+        line(X(e),Y(0),X(e),Y(0)+4);
+        txt(X(e),222,e,ink,14);
+      }
+      txt(286,240,tr("Энергия, кэВ","Energy, keV"),ink,14);
+      txt(46,20,"100 "+unit,teal,15,"start");
+      txt(286,20,(100+d)+" "+unit,violet,15);
+      txt(526,20,tr("Сумма","Sum"),ink,15,"end");
+      for(const [color,f] of [[teal,e=>peak(e,100)],[violet,e=>peak(e,100+d)],
+                              [ink,e=>peak(e,100)+peak(e,100+d)]]) {
+        curve(points(301,i=>[X(90+i/10),Y(f(90+i/10))]),color,color===ink?3:2.5,color===ink?"none":"5 4");
+      }
+      const l=X(100-w/2),r=X(100+w/2),half=Y(.5);
+      line(l,half,r,half,amber,3);
+      dot(l,half,4,amber);dot(r,half,4,amber);
+      // The midpoint of two equal Gaussians changes from a maximum to
+      // a minimum at d = 2σ. This is a shape test for the noiseless sum.
+      const two=d>w/sqrt(2*Math.LN2);
+      return "E₁ = 100 "+unit+" · E₂ = "+(100+d)+" "+unit+
+        tr(" · Ширина первого пика относительно E₁ = "," · First peak width relative to E₁ = ")+w+"%. "+
+        (two ? tr("В сумме два максимума.","The sum has two maxima.") :
+          tr("В сумме один максимум.","The sum has a single maximum."));
+    });
+
   experiment("20.19", "Затмение в миниатюре|A miniature transit",
     "Непрозрачная планета проходит через центр равномерно яркой звезды. Смещай планету и следи за кривой блеска. Как радиус влияет на глубину провала?|An opaque planet crosses a uniformly bright stellar disk along a diameter. Move the planet and track the light curve. How does radius affect transit depth?",
-    [["Радиус планеты, % от звёздного|Planet radius, % of stellar",5,40,20,5],["Положение, % радиуса|Position, % of radius",-150,150,-30,5]],
+    [["Радиус планеты, % от звёздного|Planet radius, % of stellar radius",5,40,20,5],["Положение, % радиуса звезды|Position, % of stellar radius",-150,150,-30,5]],
     ({line,dot,curve,txt},percent,position) => {
       const r=percent/100, d=position/100;
       // Exact overlapping area of disks with radii 1 and r, divided by π.
@@ -474,6 +512,58 @@
         tr("Максимум ","Maximum ")+"(Rₚ/R★)² = "+fmt(100*r*r,2)+"%";
     });
 
+  experiment("20.22", "Звезда на диаграмме|Placing a star on the diagram",
+    "Меняй температуру и радиус модели. Оранжевое кольцо отмечает Солнце. Двигай точку вверх при одной температуре. Во сколько раз нужно изменить радиус, чтобы подняться на одно деление по вертикали?|Vary the model’s temperature and radius. The orange ring marks the Sun. Move the point up at fixed temperature. By what factor must you change the radius to rise one vertical interval?",
+    [["Температура, К|Temperature, K",3000,12000,9000,100],
+      choice("Радиус|Radius",["0,01 R☉|0.01 R☉","0,1 R☉|0.1 R☉","1 R☉","10 R☉","100 R☉"],1)],
+    ({line,txt,dot},t,k) => {
+      const radius=10**(k-2), luminosity=radius**2*(t/5772)**4;
+      const X=v=>85+(12000-v)/9000*436, Y=power=>106-14*power;
+      txt(118,15,"L / L☉",ink,14);
+      for(let i=0;i<7;i++){
+        const y=Y(6-2*i);
+        line(85,y,521,y,grid,1.3);
+        txt(71,y+5,["10⁶","10⁴","10²","1","10⁻²","10⁻⁴","10⁻⁶"][i],ink,15,"end");
+      }
+      for(const value of [12000,10500,9000,7500,6000,4500,3000]){
+        const x=X(value);
+        line(x,22,x,190,grid,1.3);
+        txt(x,210,value,ink,14);
+      }
+      txt(303,234,tr("Эффективная температура, К","Effective temperature, K"),ink,16);
+      const x=X(t), y=Y(Math.log10(luminosity));
+      line(85,y,x,y,teal,1.6,"4 4"); line(x,y,x,190,teal,1.6,"4 4");
+      dot(X(5772),Y(0),9,"none",amber,2.5);
+      dot(x,y,6,teal,"white",1.3);
+      return "T☉ = 5772 K   ·   L / L☉ = (R / R☉)² × (T / T☉)⁴ ≈ "+fmt(+luminosity.toPrecision(4),10);
+    });
+
+  experiment("21.6", "Какие атомы скрыты?|Which atoms are implicit?",
+    "Посчитай атомы углерода, затем раскрой подписи. Переключись с цепи на кольцо. Что произойдёт с числом атомов C, если одну вершину займёт кислород?|Count the carbon atoms, then reveal the labels. Switch from the chain to a ring. What happens to the carbon count if oxygen takes the place of one vertex?",
+    [choice("Скелет|Skeleton",["Цепь|Chain","Кольцо с ветвью|Branched ring","Кольцо с O|Ring with O"]),
+      choice("Подписи|Labels",["Скрыты|Off","Видны|On"])],
+    ({line,txt,dot},state,show) => {
+      const corners=state ? points(5,i=>[232+97*sin(rad(i*72)),123-97*cos(rad(i*72))])
+        : points(5,i=>[78+101*i,i%2 ? 86 : 144]);
+      if(state) corners.push([corners[1][0]+102*cos(rad(18)),corners[1][1]-102*sin(rad(18))]);
+      const edges=state ? [[0,1],[1,2],[2,3],[3,4],[4,0],[1,5]] : [[0,1],[1,2],[2,3],[3,4]];
+      const count=Array(corners.length).fill(0);
+      for(const [a,b] of edges){
+        line(...corners[a],...corners[b],ink,3); count[a]++; count[b]++;
+      }
+      const oxygen=state===2;
+      corners.forEach(([x,y],i)=>{
+        const o=oxygen && !i;
+        if(!show && !o)return;
+        dot(x,y,o?15:24,"#f3f6fa");
+        txt(x,y+7,o?"O":["","CH₃","CH₂","CH"][count[i]],o?amber:teal,20);
+      });
+      if(!show)return tr("Сначала посчитай концы, углы и точки ветвления.","Start with the unlabelled ends, corners and branch points.");
+      return [tr("Два конца и три угла","Two ends and three corners")+"   ·   C₅H₁₂",
+        tr("Пять C в кольце и один на конце ветви","Five C in the ring and one at the end of the branch")+"   ·   C₆H₁₂",
+        tr("Четыре C в кольце и один на конце ветви","Four C in the ring and one at the end of the branch")+"   ·   C₅H₁₀O"][state];
+    });
+
   experiment("21.13", "С какого конца нумеровать?|Which end comes first?",
     "В цепи шесть атомов углерода. Двигай двойную связь, меняй направление нумерации и получи минимальный номер для названия алкена.|The chain has six carbon atoms. Move the double bond and switch numbering direction to find the lowest locant for the alkene.",
     [["Связь слева|Bond from left",1,5,4],choice("Нумерация|Numbering",["Слева|From left","Справа|From right"])],
@@ -495,6 +585,25 @@
       return tr("Номер связи ","Locant ")+locant+"   ·   "+(locant===best ?
         tr("Верно. Название — гекс-"+best+"-ен.","Correct. The name is hex-"+best+"-ene.") :
         tr("При нумерации с другого конца число будет меньше.","Numbering from the other end gives a lower number."));
+    });
+
+  experiment("21.25", "По какую сторону двойной связи?|Which side of the double bond?",
+    "Сравни две схемы бут-2-ена. Поменяй местами группы справа, затем замени одну из двух групп CH₃ на H и повтори сравнение. Смена рисунка здесь не изображает вращение вокруг C=C.|Compare two drawings of but-2-ene. Swap the groups on the right, then replace one of the two CH₃ groups with H and compare again. The change of drawing does not represent rotation about C=C.",
+    [choice("Алкен|Alkene",["Бут-2-ен|But-2-ene","Пропен|Propene"]),
+      choice("Справа|Right side",["CH₃ сверху|CH₃ above","CH₃ снизу|CH₃ below"])],
+    ({line,txt},short,swap)=>{
+      for(const y of [114,126]) line(227,y,333,y,ink,3);
+      for(const [x,side] of [[210,-1],[350,1]]){
+        txt(x,128,"C",ink,24);
+        for(const sign of [-1,1]){
+          const methyl=side<0 ? !short && sign<0 : (sign>0)===!!swap;
+          line(x+9*side,120+14*sign,x+38*side,120+64*sign,methyl?teal:ink,3);
+          txt(x+48*side,128+83*sign,methyl?(side===1?"CH₃":"H₃C"):"H",methyl?teal:ink,20);
+        }
+      }
+      return short ? tr("Два H слева. Обе записи дают один и тот же пропен.","Two H atoms on the left. Both drawings give the same propene.") :
+        swap ? tr("Транс-бут-2-ен. Группы CH₃ по разные стороны.","Trans-but-2-ene. The CH₃ groups are on opposite sides.") :
+        tr("Цис-бут-2-ен. Обе группы CH₃ с одной стороны.","Cis-but-2-ene. Both CH₃ groups are on the same side.");
     });
 
   experiment("22.27", "Шесть мест вокруг центра|Six sites around a centre",
@@ -538,6 +647,85 @@
         fmt(10**abs(p-q))+tr(" раз"," times");
     });
 
+  experiment("23.12","Соседи по виткам|Across the turns",
+    "Развернём участок идеальной α-спирали в числовую ленту из 11 остатков. Выбери карбонильную группу C=O. Найдётся ли справа от неё партнёр для водородной связи внутри отрезка?|Read an ideal 11-residue α helix as a numbered strip. Choose a carbonyl group, C=O. Can you find its hydrogen bond partner to the right within the strip?",
+    [["Номер остатка i|Residue number i",1,11,3]],
+    ({line,txt,path,dot},i)=>{
+      const x=n=>46+(n-1)*47, j=i+4;
+      line(x(1),138,x(11),138,ink,3);
+      if(j<=11){
+        path("M"+x(i)+" 113 V91 Q"+x(i)+" 70 "+(x(i)+23)+" 70 H"+(x(j)-23)+" Q"+x(j)+" 70 "+x(j)+" 91 V113",violet,3,"none","6 5");
+        txt(x(i)+94,44,"C=O ··· H–N",violet,20);
+        txt(x(j),190,"N–H",violet,17);
+      }else txt(280,71,"i + 4 = "+j+" > 11",amber,22);
+      for(let n=1;n<=11;n++){
+        const c=n===i?teal:n===j?violet:mint;
+        dot(x(n),138,19,c); txt(x(n),144,n,c===mint?ink:"white",16);
+      }
+      txt(x(i),190,"C=O",teal,17);
+      return j<=11 ? "C=O ("+i+") ··· H–N ("+j+")   ·   "+i+" + 4 = "+j :
+        tr("За пределами отрезка. В паре понадобился бы остаток ","Outside the strip. The pair would need residue ")+j+".";
+    });
+
+  experiment("23.18","Сколько концов у ветвей?|Counting branch tips",
+    "Кружок обозначает остаток глюкозы. Серые линии показывают связи α(1→4), фиолетовые — α(1→6). Добавляй короткие ветви и считай бирюзовые невосстанавливающие концы. Это схема связей, размеры условны.|Each circle is a glucose residue. Grey links are α(1→4) and purple links are α(1→6). Add short branches and count the teal nonreducing ends. This diagram shows connectivity only.",
+    [["Число ветвей|Branches",0,7,3]],
+    ({dot,txt,line},n)=>{
+      const x=i=>48+58*i;
+      line(x(0),151,x(8),151,"#8093a9",4);
+      for(const b of [4,2,6,3,7,1,5].slice(0,n)){
+        line(x(b),101,x(b),151,violet,4);
+        line(x(b),51,x(b),101,"#8093a9",4);
+        dot(x(b),101,15,mint,teal); dot(x(b),51,16,teal);
+      }
+      for(let i=0;i<=8;i++)dot(x(i),151,16,i===0?amber:i===8?teal:mint,i===0?amber:teal);
+      txt(29,205,tr("Восстанавливающий","Reducing end"),amber,16,"start");
+      txt(531,205,tr("Невосстанавливающий","Nonreducing end"),teal,16,"end");
+      return tr("Остатков ","Residues ")+(9+2*n)+"   ·   "+tr("Связей ","Links ")+(8+2*n)+"   ·   "+
+        tr("Невосстанавливающих концов ","Nonreducing ends ")+"1 + "+n+" = "+(n+1);
+    });
+
+  experiment("23.23","Общие рёбра стероидного ядра|Shared edges in a steroid nucleus",
+    "Вершины обозначают атомы углерода. Пристроим к первому кольцу по очереди ещё три. Сколько новых атомов добавит последнее кольцо? Показано только соединение колец, без заместителей и кратности связей.|Each vertex is a carbon atom. Add three more rings, one by one. How many new atoms does the last ring add? Only the ring connections are shown. Substituents and bond orders are omitted.",
+    [["Число колец|Rings",1,4,3]],
+    ({dot,txt,path,line},k)=>{
+      const w=54*sqrt(3),x=151,groups=[[x,162],[x+w,162],[x+1.5*w,81],[x+2*w+27/Math.tan(PI/5),81]];
+      const vertices=new Map(),edges=new Map();
+      for(let i=0;i<k;i++){
+        const [cx,cy]=groups[i], n=i===3?5:6, r=n===6?54:27/sin(PI/5);
+        const ring=points(n,j=>[cx+r*cos(2*PI*j/n+(n===6?PI/6:0)),cy+r*sin(2*PI*j/n+(n===6?PI/6:0))]);
+        const id=([a,b])=>Math.round(a)+","+Math.round(b);
+        for(let j=0;j<n;j++){
+          const a=ring[j],b=ring[(j+1)%n],key=[id(a),id(b)].sort().join(":");
+          if(!vertices.has(id(a)))vertices.set(id(a),[...a,i]);
+          edges.set(key,[...a,...b,edges.has(key)]);
+        }
+        path("M"+ring.map(p=>p.join(" ")).join(" L")+" Z",ink,2,i===k-1?mint:lilac);
+        txt(cx,cy+6,"ABCD"[i],ink,19);
+      }
+      for(const [a,b,c,d,shared] of edges.values())if(shared)line(a,b,c,d,amber,6);
+      for(const [px,py,i] of vertices.values())dot(px,py,6,i===k-1?teal:violet);
+      return tr("Разных атомов C ","Distinct carbon atoms ")+[6,4,4,3].slice(0,k).join(" + ")+(k>1?" = "+vertices.size:"")+
+        "   ·   "+tr("Общих рёбер ","Shared edges ")+(k-1);
+    });
+
+  experiment("24.7","Два способа записать AaBb|Two arrangements for AaBb",
+    "Каждая полоса — одна хромосома пары. Сравни два возможных расположения вариантов. Какие буквы находятся на одной хромосоме с A в каждом случае?|Each strip is one chromosome of a pair. Compare two possible arrangements. Which letter shares a chromosome with A in each case?",
+    [choice("Вариант|Arrangement",["1","2"])],
+    ({line,rect,txt,dot},s)=>{
+      const rows=s ? ["Ab","aB"] : ["AB","ab"];
+      for(const x of [165,335])line(x,30,x,218,"#8499b6",2,"4 6");
+      for(const [i,y,c] of [[0,77,teal],[1,167,violet]]){
+        rect(60,y-15,380,30,c,15);
+        for(const [j,x] of [[0,165],[1,335]]){
+          dot(x,y,24,"white",c,3);
+          txt(x,y+7,rows[i][j],c,23);
+        }
+        txt(493,y+7,rows[i],c,22);
+      }
+      return tr("Генотип AaBb. По хромосомам ","Genotype AaBb. On the two chromosomes, ")+rows.join(" / ")+".";
+    });
+
   experiment("24.26", "Площади генотипов|Genotype areas",
     "В модели Харди — Вайнберга частота A равна p в обоих наборах гамет. Меняй p и найди максимум суммарной доли двух областей Aa.|In the Hardy–Weinberg model, both gamete pools have A frequency p. Change p to maximise the combined share of the two Aa regions.",
     [["p, %",0,100,35,5]],
@@ -575,7 +763,51 @@
         tr("Отношение длин не зависит от масштаба.","The length ratio is independent of scale.");
     });
 
+  experiment("25.22","Что означает «9 + 2»?|What does “9 + 2” mean?",
+    "Это поперечный срез типичного подвижного жгутика эукариот. Проследи за внешними дублетами и сравни их с одиночными трубочками в центре. Показаны только микротрубочки.|This is a cross section of a typical motile eukaryotic flagellum. Follow the outer doublets and compare them with the central singlets. Only microtubules are shown.",
+    [choice("Выделить|Highlight",["Дублеты|Doublets","Центр|Centre","Всё|All"])],
+    ({dot,txt},focus)=>{
+      const outer=focus===1?"#95a4b9":teal, inner=focus===0?"#95a4b9":violet;
+      for(let i=0;i<9;i++){
+        const a=i*2*PI/9-PI/2;
+        for(const [j,color,fill] of [[1,outer,focus===1?"white":mint],[-1,outer,"white"]]){
+          const x=171+78*cos(a)-8*j*sin(a), y=122+78*sin(a)+8*j*cos(a);
+          dot(x,y,10,fill,color,3);
+        }
+        txt(171+107*cos(a),127+107*sin(a),i+1,outer,14);
+      }
+      for(const x of [158,184])dot(x,122,10,"white",inner,3);
+      txt(312,78,tr("По краю","Around the edge"),outer,17,"start");
+      txt(312,107,"9 × 2 = 18",outer,22,"start");
+      txt(312,158,tr("В центре","At the centre"),inner,17,"start");
+      txt(312,187,"2 × 1 = 2",inner,22,"start");
+      return [
+        tr("У двух трубочек одного дублета есть общий участок стенки.","The two tubules in a doublet share part of their wall."),
+        tr("В центре две отдельные полные микротрубочки.","The centre contains two separate complete microtubules."),
+        tr("Девять дублетов и две одиночные трубочки. Всего 18 + 2 = 20.","Nine doublets and two singlets give 18 + 2 = 20 tubules in all.")
+      ][focus];
+    });
+
   const locations=["Нет|Absent","A","B","A + B"];
+  experiment("26.14","Доля от какой группы?|Which denominator?",
+    "По вертикали — доля исходного поколения, по горизонтали — возраст. Меняй долю доживших до двух лет и долю выживших за следующий год среди двухлетних. Точки соединены только для наглядности.|The vertical axis shows the fraction of the original cohort, the horizontal axis age. Vary survival to age two and survival through the next year among two-year-olds. Lines only connect observations.",
+    [["До двух лет, %|To age two, %",10,100,60,5],["Из двухлетних до трёх, %|From two to three, %",0,100,75,5]],
+    ({txt,dot,line,curve},a,b)=>{
+      const c=a*b/100, Y=t=>198-t*1.52;
+      for(let t=0;t<=100;t+=25){
+        line(72,Y(t),517,Y(t),grid,1.3);
+        txt(60,Y(t)+5,t+"%",ink,14,"end");
+      }
+      for(const [x,age] of [[84,0],[360,2],[498,3]])txt(x,225,age+tr(" г."," yr"),ink,16);
+      curve([[84,Y(100)],[360,Y(a)]],teal,3);
+      curve([[360,Y(a)],[498,Y(c)]],violet,3);
+      for(const [x,n,col] of [[84,100,teal],[360,a,teal],[498,c,violet]]){
+        dot(x,Y(n),6,col); txt(x,Y(n)-15,fmt(n,2)+"%",col,17);
+      }
+      return tr("К трём годам от исходной группы ","Surviving to age three from the original cohort ")+
+        a+"% × "+b+"% = "+fmt(c,2)+"%";
+    });
+
   experiment("26.27", "Общие виды двух участков|Shared species on two plots",
     "Поочерёдно меняй, где встречается каждый вид. Добейся одинаковых непустых списков, а затем убери все общие виды.|Cycle each species through locations. Make both lists identical and nonempty, then remove every shared species.",
     points(5,i=>choice("Вид "+(i+1)+"|Species "+(i+1),locations,[1,3,2,1,2][i])),
@@ -597,8 +829,73 @@
         "   ·   J = "+drawn[3]+"/"+union+" ≈ "+fmt(drawn[3]/union);
     });
 
+  experiment("26.29","Сколько леса в глубине?|How much interior forest?",
+    "Оба участка занимают 6400 м². На схеме они показаны в одном масштабе. Меняй глубину влияния края. Где раньше исчезнет бирюзовая внутренняя часть?|The two patches each cover 6,400 m² and are drawn to the same scale. Vary the distance that edge effects reach. Which patch loses its teal interior first?",
+    [["Глубина, м|Edge depth, m",0,45,10]],
+    ({rect,txt},d)=>{
+      const areas=[];
+      for(const [cx,w,h] of [[114,80,80],[382,160,40]]){
+        const scale=1.86,a=Math.max(0,w-2*d),b=Math.max(0,h-2*d);
+        txt(cx,24,w+" × "+h+tr(" м"," m"),ink,17);
+        rect(cx-w*scale/2,115-h*scale/2,w*scale,h*scale,peach,0,amber);
+        if(a*b)rect(cx-a*scale/2,115-b*scale/2,a*scale,b*scale,teal,0);
+        txt(cx,222,a+" × "+b+" = "+a*b+tr(" м²"," m²"),teal,17);
+        areas.push(a*b);
+      }
+      return tr("Площадь ядра в квадрате ","Square core area ")+areas[0]+tr(" м²   ·   в прямоугольнике "," m²   ·   rectangle core area ")+areas[1]+tr(" м²"," m²");
+    });
+
+  experiment("27.15","Возраст в ядре складки|Age at the core of a fold",
+    "Цвета обозначают пласты трёх возрастов. Мысленно убери всё выше пунктира. Прочти возраст оставшихся пород вдоль горизонтального среза. Где молодые породы в середине?|Colours represent beds of three ages. Imagine removing everything above the dashed line. Read the ages along the horizontal cut. When are the youngest beds in the middle?",
+    [choice("Изгиб|Bend",["Вниз|Down","Вверх|Up"]),choice("Вид|View",["Разрез|Section","После размыва|After erosion"])],
+    ({path,txt,line,rect},up,cut)=>{
+      const ages=up?[50,70,90,70,50]:[90,70,50,70,90];
+      const layer=(y,n)=>points(81,k=>[30+500*k/80,y+(up?1:-1)*73*(k/40-1)**2+n]);
+      const first=layer(up?57:140,0),second=layer(up?57:140,25);
+      rect(30,34,500,156,peach,0);
+      for(const [pts,color] of [[first,mint],[second,lilac]]){
+        path("M30 190 L"+pts.map(p=>p.join(" ")).join(" L")+" L530 190 Z",color,1,color);
+      }
+      if(cut)rect(25,27,510,84,"#f3f6fb",0);
+      line(30,111,530,111,ink,2,"6 5");
+      for(const [i,x] of [47,94,280,466,513].entries()){
+        rect(x-16,97,32,28,"white",7);
+        txt(x,117,ages[i],ink,16);
+      }
+      txt(280,23,tr("Возраст пород, млн лет","Age of beds, million years"),ink,16);
+      for(const [x,color,age] of [[124,peach,50],[245,mint,70],[367,lilac,90]]){
+        rect(x,209,22,22,color,3); txt(x+32,226,age,ink,16,"start");
+      }
+      return ages.join(" → ")+(up?tr(". Древнее ядро, антиклиналь.",". Older core, anticline."):tr(". Молодое ядро, синклиналь.",". Younger core, syncline."));
+    });
+
+  experiment("27.16","Движение по разлому|Slip along a fault",
+    "Слева и справа цветом отмечен один пласт. У правого блока основание лежит на наклонной плоскости разлома. Смотри, как меняется высота пласта на этом блоке при сбросе и при обратном движении.|Colour marks the same bed on both sides. The right block rests above the inclined fault plane. Track its bed elevation during normal slip and when the motion is reversed.",
+    [["Подъём или опускание, м|Rise or drop, m",-12,12,-6]],
+    ({line,arrow,txt,path},dy)=>{
+      const x=y=>205+.66*y, shift=-dy*4;
+      function patch(a,b,right,c){
+        const edge=right?535:25;
+        path("M"+edge+" "+a+" H"+x(a)+" L"+x(b)+" "+b+" H"+edge+" Z",c,1,c);
+      }
+      for(const [r,s] of [[false,0],[true,shift]]){
+        patch(36,111+s,r,peach); patch(111+s,133+s,r,teal); patch(133+s,206,r,lilac);
+      }
+      line(x(36),36,x(206),206,ink,3);
+      if(dy){
+        line(x(122),122,515,122,ink,1.8,"6 6");
+        arrow(477,122,477,122+shift,ink);
+      }
+      txt(126,23,tr("Лежачий блок","Footwall"),ink);
+      txt(403,23,tr("Висячий блок","Hanging wall"),ink);
+      txt(280,232,tr("Вертикальная разность ","Vertical offset ")+(dy>0?"+":"")+dy+tr(" м"," m"),ink,16);
+      return dy===0 ? tr("Пласт на одной высоте. Смещения нет.","The marker bed is level. No displacement.") :
+        dy<0 ? tr("Висячий блок ниже. Это сброс.","The hanging wall is lower. This is a normal fault.") :
+        tr("Висячий блок выше. Это взброс.","The hanging wall is higher. This is a reverse fault.");
+    });
+
   experiment("27.25", "Где находится очаг?|Locating an earthquake focus",
-    "Местная плоская модель. Изменяй глубину очага и расстояние станции от эпицентра. Найди прямое расстояние 13 км двумя способами.|Use a local flat model. Adjust focal depth and station distance from the epicentre. Find two ways to get a direct distance of 13 km.",
+    "Местная плоская модель. Изменяй глубину очага и расстояние станции от эпицентра. Найди три сочетания, при которых по прямой до очага 13 км. В одном из них станция стоит прямо над очагом.|Use a local flat model. Adjust focal depth and station distance from the epicentre. Find three combinations that put the focus 13 km from the station in a straight line. In one, the station sits directly above the focus.",
     [["Глубина, км|Depth, km",1,15,9],["До эпицентра, км|To epicentre, km",0,25,12]],
     ({line,rect,txt,dot},h,d) => {
       const x=148, y=49, fx=x+11*d, fy=y+11*h, distance=hypot(h,d);
@@ -610,7 +907,155 @@
       txt(x-13,fy+8,tr("Очаг","Focus"),amber,16,"end");
       txt(451,220,tr("Разрез","Cross-section"),ink,16);
       return "D = √("+h+"² + "+d+"²) ≈ "+fmt(distance)+" "+tr("км","km")+
-        (distance===13 ? tr(". Расстояние найдено.",". Target reached.") : "");
+        (h*h+d*d===169 ? tr(". Расстояние найдено.",". Target reached.") : "");
+    });
+
+  experiment("91.12", "После пика импульса|After the spike",
+    "Сдвигай метку по условному графику нейрона. Пунктир показывает потенциал покоя. На каком участке потенциал приближается к нему сверху?|Follow the marker on this illustrative neuronal trace. The dashed line marks rest. Where does voltage approach that line from above?",
+    [["Номер точки|Point number",1,14,7]],
+    ({line,curve,dot,txt,arrow},n) => {
+      const values = [-70,-70,-61,-50,-18,20,30,20,-20,-60,-70,-80,-74,-70];
+      const y = mv => 76 - mv*1.52;
+      const coords = values.map((mv,i)=>[76+i*34,y(mv)]);
+      const [x0,y0] = coords[n-1], mv = values[n-1], previous = values[n-2];
+      for (const tick of [30,0,-40,-70]) {
+        line(60,y(tick),535,y(tick),tick===-70 ? violet : grid,1.8,tick===-70 ? "6 6" : "none");
+        txt(49,y(tick)+5,String(tick).replace("-","−"),tick===-70?violet:ink,15,"end");
+      }
+      arrow(60,214,60,10,ink); arrow(60,214,536,214,ink);
+      txt(90,19,tr("мВ","mV"),ink,15);
+      txt(516,235,tr("время","time"),ink,15,"end");
+      curve(coords,teal,3.5);
+      coords.forEach(([x,y])=>dot(x,y,3.8,teal));
+      line(x0,214,x0,y0,amber,1.5,"3 4");
+      dot(x0,y0,6.6,amber,"white"); txt(x0,y0-14,n,amber,15);
+      const note = n<=2 ? tr("Покой.","Rest.") : n<7 ? tr("Восходящая фаза.","Rising phase.") :
+        n===7 ? tr("Вершина импульса.","Peak of the spike.") : n<=11 ? tr("Реполяризация до уровня покоя.","Repolarisation towards rest.") :
+        n<14 ? tr("Потенциал ниже уровня покоя.","Voltage is below rest.") : tr("Возврат к уровню покоя.","Return to rest.");
+      const signed = x => (x>0?"+":"")+String(x).replace("-","−");
+      return (n>1?signed(previous)+" → ":"")+signed(mv)+tr(" мВ. "," mV. ")+note;
+    });
+
+  experiment("95.13", "По какую сторону стенки?|Inside or outside the vessel?",
+    "В двух условных срезах одинаковое число красных клеток. Сравни их положение относительно стенки сосуда. На каком срезе виден выход крови в ткань?|Two model sections show the same number of red cells. Compare their positions relative to the vessel wall. Which section shows blood outside the vessel?",
+    [choice("Срез|Section",["A","B"],1)],
+    ({path,line,dot,txt},b) => {
+      for (let i=0; i<10; i++) {
+        const x=20+55*i;
+        path("M"+x+" 18 q-12 15 0 42 M"+x+" 189 q15 21 0 39","#c7bedc",4);
+      }
+      path("M20 78 Q280 64 540 78 L540 166 Q280 180 20 166 Z","none",0,"#ffe7df");
+      for (const [y,d] of [[78,-14],[166,14]]) {
+        const edge="M20 "+y+" Q280 "+(y+d)+" 540 "+y;
+        path(edge,violet,15); path(edge,lilac,10);
+      }
+      const cells = [[74,127],[143,101],[231,132],[310,100],[373,146],[483,115],
+        ...(b ? [[207,31],[441,206]] : [[192,110],[418,102]])];
+      for (const [x,y] of cells) {dot(x,y,14,"#ee7767","#ae3c37");dot(x,y,7,"#ffb9a2");}
+      txt(49,39,b?"B":"A",ink,18);
+      const outside=b?2:0;
+      return tr("В просвете сосуда ","Inside the vessel ")+(8-outside)+tr(", в окружающей ткани ",", in the surrounding tissue ")+outside+". "+
+        (b ? tr("Расположение указывает на кровоизлияние, но само по себе не устанавливает его причину.",
+        "The pattern indicates haemorrhage. It cannot by itself establish the cause.") :
+        tr("Наполнение сосуда кровью само по себе не доказывает кровоизлияния.","Blood filling a vessel does not by itself establish haemorrhage."));
+    });
+
+  experiment("96.17", "Экватор веретена|The spindle equator",
+    "Найди четыре удвоенные хромосомы между двумя полюсами веретена. Спрячь пунктир и проверь, изменилось ли положение хромосом.|Locate four duplicated chromosomes between two spindle poles. Hide the dashed line and check whether any chromosome has moved.",
+    [choice("Пунктир|Dashed line",["Виден|Visible","Скрыт|Hidden"])],
+    ({path,line,dot,txt},hidden) => {
+      path("M46 122 C46 -24 514 -24 514 122 C514 268 46 268 46 122Z",teal,3,"#e1f4f4");
+      if(!hidden) line(280,5,280,239,amber,2.4,"5 5");
+      for(const y of [50,98,146,194]) {
+        for(const s of [-1,1]) {
+          const pole=280+168*s, near=280+6*s, tip=280+20*s;
+          line(pole,122,near,y,"#6e94ac",1.9);
+          path("M"+tip+" "+(y-16)+" Q"+(280-16*s)+" "+y+" "+tip+" "+(y+16),violet,7);
+          dot(near,y,3.6,amber);
+        }
+      }
+      for(const x of [112,448])dot(x,122,8,teal,"#fff");
+      return hidden ?
+        tr("Хромосомы остались на месте. Каждая состоит из двух сестринских хроматид.",
+          "The chromosomes are in the same positions. Each consists of two sister chromatids.") :
+        tr("Пунктир отмечает плоскость расположения хромосом. По обе стороны от неё находятся полюса веретена.",
+          "The dashed line marks the plane of chromosome alignment. Spindle poles lie on either side.");
+    });
+
+  experiment("101.31", "Сколько атомов в воде?|Count the atoms in water",
+    "Рассмотри три молекулы воды. Меняй число молекул и проверь, какое отношение числа атомов H к числу атомов O сохраняется.|Look at the three water molecules. Change the number of molecules and check which ratio of H atoms to O atoms stays the same.",
+    [["Число молекул H₂O|Number of H₂O molecules",1,5,3]],
+    ({txt,dot,line},n) => {
+      for(let j=0;j<n;j++){
+        const x=280+(j-(n-1)/2)*106;
+        for(const sign of [-1,1]){
+          const hx=x+sign*33;
+          line(x,77,hx,103,ink,8);
+          dot(hx,103,15,"#ffffff",ink);
+          txt(hx,109,"H",ink,16);
+        }
+        dot(x,77,24,"#b43e3b");
+        txt(x,84,"O","white",20);
+      }
+      line(32,153,528,153,grid,1);
+      txt(150,198,"H   "+n+" × 2 = "+(n*2),ink,20);
+      txt(410,198,"O   "+n+" × 1 = "+n,"#a93733",20);
+      return tr("Молекул воды","Water molecules")+"  "+n+"   ·   "+tr("Атомов H","H atoms")+"  "+(2*n)+"   ·   "+
+        tr("Атомов O","O atoms")+"  "+n+"   ·   "+tr("Всего атомов","Total atoms")+"  "+3*n;
+    });
+
+  experiment("101.7", "Слои и капли|Layers and droplets",
+    "Рассмотри масло и воду в двух состояниях смеси. Передвинь ползунок, чтобы заменить слой масла каплями. Считай только жидкие фазы.|Compare oil and water in two arrangements. Move the slider to replace the oil layer with droplets. Count only the liquid phases.",
+    [["0 — слой, 1–10 — число капель|0 for a layer, 1–10 for droplets",0,10,0]],
+    ({txt,rect,dot,line},n) => {
+      const oil="#ffd375", water="#bce6f7";
+      rect(49,38,295,178,water,0);
+      if(!n){
+        rect(49,38,295,57,oil,0);
+        line(49,95,344,95,amber,2);
+      }else{
+        const r=29/Math.cbrt(n);
+        for(let i=0;i<n;i++){
+          const row = i<5?0:1, size = row?n-5:Math.min(5,n);
+          dot(196+(i-5*row-(size-1)/2)*56,n<=5?127:84+row*83,r,oil,amber,1.5);
+        }
+      }
+      line(47,22,47,218); line(346,22,346,218); line(47,218,346,218);
+      for(const [y,color,name] of [[74,oil,tr("Масло","Oil")],[119,water,tr("Вода","Water")]]){
+        rect(385,y-11,21,21,color,4,ink); txt(418,y+5,name,ink,17,"start");
+      }
+      txt(385,184,tr("Жидких фаз","Liquid phases")+"  2",teal,17,"start");
+      return (n ? tr("Капель масла","Oil droplets")+"  "+n : tr("Слой масла над водой","One layer of oil above the water"))+
+        "   ·   "+tr("Масло образует одну фазу, вода — вторую.","The oil forms one phase and the water forms the other.");
+    });
+
+  experiment("101.29", "Как быстро установится равновесие?|How quickly does the mixture approach equilibrium?",
+    "Вначале есть только A. В модели A ⇄ B обе константы скорости умножаются на одно число. Меняй его и сравнивай долю B в один и тот же момент. Пунктир показывает равновесие.|Start with A only. In this A ⇄ B model both rate constants are multiplied by the same factor. Vary it and compare the fraction of B at the same time. The dashed line marks equilibrium.",
+    [["Время, с|Time, s",0,60,10],["Множитель скорости|Rate multiplier",2,5,3]],
+    ({txt,line,curve,dot},time,factor) => {
+      const X=t=>53+7.86*t, Y=b=>195-1.95*b;
+      // First-order, constant volume. k(A→B) = 0.07/s and k(B→A) = 0.03/s.
+      const share=(t,k)=>70*(-Math.expm1(-0.1*k*t));
+      for(const b of [0,35,70]){
+        line(X(0),Y(b),X(60),Y(b),b===0?ink:grid,1.5);
+        txt(41,Y(b)+5,b+"%",ink,14,"end");
+      }
+      for(const t of [0,10,20,30,40,50,60]){
+        line(X(t),Y(0),X(t),Y(0)+4,ink,1.5);
+        txt(X(t),216,t,ink,14);
+      }
+      line(X(0),45,X(0),195,ink,1.5);
+      txt(288,238,tr("Время, с","Time, s"),ink,14);
+      for(const [k,c,x,label] of [[1,violet,65,tr("Без катализатора","No catalyst")],[factor,teal,300,tr("С катализатором","With catalyst")]]){
+        line(x,22,x+22,22,c,4);
+        txt(x+30,27,label,c,15,"start");
+        curve(points(241,i=>[X(i/4),Y(share(i/4,k))]),c,3);
+      }
+      line(X(0),Y(70),X(60),Y(70),ink,1.5,"5 5");
+      line(X(time),Y(0),X(time),Y(70),ink,1.3,"3 5");
+      for(const [k,c] of [[1,violet],[factor,teal]])dot(X(time),Y(share(time,k)),5,c,"white",1.3);
+      return tr("Доля B без катализатора","Fraction of B without catalyst")+"  "+fmt(share(time,1),2)+"%   ·   "+
+        tr("с катализатором","with catalyst")+"  "+fmt(share(time,factor),2)+"%   ·   "+tr("в равновесии","at equilibrium")+"  70%";
     });
 
   experiment("101.19", "Собери молекулы A₂B|Assemble A₂B molecules",
@@ -638,6 +1083,83 @@
           leftB>0 ? tr("Для продолжения не хватает A.","More A is needed to continue.") :
           leftA<2 ? tr("Для ещё одной молекулы нужны оба элемента.","Another molecule requires more of both elements.") :
           tr("Для продолжения не хватает B.","More B is needed to continue."));
+    });
+
+  experiment("102.9", "Клетки и организмы|Cells and organisms",
+    "Сравни амёб с таким же числом клеток одного листа. Сколько самостоятельных организмов представлено в каждой группе? Размеры условны.|Compare individual amoebae with the same number of cells in one leaf. How many organisms are represented on each side? Sizes are schematic.",
+    [["Клеток с каждой стороны|Cells on each side",2,8,8]],
+    ({txt,dot,line,path,rect},n)=>{
+      txt(143,27,tr("Амёбы","Amoebae"),ink,17);
+      txt(417,27,tr("Часть листа","Part of a leaf"),ink,17);
+      line(280,20,280,218,grid,2);
+      for(let j=0;j<n;j++){
+        const row=n<=4?0:Math.floor(j/4);
+        const cols=n<=4?n:row===0?4:n-4;
+        const x=143+(j%4-(cols-1)/2)*61, y=n<=4?120:82+row*76;
+        const edges=points(61,i=>{
+          const t=i*PI/30,r=19+4*cos(3*t+j)+3*sin(5*t-j)+1.5*sin(7*t);
+          return [x+r*cos(t),y+r*sin(t)];
+        });
+        path("M"+edges.map(p=>p.join(" ")).join(" L")+"Z",violet,1.8,lilac);
+        dot(x+3,y+1,5,violet);dot(x-7,y-6,3,"white");
+        const a=417+(j%4-(Math.min(n,4)-1)/2)*55,b=n<=4?120:90+row*60;
+        rect(a-27,b-29,54,58,"#e1f3df",4,"#498657");
+        dot(a+3,b-4,5,"#658c92");
+        for(const [u,v] of [[-17,-14],[-16,11],[16,-17],[16,10],[3,19]])dot(a+u,b+v,4,"#378149");
+      }
+      txt(143,222,tr("Организмов","Organisms")+"  "+n,violet,16);
+      txt(417,222,tr("Организмов","Organisms")+"  1",teal,16);
+      return tr("Каждая амёба — отдельный организм. Все показанные справа клетки принадлежат одному растению.",
+        "Each amoeba is a separate organism. All the cells on the right belong to one plant.");
+    });
+
+  experiment("102.17", "Хлоропласт в разрезе|Inside a chloroplast",
+    "Переключай подсветку. Найди один тилакоид, стопку тилакоидов и среду, которая их окружает. Это упрощённая схема.|Switch the highlight to find one thylakoid, a stack of thylakoids and the fluid around them. This is a simplified diagram.",
+    [choice("Выделено|Highlight",["Тилакоид|Thylakoid","Грана|Granum","Строма|Stroma"])],
+    ({txt,dot,line,path,rect},mode)=>{
+      rect(28,53,504,164,"#c0dfc0",82,"#285f46");
+      rect(37,62,486,146,mode===2?"#ffe7b0":"#edf7e2",73,"#428454");
+      for(const x of [154,277])rect(x,127,99,9,"#93c29d",3,"#2e7447");
+      for(const [i,x] of [142,265,388].entries()){
+        for(let j=0;j<5;j++){
+          const highlight=i===1&&(mode===1||mode===0&&j===0),y=90+18*j;
+          rect(x-43,y,86,15,highlight?"#ffe2b4":"#97d2a3",7,highlight?amber:"#2a7346");
+          line(x-33,y+7,x+33,y+7,highlight?amber:"#448f61",2);
+        }
+      }
+      const xx=[265,313,449][mode];
+      if(mode===1)path("M309 89 H315 V178 H309",amber,2.4);
+      const end=[91,90,116][mode];
+      line(xx,37,xx,end,amber,2.4);dot(xx,end,4,amber);
+      txt(xx,27,[tr("Тилакоид","Thylakoid"),tr("Грана","Granum"),tr("Строма","Stroma")][mode],amber,17);
+      return [
+        tr("Тилакоид — мембранный мешочек. В его мембране находится хлорофилл и идут световые реакции.","A thylakoid is a membrane sac. Its membrane contains chlorophyll and hosts the light reactions."),
+        tr("Грана — стопка тилакоидов. Соседние граны соединены мембранными перемычками.","A granum is a stack of thylakoids. Membranes connect neighbouring grana."),
+        tr("Строма окружает тилакоиды. В ней ферменты цикла Кальвина помогают включать углерод CO₂ в органические вещества.","Stroma surrounds the thylakoids. Here the enzymes of the Calvin cycle help incorporate carbon from CO₂ into organic compounds.")
+      ][mode];
+    });
+
+  experiment("102.29", "Поворот ветвей дерева|Rotating tree branches",
+    "Проследи путь от двух концов ветвей к их общему узлу. Меняй порядок ветвей, затем выбери другую пару близких родственников. Длина линий здесь не измеряет время.|Trace two branch tips back to their shared node. Rotate the branches, then select a different pair of close relatives. Line lengths do not measure time here.",
+    [choice("Поворот|Rotation",["Исходный вид|Original","Вокруг узла|At the node","У корня|At the root","Оба узла|Both nodes"]),choice("Пара|Pair",["A + B","B + C","A + C"])],
+    ({txt,dot,line},flip,pair)=>{
+      const [a,b,c]=["ABC","BCA","ACB"][pair];
+      const first=flip%2?b:a,second=flip%2?a:b;
+      const xs=flip>=2?[275,440,110]:[110,275,440];
+      const x=(xs[0]+xs[1])/2,x0=(x+xs[2])/2;
+      for(let i=0;i<3;i++){
+        const col=i<2?teal:violet;
+        line(xs[i],56,xs[i],i===2?176:108,col,3);
+        dot(xs[i],48,19,col);
+        txt(xs[i],54,[first,second,c][i],"white",17);
+      }
+      line(xs[0],108,xs[1],108,teal,3); line(x,108,x,176,teal,3);
+      line(x,176,xs[2],176,ink,3); dot(x,108,7,amber,"white"); dot(x0,176,7,ink,"white");
+      const side=flip>=2?-1:1;
+      txt(x+side*17,139,tr("Общий узел","Shared node"),amber,16,side<0?"end":"start");
+      txt(x0,209,tr("Корень","Root"),ink,16);
+      return tr("Порядок подписей","Tip order")+"  "+(flip>=2?[c,first,second]:[first,second,c]).join(" · ")+"   —   "+
+        tr("Ближайшая пара","Closest pair")+"  "+a+" + "+b+". "+tr("Поворот сохраняет родство.","Rotation preserves relationships.");
     });
 
   experiment("102.10", "Выравнивание концентраций|Concentrations approach equilibrium",

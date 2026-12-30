@@ -44,31 +44,73 @@ SP.lessonText = function (l) {
 };
 
 /** Термины урока: свои + {term:…} + найденные в общем словаре */
+// A familiar word can refer to a different concept on a given page.
+// Keep its spelling, definition and matching stem together in both languages.
+const localMeanings = new Map();
+const meaningLabels = new Map();
+SP.lessonMeaning = (keys, title, stem, definition, enTitle, enDefinition) => {
+  const re = new RegExp("(^|[^а-яёa-z])(" + stem + ")", "i");
+  for (const key of keys.split(" ")) {
+    if (!localMeanings.has(key)) localMeanings.set(key,new Map());
+    localMeanings.get(key).set(title,{re,definition});
+  }
+  meaningLabels.set(definition,enTitle);
+  window.SPECTRUM_EN[definition] = enDefinition;
+};
 const termLabels = new Map(Object.entries({
-  "Предложение": "Supply", "Основание": "Base", "Определение": "Attribute",
+  "Гидросфера": "Hydrosphere", "Предложение": "Supply", "Основание": "Base", "Определение": "Attribute",
   "Дополнение": "Object", "Высота": "Altitude", "Вид": "Species",
-  "Корень": "Word root", "Масштаб": "Map scale", "Исполнитель": "Agent",
+  "Корень": "Word root", "Масштаб": "Map scale", "Исполнитель": "Executor",
   "Проводник": "Conductor", "График": "Graph", "Ядро": "Nucleus",
-  "Лад": "Mode", "Белки": "Proteins", "Сила": "Force", "Экономика": "Economics"
+  "Мануфактура": "Manufactory", "Коллегия": "Collegium", "Ассигнации": "Assignation rubles",
+  "Лад": "Mode", "Белки": "Proteins", "Сила": "Force", "Экономика": "Economy and economics"
 }));
 SP.gloss = {
   label(t, d) {
+    if (SP.i18n.language === "en" && meaningLabels.has(d)) return meaningLabels.get(d);
     if (SP.i18n.language === "en" && termLabels.has(t) && SP.GLOSS.some(g => g.t === t && g.d === d))
       return termLabels.get(t);
     return SP.i18n.translate(t);
   },
   forLesson(l) {
     if (l.subject?.higher) return l.terms;
-    if (l._terms) return l._terms;
+    // The new lessons supply the context-specific meaning in both languages.
+    // Keep the same definition in tooltips, the lesson glossary and reviews.
+    const term = l.school250 && SP.lessonTerms?.get(l.key);
+    if (term) return [SP.i18n.language === "en" ? term.slice(2) : term.slice(0, 2)];
+    if (l._terms && l._termsLang === SP.i18n.language) return l._terms;
+    l._termsLang = SP.i18n.language;
     const map = new Map();
     const add = (t, d) => { const k = t.toLowerCase(); if (!map.has(k) && d) map.set(k, [t, d]); };
     for (const [t, d] of l.terms || []) add(t, d);
+    // A review can span several sections, or a subset of a grade. Its
+    // vocabulary should come from the actual source lessons on its tabs.
+    if ((l.control || l.practice) && l.reviewIds?.length) {
+      const topics = new Set(l.reviewIds);
+      for (const topic of l.subject.lessons) {
+        if (topic.control || topic.practice || topic.exam || topic.trainer || !topics.has(topic.id)) continue;
+        for (const [t,d] of SP.gloss.display(topic)) add(t,d);
+      }
+      return (l._terms = [...map.values()].sort((a,b) => a[0].localeCompare(b[0], SP.i18n.locale)));
+    }
     const raw = JSON.stringify(l.blocks);
     for (const m of raw.matchAll(/\{term:([^{}|]+)\|([^{}]+)\}/g)) add(m[1], m[2]);
     const txt = SP.lessonText(l);
     const sid = l.subject && (l.subject.glossAs || l.subject.id);
-    for (const g of SP.GLOSS) if ((!g.subj || g.subj.includes(sid)) && g.re.test(txt)) add(g.t, g.d);
-    if (l.control) for (const x of (l.subject.lessons || []).filter(x => x.section === l.section && !x.control)) for (const [t, d] of SP.gloss.forLesson(x)) add(t, d);
+    const excluded = SP.excludedTerms?.get(l.key);
+    const local = localMeanings.get(l.key);
+    if (local) for (const [name,meaning] of local) add(name,meaning.definition);
+    for (const g of SP.GLOSS) {
+      if (g.subj && !g.subj.includes(sid)) continue;
+      if (excluded?.has(g.t) || local?.has(g.t)) continue;
+      if ((g.t === "Группа" || g.t === "Период") && sid !== "chemistry") continue;
+      if (g.t === "Цикл" && sid !== "informatics") continue;
+      // These biology terms have common homonyms in other school subjects.
+      if ((g.t === "Вид" || g.t === "Клетка") && sid !== "biology") continue;
+      if (g.t === "Ядро" && sid === "pe") continue;
+      if (sid === "chemistry" && (g.t === "Ядро" || g.t === "Символ")) continue;
+      if (g.re.test(txt)) add(g.t, g.d);
+    }
     return (l._terms = [...map.values()].sort((a, b) => a[0].localeCompare(b[0], "ru")));
   },
   /** Подчеркнуть первое упоминание терминов из словаря в тексте (абзацы, списки, плашки) */
@@ -76,13 +118,24 @@ SP.gloss = {
     l = l || SP._curLesson;
     if (!l) return;
     if (root === undefined) return;
-    SP._curLesson = l;
+    const key = root.dataset?.reviewLesson;
+    const topic = key && SP.lessonIndex[key];
+    if (topic) l = topic;
+    else SP._curLesson = l;
     if (SP.formulas) SP.formulas.enhance(root, l);
-    l._linked = l._linked || new Set();
-    const terms = SP.gloss.forLesson(l).filter(([t]) => !l._linked.has(t));
+    if (l.control || l.practice || l.trainer) return;
+    const linked = topic ? new Set() : (l._linked ||= new Set());
+    const terms = SP.gloss.forLesson(l).filter(([t]) => !linked.has(t));
     if (!terms.length) return;
     const glo = terms.map(([t, d]) => {
-      const g = SP.GLOSS.find(x => x.t === t);
+      const label = SP.gloss.label(t, d);
+      const english = !l.subject?.higher && SP.courseText.english && /[a-z]{3}/i.test(label) && !/[а-яё]/i.test(label);
+      if (l.school250 || english) {
+        const word = (english ? label : t).toLowerCase().replace(/ё/g, "е").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const plural = english && /[a-z]$/i.test(word) && !/[sxz]$/i.test(word) ? "s?" : "";
+        return { t, d, re: new RegExp("(^|[^а-яёa-z0-9])(" + word + plural + ")(?![а-яёa-z0-9-])", "i") };
+      }
+      const g = localMeanings.get(l.key)?.get(t) || SP.GLOSS.find(x => x.t === t && x.d === d);
       // скобки и другие спецсимволы в названии термина экранируются (1.5: «Ар (сотка)»)
       return { t, d, re: g ? g.re : new RegExp("(^|[^а-яёa-z])(" + t.toLowerCase().slice(0, Math.max(3, t.length - 2)).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "i") };
     });
@@ -97,17 +150,20 @@ SP.gloss = {
           const txt = node.nodeValue.replace(/ё/g, "е").replace(/Ё/g, "Е");
           let best = null;
           for (const g of glo) {
-            if (l._linked.has(g.t)) continue;
+            if (linked.has(g.t)) continue;
             const m = g.re.exec(txt);
-            if (m && (!best || m.index + m[1].length < best.s)) best = { g, s: m.index + m[1].length, len: m[2].length };
+            if (!m) continue;
+            const start = m.index + m[1].length;
+            if (!best || start < best.s || (start === best.s && m[2].length > best.len)) best = { g, s: start, len: m[2].length };
           }
           if (!best) break;
           let end = best.s + best.len;
           while (end < txt.length && /[а-яёa-z-]/i.test(txt[end])) end++;
           const mid = node.splitText(best.s);
           const rest = mid.splitText(end - best.s);
-          mid.replaceWith(el("span", { class: "gterm", "data-t": best.g.t }, mid.nodeValue));
-          l._linked.add(best.g.t);
+          mid.replaceWith(el("span", { class: "gterm", role:"button", tabindex:0, "data-t": best.g.t, "data-gloss-key": l.key,
+            onkeydown:e=>{ if(e.key===" " || e.key==="Enter"){ e.preventDefault(); if(!e.repeat)e.currentTarget.click(); } } }, mid.nodeValue));
+          linked.add(best.g.t);
           node = rest;
         }
       }
@@ -153,7 +209,7 @@ document.addEventListener("click", e => {
   if (!g) return;
   let t, d;
   if (g.classList.contains("term")) { t = g.textContent; d = g.dataset.tip; }
-  else { t = g.dataset.t; const l = SP._curLesson; const f = l && SP.gloss.forLesson(l).find(x => x[0] === t); d = f ? f[1] : ""; }
+  else { t = g.dataset.t; const l = SP.lessonIndex[g.dataset.glossKey] || SP._curLesson; const f = l && SP.gloss.forLesson(l).find(x => x[0] === t); d = f ? f[1] : ""; }
   if (!d) return;
   const r = g.getBoundingClientRect();
   const pop = el("div", { class: "gpop" }, el("b", { text: SP.gloss.label(t, d) }), el("div", { html: SP.md(d) }));

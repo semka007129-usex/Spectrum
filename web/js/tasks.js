@@ -70,7 +70,16 @@ function exerciseSymbols(value) {
   return value;
 }
 
+// Short pieces of a source exercise keep its terminology and spelling in a review.
+SP.practicePhrase = function (value, source, role) {
+  if (!SP.courseText.english) return value;
+  if (SP.practiceText.active()) return source ? SP.practiceText.answer(value,source,role) : SP.practiceText.display(value);
+  if (/^math(?:14|511)\./.test(SP.app.current()?.params.key || "")) return SP.mathLabel(value);
+  const symbol = exerciseSymbols(value);
+  return symbol === value ? SP.courseText.statement(value) : symbol;
+};
 function answerLabels(values, task, role) {
+  if (task.reviewLabels) return task.reviewLabels(values, role).map(value => ({html:SP.md(value, false), translate:"no"}));
   if (task.localised) return values.map(text => ({text, translate:"no"}));
   if (SP.courseText.english && /^math(?:14|511)\./.test(SP.app.current()?.params.key || "")) {
     const labels = values.map(value => SP.mathLabel(value));
@@ -129,12 +138,15 @@ SP.T.multi = function (t) {
 
 SP.T.input = function (t) {
   const answers = [].concat(t.answer);
-  const english = SP.courseText.english && (t.answerEn || window.SPECTRUM_INPUT_EN[t.q]);
+  const alt = SP.courseText.english ? t.answerEn ?? window.SPECTRUM_INPUT_EN[t.q] : null;
+  const english = alt == null ? null : [].concat(alt);
   if (english) answers.push(...english);
   if (SP.practiceText.active()) answers.push(...answers.flatMap(SP.practiceText.aliases));
-  const canonical = value => SP.practiceText.active()
+  const canonical = value => t.chemicalFormula
+    ? String(value).trim().replace(/[₀-₉]/g, c => String(c.codePointAt(0)-0x2080))
+    : SP.practiceText.active()
     ? norm(value).replace(/[’‘]/g, "'").replace(/^[«“"]|[»”"]$/g, "")
-    : norm(value);
+    : norm(value).replace(/([a-z])[’‘](?=[a-z])/g, "$1'");
   const inp = el("input", { class: "inp", placeholder: t.placeholder || "Твой ответ", spellcheck: "false", oninput: () => t._touch() });
   if (t.wide) inp.style.width = "100%";
   const node = el("div", { class: "inp-row" }, t.pre ? el("span", { class: "inp-pre", html: SP.md(t.pre) }) : null, inp, t.post ? el("span", { class: "inp-pre", html: SP.md(SP.courseText.unit(t.post)) }) : null);
@@ -144,6 +156,7 @@ SP.T.input = function (t) {
       const v = canonical(inp.value);
       if (!v) return { state: "skip", correct: english?.[0] ?? answers[0] };
       const ok = answers.some(a => {
+        if (t.chemicalFormula) return v === canonical(a);
         const n = canonical(a);
         if (n === v || (!english && norm(SP.i18n.translatedAnswer(a)) === v)) return true;
         const decimal = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/;
@@ -281,16 +294,25 @@ function chipBoard(bank, chips, targetsSel, onChange) {
 SP.T.fill = function (t) {
   const nativeText = t.localised || SP.i18n.languageExercise;
   const parts = t.text.split(/\[([^\]]*)\]/);
-  const template = SP.courseText.english && t.textEn ? t.textEn.split(/\[([^\]]*)\]/) : null;
+  // Keep the original answer keys but display the words from this very sentence.
+  // An isolated dictionary entry may already include 'the' or 'Mount'.
+  const enParts = SP.courseText.english && t.textEn ? t.textEn.split(/\[([^\]]*)\]/) : null;
+  const template = enParts && enParts.length === parts.length ? enParts : null;
   const gaps = [];
-  const text = el("div", { class: "fill-text", translate: nativeText ? "no" : "yes" });
+  const text = el("div", { class: "fill-text", translate: nativeText || template ? "no" : "yes" });
+  if (/^\[def\]\s+\w+\(.*?\):\n/.test(t.text)) {
+    text.style.whiteSpace="pre-wrap";
+    text.style.fontFamily="Consolas, monospace";
+  }
   parts.forEach((p, i) => {
-    if (i % 2 === 0) { if (template) p = template[i]; if (p) text.append(el("span", { html: SP.md(exerciseSymbols(p), !nativeText).replace(/\n/g, "<br>") })); }
+    if (i % 2 === 0) { if (template) p = template[i]; if (p) text.append(el("span", { html: SP.md(exerciseSymbols(p), !nativeText && !template).replace(/\n/g, "<br>") })); }
     else { const g = el("span", { class: "gap", "data-a": p }); gaps.push(g); text.append(g); }
   });
   const bank = el("div", { class: "chips bank" });
-  const chips = shuffle([...gaps.map(g => g.dataset.a), ...(t.extra || [])]).map(v =>
-    el("div", { class: "dchip", "data-answer": v, text: exerciseSymbols(v), translate: nativeText ? "no" : "yes" }));
+  const answers = gaps.map((g, i) => [g.dataset.a, template?.[i * 2 + 1]]);
+  const extras = (t.extra || []).map((v, i) => [v, template ? t.extraEn?.[i] : undefined]);
+  const chips = shuffle([...answers, ...extras]).map(([v, display]) =>
+    el("div", { class: "dchip", "data-answer": v, text: display ?? exerciseSymbols(v), translate: nativeText || display != null ? "no" : "yes" }));
   bank.append(...chips);
   chipBoard(bank, chips, ".gap", () => t._touch());
   return {
@@ -299,7 +321,7 @@ SP.T.fill = function (t) {
       const vals = gaps.map(g => g.querySelector(".dchip")?.dataset.answer ?? null);
       return {
         state: vals.every(v => v == null) ? "skip" : vals.every((v, i) => v === gaps[i].dataset.a) ? "ok" : "bad",
-        correct: t.text.replace(/\[([^\]]*)\]/g, "$1").replace(/\{(\w+):([^{}|]*)\}/g, "$2"),
+        correct: (template ? t.textEn : t.text).replace(/\[([^\]]*)\]/g, "$1").replace(/\{(\w+):([^{}|]*)\}/g, "$2"),
       };
     },
   };
@@ -325,6 +347,18 @@ SP.T.sort = function (t) {
   };
 };
 
+// Some targets are expressions. Grade their words individually, but keep
+// each expression intact in feedback and in derived exercises.
+SP.pickUnits = function (task, correctWords) {
+  const groups = task.pickGroups;
+  if (!groups || groups.reduce((s,n) => s+n,0) !== correctWords.length) return correctWords;
+  let start=0;
+  return groups.map(n => {
+    const phrase=correctWords.slice(start,start+n).join(" ");
+    start+=n;
+    return phrase;
+  });
+};
 SP.T.pick = function (t) {
   const box = el("div", { class: "pick-text", translate: SP.i18n.languageExercise ? "no" : "yes" });
   const targets = [];
@@ -333,8 +367,16 @@ SP.T.pick = function (t) {
     if (/^\s+$/.test(tok) || /^[.,!?:;—–\-«»()]+$/.test(tok)) { box.append(tok); return; }
     const m = tok.match(/^([«"(]*)(\*?)([^*]+?)\*?([.,!?:;»")…—]*)$/);
     if (!m) { box.append(tok); return; }
-    const w = el("span", { class: "pw", html: m[3] });
-    w.onclick = () => { w.classList.toggle("sel"); t._touch(); };
+    const w = el("span", { class: "pw", html: m[3], role:"button", tabindex:0, "aria-pressed":"false" });
+    w.onclick = () => {
+      w.setAttribute("aria-pressed", String(w.classList.toggle("sel")));
+      t._touch();
+    };
+    w.onkeydown = e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      if (!e.repeat) w.click();
+    };
     if (m[2]) targets.push(w);
     words.push(w);
     box.append(m[1], w, m[4]);
@@ -345,7 +387,7 @@ SP.T.pick = function (t) {
       const sel = words.filter(w => w.classList.contains("sel"));
       return {
         state: !sel.length ? "skip" : sel.length === targets.length && targets.every(w => w.classList.contains("sel")) ? "ok" : "bad",
-        correct: targets.map(w => w.textContent).join(", "),
+        correct: SP.pickUnits(t, targets.map(w => w.textContent)).join(", "),
       };
     },
   };
@@ -356,6 +398,7 @@ SP.KIND = { single: "Выбери один ответ", multi: "Выбери в�
 /* ---------- Страница заданий ---------- */
 function questionLabel(task, prefix = "") {
   if (task.localised) return { text:prefix + task.q, translate:"no" };
+  if (SP.courseText.english && task.qEn?.review) return { translate:"no", html:prefix + SP.md(task.qEn(), false) };
   if (SP.practiceText.active()) return { translate: "no", html: prefix + SP.md(SP.practiceText.question(task), false) };
   if (SP.courseText.english && /^math(?:14|511)\./.test(SP.app.current()?.params.key || "")) {
     const prompt = SP.mathPrompt(task.q);
@@ -374,9 +417,8 @@ SP.pages.tasks = function (params) {
     const card = el("div", { class: "task", style: { animationDelay: Math.min(i, 6) * 0.05 + "s" } });
     t._touch = (active=true) => card.classList.toggle("answered",active!==false);
     const r = SP.T[t.type](t);
-    // The author quiz can draw on other lessons beyond the one that activated it.
-    const topicName = /^Кто автор произведения /.test(t.q) ? "Авторы и произведения" : t.topic;
-    const topic = topicName ? (SP.courseText.english ? "Topic: " + SP.i18n.translate(topicName) : "Тема: " + topicName) : "";
+    const topicName = t.topic;
+    const topic = topicName ? (SP.courseText.english ? "Topic: " + SP.courseText.title({id:"topic",title:topicName}) : "Тема: " + topicName) : "";
     const practice = SP.practiceText.active();
     const hint = practice && t.hint ? SP.practiceText.display(t.hint) : t.hint;
     card.append(
@@ -384,6 +426,7 @@ SP.pages.tasks = function (params) {
         el("div", null, el("div", { class: "task-kind", text: SP.KIND[t.type] }), el("div", { class: "task-q", ...questionLabel(t) }),
           hint || topic ? el("div", { class: "whint", translate: practice ? "no" : "yes", html: [hint, topic].filter(Boolean).map(text => SP.md(text, !practice)).join(" · ") }) : null)),
       t.svg ? el("div", { class: "task-fig", html: t.svg }) : "",
+      t.dataTable ? SP.renderBlock(t.dataTable) : null,
       t.figure ? el("div", { class:"u-question-figure", translate:"no" }, SP.higher.renderFigure(t.figure, t.missing)) : null,
       t.boardExample ? SP.higher.boardQuestion(t.boardExample) : null,
       r.node);
@@ -459,6 +502,7 @@ SP.pages.result = function (params) {
             ]),
           r.reason && el("details",{class:"u-reason",translate:"no"},
             el("summary",{text:SP.higher.tr("Разбор решения","Solution explained")}),el("div",{text:r.reason})))))),
+      pct === 100 ? SP.sequence.next(l) : SP.sequence.review(l),
       el("div", { class: "res-btns" },
         el("button", { class: "btn big", onclick: () => SP.app.backTo("subject") }, "МЕНЮ УРОКОВ"),
         el("button", { class: "btn primary big", onclick: restart }, "ПРОЙТИ ЗАНОВО"))));

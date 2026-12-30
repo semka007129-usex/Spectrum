@@ -1,5 +1,376 @@
 /* Авторство фотографий из Wikimedia Commons (заполняет tools/fetch_images.py) */
 SP.CREDITS = {
+"img/photo/sori.jpg": {
+  "title": "File:Polypodium vulgare Sori.jpg",
+  "author": "MurielBendel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Polypodium_vulgare_Sori.jpg"
+},
+"img/photo/pgsamarkand.jpg": {
+  "title": "File:PG Samarkand from Tillia-Kari.jpg",
+  "author": "Сергей Прокудин-Горский, Библиотека Конгресса США · цветное совмещение Блеза Агуэра-и-Аркаса, 2004, обработка на Wikimedia Commons",
+  "authorEn": "Sergey Prokudin-Gorsky, Library of Congress · colour composite by Blaise Agüera y Arcas, 2004, edited on Wikimedia Commons",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:PG_Samarkand_from_Tillia-Kari.jpg"
+},
+"img/photo/pgpetersburg.jpg": {
+  "title": "File:Prokudin-Gorskii SPB Cathedral of Resurrection of Christ (detail).jpg",
+  "author": "Сергей Прокудин-Горский, Библиотека Конгресса США",
+  "authorEn": "Sergey Prokudin-Gorsky, Library of Congress",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Prokudin-Gorskii_SPB_Cathedral_of_Resurrection_of_Christ_(detail).jpg"
+},
+"img/photo/ryabush.jpg": {
+  "title": "File:Ryabushinsky House by Fyodor Schechtel.jpg",
+  "author": "Неизвестный фотограф, 1904",
+  "authorEn": "Unknown photographer, 1904",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Ryabushinsky_House_by_Fyodor_Schechtel.jpg"
+},
+"img/photo/kazancols.jpg": {
+  "title": "File:Колоннада Казанского собора.jpg",
+  "author": "Елена Нечипоренко",
+  "authorEn": "Elena Nechiporenko",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Колоннада_Казанского_собора.jpg"
+},
+"img/photo/worms.jpg": {
+  "title": "File:Worms - Dom Sankt Peter, Sicht von Westen.JPG",
+  "author": "Franzfoto",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Worms_-_Dom_Sankt_Peter,_Sicht_von_Westen.JPG"
+},
+"img/photo/cenacolo.jpg": {
+  "title": "File:Leonardo da Vinci (1452-1519) - The Last Supper (1495-1498).jpg",
+  "author": "Леонардо да Винчи",
+  "authorEn": "Leonardo da Vinci",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg"
+},
+"img/photo/athens.jpg": {
+  "title": "File:Raphael School of Athens.jpg",
+  "author": "Рафаэль Санти",
+  "authorEn": "Raphael",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg"
+},
+"img/photo/march1895.jpg": {
+  "title": "File:MarchOfLevitan.jpg",
+  "author": "Исаак Левитан, сканирование Fanghong",
+  "authorEn": "Isaac Levitan, scanned by Fanghong",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:MarchOfLevitan.jpg"
+},
+"img/photo/golden1895.jpg": {
+  "title": "File:Levitan Zolotaya Osen.jpg",
+  "author": "Исаак Левитан",
+  "authorEn": "Isaac Levitan",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Levitan_Zolotaya_Osen.jpg"
+},
+"media/living-world/animals/balaenoptera-musculus.jpg": {
+"title":"File:Anim1754 - Flickr - NOAA Photo Library.jpg",
+"author":"NOAA Photo Library",
+"license":"Public domain",
+"page":"https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg"
+},
+"img/photo/igorbattle.jpg": {
+  "title": "File:After the battle of Igor Svyatoslavich with the Cumans par Victor Mikhailovich Vasnetsov.jpg",
+  "author": "Виктор Михайлович Васнецов",
+  "authorEn": "Viktor Vasnetsov",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:After_the_battle_of_Igor_Svyatoslavich_with_the_Cumans_par_Victor_Mikhailovich_Vasnetsov.jpg"
+},
+"img/photo/moikawhite.jpg": {
+  "title": "File:Moika Embankment 01.JPG",
+  "author": "Андрей Корзун (Kor!An)",
+  "authorEn": "Andrey Korzun (Kor!An)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Moika_Embankment_01.JPG"
+},
+"img/photo/stratocaster.jpg": {
+  "title": "File:Guitarra Electrica.jpg",
+  "author": "Prácticas Intraescolares",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Guitarra_Electrica.jpg"
+},
+"img/photo/greekpot.jpg": {
+  "title": "File:Akhilleus Aias MGEt 16757.jpg",
+  "author": "Эксекий, фото Jakob Bådagård",
+  "authorEn": "Exekias, photo by Jakob Bådagård",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Akhilleus_Aias_MGEt_16757.jpg"
+},
+"img/photo/bilibin.jpg": {
+  "title": "File:Vasilisa the Beautiful (Bilibin) - cover.jpg",
+  "author": "И. Я. Билибин",
+  "authorEn": "Ivan Bilibin",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Vasilisa_the_Beautiful_(Bilibin)_-_cover.jpg"
+},
+"img/photo/zhostovo.jpg": {
+  "title": "File:K35A3684.jpg",
+  "author": "Vakhla (фото), В. И. Летков",
+  "authorEn": "Vakhla (photo), Vyacheslav Letkov",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:K35A3684.jpg"
+},
+"img/photo/palgar.jpg": {
+  "title": "File:PalekhGarlandDivination.jpg",
+  "author": "И. И. Голиков",
+  "authorEn": "Ivan Golikov",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:PalekhGarlandDivination.jpg"
+},
+"img/photo/pagodatoji.jpg": {
+  "title": "File:Kyoto Toji Pagoda C0938.jpg",
+  "author": "Fg2 (предположительно)",
+  "authorEn": "Fg2 (attributed)",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Kyoto_Toji_Pagoda_C0938.jpg"
+},
+"img/photo/nesttoy.jpg": {
+  "title": "File:First matryoshka museum doll open.jpg",
+  "author": "RK812 (фото), В. Звёздочкин, С. Малютин",
+  "authorEn": "RK812 (photo), V. Zvezdochkin, S. Malyutin",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:First_matryoshka_museum_doll_open.jpg"
+},
+"img/photo/filtoy.jpg": {
+  "title": "File:Filimonovo toys.jpg",
+  "author": "Celest",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Filimonovo_toys.jpg"
+},
+"img/photo/smithtoy.jpg": {
+  "title": "File:Smith and Bear Wooden Toy-2.jpg",
+  "author": "Eugene Zelenko",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Smith_and_Bear_Wooden_Toy-2.jpg"
+},
+"img/photo/greenfrog.jpg": {
+  "title": "File:Hyla arborea on Typha.jpg",
+  "author": "Christian Fischer",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Hyla_arborea_on_Typha.jpg"
+},
+"img/photo/bazhovhouse.jpg": {
+  "title": "File:Дом-музей П.П.Бажова - panoramio.jpg",
+  "author": "Владимир Саппинен",
+  "authorEn": "Vladimir Sappinen",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Дом-музей_П.П.Бажова_-_panoramio.jpg"
+},
+"img/photo/gumeshevsky.jpg": {
+  "title": "File:2013-03 Malachit aus Gumeschewsk, Ural anagoria.JPG",
+  "author": "Anagoria",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:2013-03_Malachit_aus_Gumeschewsk,_Ural_anagoria.JPG"
+},
+"img/photo/mountazov.jpg": {
+  "title": "File:Mount Azov, view of Polevskoy.jpg",
+  "author": "Pavelmast",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Mount_Azov,_view_of_Polevskoy.jpg"
+},
+"img/photo/firstsnow.jpg": {
+  "title": "File:Birches in first snow.jpg",
+  "author": "W.carter",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Birches_in_first_snow.jpg"
+},
+"img/photo/honeyhex.jpg": {
+  "title": "File:Honeycomb Nankhari 01.jpg",
+  "author": "Sharmilanalwa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Honeycomb_Nankhari_01.jpg"
+},
+"img/photo/siberiadrill.jpg": {
+  "title": "File:Abrakupchinskaya oil exploration drilling rig in Evenkiysky District at night.jpg",
+  "author": "ShavPS",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Abrakupchinskaya_oil_exploration_drilling_rig_in_Evenkiysky_District_at_night.jpg"
+},
+"img/photo/baikalrail.jpg": {
+  "title": "File:VL 85-022 container train.jpg",
+  "author": "Sorovas",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:VL_85-022_container_train.jpg"
+},
+"img/photo/orensteppe.jpg": {
+  "title": "File:Burtunskaya step.jpg",
+  "author": "Игорь Шпиленок",
+  "authorEn": "Igor Shpilenok",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Burtunskaya_step.jpg"
+},
+"img/photo/taimyr.jpg": {
+  "title": "File:Siberian Tundra.jpg",
+  "author": "Ninaras",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Siberian_Tundra.jpg"
+},
+"img/photo/manaus.jpg": {
+  "title": "File:Amazon Manaus forest.jpg",
+  "author": "Фил П. Харрис",
+  "authorEn": "Phil P Harris",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+  "page": "https://commons.wikimedia.org/wiki/File:Amazon_Manaus_forest.jpg"
+},
+"img/photo/perseid2021.jpg": {
+  "title": "File:Perseid Meteor Shower (NHQ202108110003).jpg",
+  "author": "Билл Ингаллс / NASA",
+  "authorEn": "Bill Ingalls / NASA",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_(NHQ202108110003).jpg"
+},
+"img/photo/geo1972.jpg": {
+  "title": "File:Earth’s geocorona from the Moon.jpg",
+  "author": "NASA, «Аполлон-16»",
+  "authorEn": "NASA, Apollo 16",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Earth’s_geocorona_from_the_Moon.jpg"
+},
+  "media/video/pahoehoe.webm": {
+    "title": "Pāhoehoe Breakout, Kīlauea, 2018",
+    "author": "USGS Hawaiian Volcano Observatory",
+    "license": "Public domain",
+    "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "page": "https://www.usgs.gov/media/videos/pahoehoe-breakout-1",
+    "edit": "00:07.5–00:25.5 · silent VP9, 960 × 540"
+  },
+"img/photo/prokhorovka.jpg": {
+  "title": "File:Звонница на Прохоровском поле (Белгородская область).jpg",
+  "author": "Елена Ч.",
+  "authorEn": "Elena Ch. (Елена Ч.)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Звонница_на_Прохоровском_поле_(Белгородская_область).jpg"
+},
+"img/photo/ussuri1895.jpg": {
+  "title": "File:Building of Railway near Ussuri (1895).jpg",
+  "author": "Уильям Генри Джексон / Библиотека Конгресса США",
+  "authorEn": "William Henry Jackson / Library of Congress",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Building_of_Railway_near_Ussuri_(1895).jpg"
+},
+"img/photo/duma1906.jpg": {
+  "title": "File:1st Duma. Penzenskaya gubenia.jpg",
+  "author": "Автор неизвестен / Пензенский краеведческий музей",
+  "authorEn": "Unknown photographer / Penza Regional Museum",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:1st_Duma._Penzenskaya_gubenia.jpg",
+  "original": true
+},
+"img/photo/apostol1564.jpg": {
+"title": "File:Apostol 1564 Spread.jpg",
+"author": "Иван Фёдоров, Пётр Мстиславец / ГПНТБ СО РАН",
+"authorEn": "Ivan Fyodorov, Pyotr Mstislavets / SPSTL, Siberian Branch of the Russian Academy of Sciences",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Apostol_1564_Spread.jpg"
+},
+"img/art/onfim199.gif": {
+"title": "File:Bb199.gif",
+"author": "Онфим из Новгорода / gramoty.ru",
+"authorEn": "Onfim of Novgorod / gramoty.ru",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Bb199.gif"
+},
+"img/photo/dymkovo250.jpg": {"title": "File:Dymkovskaya toy. The lady. Author Svetlana Skopina, Kirov.jpg", "author": "Ele-chudinovsk / Светлана Скопина", "authorEn": "Ele-chudinovsk / Svetlana Skopina", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Dymkovskaya_toy._The_lady._Author_Svetlana_Skopina,_Kirov.jpg"},
+"media/video/solar250.webm": {
+  "title": "Small Flare Seen on the Sun, August 16, 2020",
+  "author": "NASA/SDO",
+  "license": "Public domain",
+  "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "page": "https://svs.gsfc.nasa.gov/13698",
+  "source": "NASA Scientific Visualization Studio"
+},
+
+  "img/photo/disperse250.jpg": {
+    "title": "File:Light through prism.jpg",
+    "author": "Han-Kwang (Hankwang)",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Light_through_prism.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "img/photo/antonovka250.jpg": {
+    "title": "File:Antonovka on tree, National Fruit Collection (acc. 1948-666).jpg",
+    "author": "National Fruit Collection, Brogdale",
+    "license": "Contains public sector information licensed under the Open Government Licence v2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Antonovka_on_tree,_National_Fruit_Collection_(acc._1948-666).jpg",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/"
+  },
+  "img/photo/meniscus250.jpg": {
+    "title": "File:60ml volume measured by graduated cylinder.jpg",
+    "author": "Parispary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:60ml_volume_measured_by_graduated_cylinder.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "img/photo/pulley250.jpg": {
+    "title": "File:Block and tacle pulley system.jpg",
+    "author": "Pasixxxx",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Block_and_tacle_pulley_system.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "img/photo/delta250.jpg": {
+    "title": "File:Lena River Delta - Landsat 2000.jpg",
+    "author": "NASA / USGS, Landsat",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Lena_River_Delta_-_Landsat_2000.jpg"
+  },
+  "img/photo/london250.jpg": {
+    "title": "File:Platform sign, Baker Street Underground Station - geograph.org.uk - 3335846.jpg",
+    "author": "Robin Sones",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Platform_sign,_Baker_Street_Underground_Station_-_geograph.org.uk_-_3335846.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "img/photo/zhukovsky250.jpg": {
+    "title": "File:Zhukovsky 1815.jpg",
+    "author": "Orest Kiprensky (1782–1836)",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Zhukovsky_1815.jpg"
+  },
 "img/photo/varangians.jpg": {
 "title": "File:Prizvanievaryagov.jpg",
 "author": "Viktor Vasnetsov",
@@ -20,7 +391,8 @@ SP.CREDITS = {
 },
 "img/photo/rus_town.jpg": {
 "title": "File:Marka 1025 rokiv hreshchennya.jpg",
-"author": "Ukrposhta.The photo by O. Soldatenko, the design of the souvenir sheet by K. Lav",
+"author": "Укрпочта · фото О. Солдатенко, оформление К. Лавро, скан Дмитрия Иванова",
+"authorEn": "Ukrposhta · photo by O. Soldatenko, design by K. Lavro, scan by Dmitry Ivanov",
 "license": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Marka_1025_rokiv_hreshchennya.jpg"
 },
@@ -116,7 +488,8 @@ SP.CREDITS = {
 },
 "img/photo/nicholas2.jpg": {
 "title": "File:Nicholas II by Boissonnas & Eggler c1909.jpg",
-"author": "Boissonnas &amp; Eggler, photographer, active 1902-1923, St. Petersburg, Nevsky ",
+"author": "Boissonnas & Eggler, Санкт-Петербург",
+"authorEn": "Boissonnas & Eggler, St Petersburg",
 "license": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Nicholas_II_by_Boissonnas_%26_Eggler_c1909.jpg"
 },
@@ -134,7 +507,8 @@ SP.CREDITS = {
 },
 "img/photo/gagarin.jpg": {
 "title": "File:Yuri Gagarin (1961) - Restoration.jpg",
-"author": "Arto Jousi / /Suomen valokuvataiteen museo / Alma Media / Uuden Suomen kokoelma;",
+"author": "Arto Jousi / Suomen valokuvataiteen museo / Alma Media / Uuden Suomen kokoelma · реставрация Adam Cuerden",
+"authorEn": "Arto Jousi / Suomen valokuvataiteen museo / Alma Media / Uuden Suomen kokoelma · restored by Adam Cuerden",
 "license": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Yuri_Gagarin_(1961)_-_Restoration.jpg"
 },
@@ -145,10 +519,11 @@ SP.CREDITS = {
 "page": "https://commons.wikimedia.org/wiki/File:Vostok_spacecraft_replica2.jpg"
 },
 "img/photo/motherland.jpg": {
-"title": "File:The Motherland Calls, 2019.jpg",
-"author": "duma.gov.ru",
-"license": "CC BY 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:The_Motherland_Calls,_2019.jpg"
+  "title": "File:Родина-мать и лестница на Мамаев Курган, Волгоград.jpg",
+  "author": "Grusha1117891",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Родина-мать_и_лестница_на_Мамаев_Курган,_Волгоград.jpg"
 },
 "img/photo/t34.jpg": {
 "title": "File:T-34-85 Tank at the Imperial War Museum.jpg",
@@ -248,7 +623,8 @@ SP.CREDITS = {
 },
 "img/photo/baikal_space.jpg": {
 "title": "File:Lake Baikal at Night (153110).jpg",
-"author": "Astronaut photograph ISS070-E-80639 was acquired on January 24, 2024, with a Nik",
+"author": "Экипаж 70-й экспедиции МКС · NASA Johnson Space Center · ISS070-E-80639",
+"authorEn": "Expedition 70 crew · NASA Johnson Space Center · ISS070-E-80639",
 "license": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Lake_Baikal_at_Night_(153110).jpg"
 },
@@ -289,10 +665,11 @@ SP.CREDITS = {
 "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%82%D0%BE%D1%80%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BE%D0%B2%D1%8B%D0%BB%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D1%82%D0%B5%D0%BF%D1%8C_%D0%BD%D0%B0_%D0%B7%D0%B0%D0%BB%D0%B5%D0%B6%D0%B8_%D0%BD%D0%B0_%D1%82%D0%B5%D1%80%D1%80%D0%B0%D1%81%D0%B5_%D0%90%D1%8F%D0%B3%D0%BE%D0%B7%D0%B0_%D0%B2%D0%B1%D0%BB%D0%B8%D0%B7%D0%B8_%D0%90%D1%8F%D0%B3%D0%BE%D0%B7%D0%B0_%D0%B2_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%BE-%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B9_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8.JPG"
 },
 "img/photo/sahara.jpg": {
-"title": "File:Utah Dunes Landscape - West Desert District.jpg",
-"author": "Bureau of Land Management - Utah/Bob Wick",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:Utah_Dunes_Landscape_-_West_Desert_District.jpg"
+"title": "File:Dunes de Merzouga.jpg",
+"author": "Bernard Gagnon",
+"license": "CC BY-SA 3.0",
+"original": true,
+"page": "https://commons.wikimedia.org/wiki/File:Dunes_de_Merzouga.jpg"
 },
 "img/photo/rainforest.jpg": {
 "title": "File:Taman Negara, Malaysia, Tropical rainforest.jpg",
@@ -320,7 +697,7 @@ SP.CREDITS = {
 },
 "img/photo/hurricane.jpg": {
 "title": "File:Hurricane Isabel from ISS.jpg",
-"author": "Image courtesy of Mike Trenchard, Earth Sciences &amp; Image Analysis Laboratory",
+"author": "Mike Trenchard, Earth Sciences & Image Analysis Laboratory, NASA Johnson Space Center",
 "license": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Hurricane_Isabel_from_ISS.jpg"
 },
@@ -391,10 +768,10 @@ SP.CREDITS = {
 "page": "https://commons.wikimedia.org/wiki/File:Police_Car_in_SPB_02.jpg"
 },
 "img/photo/ambulance.jpg": {
-"title": "File:Volkswagen T5 ambulance car, Moscow, Russia, 2011.jpg",
-"author": "Zac allan",
-"license": "CC BY-SA 3.0",
-"page": "https://commons.wikimedia.org/wiki/File:Volkswagen_T5_ambulance_car,_Moscow,_Russia,_2011.jpg"
+"title": "File:Скорая Медицинская Помощь, Москва - Ambulance, Moscow 54.jpg",
+"author": "М. Мишин. Пресс-служба Мэра и Правительства Москвы",
+"license": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File%3A%D0%A1%D0%BA%D0%BE%D1%80%D0%B0%D1%8F_%D0%9C%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%9F%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%2C_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0_-_Ambulance%2C_Moscow_54.jpg"
 },
 "img/photo/mchs.jpg": {
 "title": "File:RIAN archive 844306 EMERCOM drills ahead of FIS World Cup.jpg",
@@ -413,6 +790,12 @@ SP.CREDITS = {
 "author": "Friedrich Haag",
 "license": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Erste_Hilfe_003_2026_02_17.jpg"
+},
+"img/photo/crossing_moscow.jpg": {
+"title": "File:Moscow, pedestrian-cycling traffic signals Sept 2025 03.jpg",
+"author": "Retired electrician",
+"license": "CC0 1.0",
+"page": "https://commons.wikimedia.org/wiki/File%3AMoscow%2C_pedestrian-cycling_traffic_signals_Sept_2025_03.jpg"
 },
 "img/photo/traffic_light.jpg": {
 "title": "File:UK Red Traffic Light Signal - geograph.org.uk - 5264304.jpg",
@@ -703,10 +1086,11 @@ SP.CREDITS = {
 "page": "https://commons.wikimedia.org/wiki/File:Konstantin_Somov,_Alexander_Blok,_1907,_Tretyakov_Gallery_9641.png"
 },
 "img/photo/tchaikovsky.jpg": {
-"title": "File:Tchaikovsky and the Belyayev circle.JPG",
-"author": "Tchaikovsky portrait from 1893 is by Nikolai Dimitriyevich Kuznetsov's (1850 - 1",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_and_the_Belyayev_circle.JPG"
+  "title": "File:Chaikovskiy PI 1893.jpg",
+  "author": "Альфред Федецкий",
+  "license": "Public domain",
+  "authorEn": "Alfred Fedetsky",
+  "page": "https://commons.wikimedia.org/wiki/File:Chaikovskiy_PI_1893.jpg"
 },
 "img/photo/mozart.jpg": {
 "title": "File:Barbara Krafft - Porträt Wolfgang Amadeus Mozart (1819).jpg",
@@ -1040,7 +1424,8 @@ SP.CREDITS = {
 },
 "img/photo/r_brezhnev.jpg": {
 "title": "File:Leonid Brezhnev Portrait (1).jpg",
-"author": "Kohls, Ulrich, originally extracted by Fredy.00 before being cropped by Emiya198",
+"author": "Ulrich Kohls / Bundesarchiv · фрагмент Fredy.00, кадрирование Emiya1980",
+"authorEn": "Ulrich Kohls / Bundesarchiv · extracted by Fredy.00, cropped by Emiya1980",
 "license": "CC BY-SA 3.0 de",
 "page": "https://commons.wikimedia.org/wiki/File:Leonid_Brezhnev_Portrait_(1).jpg"
 },
@@ -1267,10 +1652,11 @@ SP.CREDITS = {
 "page": "https://commons.wikimedia.org/wiki/File:Lena_Pillars_20050716_13.JPG"
 },
 "img/photo/kizhi.jpg": {
-"title": "File:Kizhi Pogost P7114012 2200.jpg",
-"author": "Alexxx1979",
-"license": "CC BY-SA 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:Kizhi_Pogost_P7114012_2200.jpg"
+  "title": "File:Церковь на о. Кижи.jpg",
+  "author": "Tsykinaev",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Церковь_на_о._Кижи.jpg"
 },
 "img/photo/moscow_city.jpg": {
 "title": "File:Moscow International Business Centre, Marc 2008.JPG",
@@ -1484,7 +1870,8 @@ SP.CREDITS = {
 },
 "img/photo/stravinsky.jpg": {
 "title": "File:Igor Stravinsky Essays.jpg",
-"author": "Photographer: Robert Regassi. Publisher: J. &amp; W. Chester, publisher, no auth",
+"author": "Robert Regassi · издатель J. & W. Chester",
+"authorEn": "Robert Regassi · publisher J. & W. Chester",
 "license": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Igor_Stravinsky_Essays.jpg"
 },
@@ -1502,7 +1889,7 @@ SP.CREDITS = {
 },
 "img/photo/grieg.jpg": {
 "title": "File:Edvard Grieg (1888) by Elliot and Fry - 02.jpg",
-"author": "Elliott &amp; Fry",
+"author": "Elliott & Fry",
 "license": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Edvard_Grieg_(1888)_by_Elliot_and_Fry_-_02.jpg"
 },
@@ -1513,10 +1900,11 @@ SP.CREDITS = {
 "page": "https://commons.wikimedia.org/wiki/File:Louis_Armstrong_restored.jpg"
 },
 "img/photo/guitar.jpg": {
-"title": "File:Guitar May 2009-1.jpg",
-"author": "Alvesgaspar (talk)",
-"license": "CC BY 3.0",
-"page": "https://commons.wikimedia.org/wiki/File:Guitar_May_2009-1.jpg"
+  "title": "File:Classical Guitar.jpg",
+  "author": "David Chavanel",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Classical_Guitar.jpg"
 },
 "img/photo/saxophone.jpg": {
 "title": "File:Saksofon altowy Serie III GP firmy Selmer.jpg",
@@ -1627,40 +2015,53 @@ SP.CREDITS = {
 "page": "https://commons.wikimedia.org/wiki/File:Panthera_tigris_altaica_13_-_Buffalo_Zoo.jpg"
 },
 "media/audio/nutcracker.mp3": {
-"title": "File:PDP-CH - National Symphony Orchestra of London - Stanford Robinson, conductor - The Nutcracker Suite, Op. 71 - Dance of the Sugar Plum Fairy - Russian Dance - Tchaikovsky - Decca-k1142-ar9057.flac",
-"author": "",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_National_Symphony_Orchestra_of_London_-_Stanford_Robinson,_conductor_-_The_Nutcracker_Suite,_Op._71_-_Dance_of_the_Sugar_Plum_Fairy_-_Russian_Dance_-_Tchaikovsky_-_Decca-k1142-ar9057.flac"
+  "title": "File:PDP-CH - National Symphony Orchestra of London - Stanford Robinson, conductor - The Nutcracker Suite, Op. 71 - Dance of the Sugar Plum Fairy - Russian Dance - Tchaikovsky - Decca-k1142-ar9057.flac",
+  "author": "Национальный симфонический оркестр Лондона, дирижёр Стэнфорд Робинсон",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_National_Symphony_Orchestra_of_London_-_Stanford_Robinson,_conductor_-_The_Nutcracker_Suite,_Op._71_-_Dance_of_the_Sugar_Plum_Fairy_-_Russian_Dance_-_Tchaikovsky_-_Decca-k1142-ar9057.flac",
+  "authorEn": "National Symphony Orchestra of London, conducted by Stanford Robinson",
+  "converted": true
 },
 "media/audio/toccata.mp3": {
-"title": "File:PDP-CH - Philadelphia Orchestra, Leopold Stokowski - Toccata and Fugue in D minor, BWV 565 - Bach - Hmv-d1428-5-0761.flac",
-"author": "",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_Philadelphia_Orchestra,_Leopold_Stokowski_-_Toccata_and_Fugue_in_D_minor,_BWV_565_-_Bach_-_Hmv-d1428-5-0761.flac"
+  "title": "File:PDP-CH - Philadelphia Orchestra, Leopold Stokowski - Toccata and Fugue in D minor, BWV 565 - Bach - Hmv-d1428-5-0761.flac",
+  "author": "Филадельфийский оркестр, дирижёр Леопольд Стоковский",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_Philadelphia_Orchestra,_Leopold_Stokowski_-_Toccata_and_Fugue_in_D_minor,_BWV_565_-_Bach_-_Hmv-d1428-5-0761.flac",
+  "authorEn": "Philadelphia Orchestra, conducted by Leopold Stokowski",
+  "converted": true
 },
 "media/audio/mountain_king.mp3": {
-"title": "File:Grieg - Peer Gynt Suite No. 1, Op. 46 - IV. In the Hall of the Mountain King (Musopen Symphony).flac",
-"author": "Edvard Grieg",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_IV._In_the_Hall_of_the_Mountain_King_(Musopen_Symphony).flac"
+  "title": "File:Grieg - Peer Gynt Suite No. 1, Op. 46 - IV. In the Hall of the Mountain King (Musopen Symphony).flac",
+  "author": "Чешский национальный симфонический оркестр · Musopen",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_IV._In_the_Hall_of_the_Mountain_King_(Musopen_Symphony).flac",
+  "authorEn": "Czech National Symphony Orchestra · Musopen",
+  "converted": true
 },
 "media/audio/nocturne.mp3": {
-"title": "File:Chopin - Nocturne No. 2 in E-flat major, Op. 9 No. 2 (Frank Levy).flac",
-"author": "Frédéric Chopin / Frank Lévy",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._2_in_E-flat_major,_Op._9_No._2_(Frank_Levy).flac"
+  "title": "File:Chopin - Nocturne No. 2 in E-flat major, Op. 9 No. 2 (Frank Levy).flac",
+  "author": "Франк Леви, фортепиано · Musopen",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._2_in_E-flat_major,_Op._9_No._2_(Frank_Levy).flac",
+  "authorEn": "Frank Lévy, piano · Musopen",
+  "converted": true
 },
 "media/audio/danube.mp3": {
-"title": "File:\"An der schönen, blauen Donau\" performed by the U.S. Marine Band.flac",
-"author": "",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:%22An_der_sch%C3%B6nen,_blauen_Donau%22_performed_by_the_U.S._Marine_Band.flac"
+  "title": "File:\"An der schönen, blauen Donau\" performed by the U.S. Marine Band.flac",
+  "author": "Оркестр морской пехоты США",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:%22An_der_sch%C3%B6nen,_blauen_Donau%22_performed_by_the_U.S._Marine_Band.flac",
+  "authorEn": "United States Marine Band",
+  "converted": true
 },
 "media/audio/anthem_ru.mp3": {
-"title": "File:National Anthem of the Russian Federation (Instrumental).wav",
-"author": "Government of Russia",
-"license": "CC BY-SA 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_the_Russian_Federation_(Instrumental).wav"
+  "title": "File:National Anthem of the Russian Federation (Instrumental).wav",
+  "author": "Правительство России",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_the_Russian_Federation_(Instrumental).wav",
+  "authorEn": "Government of Russia",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "converted": true
 },
 "media/video/v_sodium.webm": {
 "title": "File:Reaction of Sodium and Water.webm",
@@ -1681,10 +2082,10 @@ SP.CREDITS = {
 "page": "https://commons.wikimedia.org/wiki/File:Flame_Tests_of_Metal_Ions,_With_Labels.webm"
 },
 "media/video/v_mitosis.webm": {
-"title": "File:An-epigenetic-regulator-emerges-as-microtubule-minus-end-binding-and-stabilizing-factor-in-mitosis-ncomms8889-s3.ogv",
-"author": "Meunier S, Shvedunova M, Van Nguyen N, Avila L, Vernos I, Akhtar A",
+"title": "File:An-epigenetic-regulator-emerges-as-microtubule-minus-end-binding-and-stabilizing-factor-in-mitosis-ncomms8889-s2.ogv",
+"author": "Meunier S, Shvedunova M, Van Nguyen N, Avila L, Vernos I, Akhtar A · 2015 · Spectrum, 0.2× (WebM)",
 "license": "CC BY 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:An-epigenetic-regulator-emerges-as-microtubule-minus-end-binding-and-stabilizing-factor-in-mitosis-ncomms8889-s3.ogv"
+"page": "https://commons.wikimedia.org/wiki/File:An-epigenetic-regulator-emerges-as-microtubule-minus-end-binding-and-stabilizing-factor-in-mitosis-ncomms8889-s2.ogv"
 },
 "media/video/v_moon.webm": {
 "title": "File:Apollo 11 Landing - first steps on the moon.ogv",
@@ -1777,88 +2178,111 @@ SP.CREDITS = {
 "page": "https://commons.wikimedia.org/wiki/File:Snowflake_macro_photography_1.jpg"
 },
 "media/audio/beethoven5.mp3": {
-"title": "File:PDP-CH - National Symphony Orchestra of London - Malcolm Sargent, conductor - Symphony No. 5 in C minor, Op. 67 - 1st Movement - Allegro con brio - Beethoven - Decca-k1126-ar8990.flac",
-"author": "",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_National_Symphony_Orchestra_of_London_-_Malcolm_Sargent,_conductor_-_Symphony_No._5_in_C_minor,_Op._67_-_1st_Movement_-_Allegro_con_brio_-_Beethoven_-_Decca-k1126-ar8990.flac"
+  "title": "File:PDP-CH - National Symphony Orchestra of London - Malcolm Sargent, conductor - Symphony No. 5 in C minor, Op. 67 - 1st Movement - Allegro con brio - Beethoven - Decca-k1126-ar8990.flac",
+  "author": "Национальный симфонический оркестр Лондона, дирижёр Малколм Сарджент",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_National_Symphony_Orchestra_of_London_-_Malcolm_Sargent,_conductor_-_Symphony_No._5_in_C_minor,_Op._67_-_1st_Movement_-_Allegro_con_brio_-_Beethoven_-_Decca-k1126-ar8990.flac",
+  "authorEn": "National Symphony Orchestra of London, conducted by Malcolm Sargent",
+  "converted": true
 },
 "media/audio/kalinka.mp3": {
-"title": "File:Калинка. Альберт Янпольский (IA 78 kalinka albert-janpolski gbia0420126a).flac",
-"author": "Victor Records",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%BA%D0%B0._%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82_%D0%AF%D0%BD%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_(IA_78_kalinka_albert-janpolski_gbia0420126a).flac"
+  "title": "File:Калинка. Альберт Янпольский (IA 78 kalinka albert-janpolski gbia0420126a).flac",
+  "author": "Альберт Янпольский с оркестром · Victor Records",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%BA%D0%B0._%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82_%D0%AF%D0%BD%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_(IA_78_kalinka_albert-janpolski_gbia0420126a).flac",
+  "authorEn": "Albert Janpolski with orchestra · Victor Records",
+  "converted": true
 },
 "media/audio/nachtmusik.ogg": {
-"title": "File:Mozart - Eine kleine Nachtmusik - 1. Allegro.ogg",
-"author": "Wolfgang Amadeus Mozart",
-"license": "CC BY-SA 2.0",
-"page": "https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg"
+  "title": "File:Mozart - Eine kleine Nachtmusik - 1. Allegro.ogg",
+  "author": "Камерный оркестр Advent",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg",
+  "authorEn": "Advent Chamber Orchestra",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
 },
 "media/audio/spring_vivaldi.oga": {
-"title": "File:Vivaldi - Four Seasons 1 Spring mvt 1 Allegro - John Harrison violin.oga",
-"author": "Antonio Vivaldi",
-"license": "CC BY-SA 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga"
+  "title": "File:Vivaldi - Four Seasons 1 Spring mvt 1 Allegro - John Harrison violin.oga",
+  "author": "Джон Харрисон, скрипка · Wichita State University Chamber Players, дирижёр Роберт Турицциани",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga",
+  "authorEn": "John Harrison, violin · Wichita State University Chamber Players, conducted by Robert Turizziani",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
 },
 "media/audio/bumblebee.oga": {
-"title": "File:Rimsky-Korsakov - flight of the bumblebee.oga",
-"author": "Composition: Nikolai Rimsky-Korsakov. Performer: US Army Band",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:Rimsky-Korsakov_-_flight_of_the_bumblebee.oga"
+  "title": "File:Rimsky-Korsakov - flight of the bumblebee.oga",
+  "author": "Оркестр армии США",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Rimsky-Korsakov_-_flight_of_the_bumblebee.oga",
+  "authorEn": "The United States Army Band"
 },
 "media/audio/ruslan.oga": {
-"title": "File:Увертюра к опере \"Руслан и Людмила\".oga",
-"author": "М.И.Глинка (M.I. Glinka)",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:%D0%A3%D0%B2%D0%B5%D1%80%D1%82%D1%8E%D1%80%D0%B0_%D0%BA_%D0%BE%D0%BF%D0%B5%D1%80%D0%B5_%22%D0%A0%D1%83%D1%81%D0%BB%D0%B0%D0%BD_%D0%B8_%D0%9B%D1%8E%D0%B4%D0%BC%D0%B8%D0%BB%D0%B0%22.oga"
+  "title": "File:Увертюра к опере \"Руслан и Людмила\".oga",
+  "author": "Оркестр лейб-гвардии Семёновского полка, дирижёр Ф. Ф. Шоллер · 1911",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A3%D0%B2%D0%B5%D1%80%D1%82%D1%8E%D1%80%D0%B0_%D0%BA_%D0%BE%D0%BF%D0%B5%D1%80%D0%B5_%22%D0%A0%D1%83%D1%81%D0%BB%D0%B0%D0%BD_%D0%B8_%D0%9B%D1%8E%D0%B4%D0%BC%D0%B8%D0%BB%D0%B0%22.oga",
+  "authorEn": "Semyonovsky Life Guards Regiment band, conducted by F. F. Sholler · 1911"
 },
 "media/audio/promenade.ogg": {
-"title": "File:Mussorgsky Pictures at an Exhibition Part4.ogg",
-"author": "Bernd Krueger",
-"license": "CC BY-SA 2.0 de",
-"page": "https://commons.wikimedia.org/wiki/File:Mussorgsky_Pictures_at_an_Exhibition_Part4.ogg"
+  "title": "File:Mussorgsky Pictures at an Exhibition Part4.ogg",
+  "author": "Бернд Крюгер, цифровое фортепиано",
+  "license": "CC BY-SA 2.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Mussorgsky_Pictures_at_an_Exhibition_Part4.ogg",
+  "authorEn": "Bernd Krueger, digital piano",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/"
 },
 "media/audio/maple_leaf.ogg": {
-"title": "File:Maple Leaf RagQ.ogg",
-"author": "Joplin, Scott, created by William J. Leslie",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:Maple_Leaf_RagQ.ogg"
+  "title": "File:Maple Leaf RagQ.ogg",
+  "author": "Запись Уильяма Лесли (William J. Leslie)",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Maple_Leaf_RagQ.ogg",
+  "authorEn": "Recording by William J. Leslie",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
 },
 "media/audio/swan.ogg": {
-"title": "File:JOHN MICHEL CELLO-SAINT SAENS CARNIVAL OF ANIMALS THE SWAN.ogg",
-"author": "Camille Saint-Saëns",
-"license": "CC BY-SA 3.0",
-"page": "https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-SAINT_SAENS_CARNIVAL_OF_ANIMALS_THE_SWAN.ogg"
+  "title": "File:JOHN MICHEL CELLO-SAINT SAENS CARNIVAL OF ANIMALS THE SWAN.ogg",
+  "author": "Джон Мишель, виолончель",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-SAINT_SAENS_CARNIVAL_OF_ANIMALS_THE_SWAN.ogg",
+  "authorEn": "John Michel, cello",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
 },
 "media/audio/slavyanka.mp3": {
-"title": "File:USCG Band performing \"Farewell of Slavianka\" in 2006.mp3",
-"author": "USCG",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:USCG_Band_performing_%22Farewell_of_Slavianka%22_in_2006.mp3"
+  "title": "File:USCG Band performing \"Farewell of Slavianka\" in 2006.mp3",
+  "author": "Оркестр Береговой охраны США · 2006",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:USCG_Band_performing_%22Farewell_of_Slavianka%22_in_2006.mp3",
+  "authorEn": "United States Coast Guard Band · 2006"
 },
 "media/audio/korobeiniki.ogg": {
-"title": "File:Korobeïniki music sample.ogg",
-"author": "Maxime Lorant",
-"license": "CC BY-SA 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:Korobe%C3%AFniki_music_sample.ogg"
+  "title": "File:Korobeïniki music sample.ogg",
+  "author": "Maxime Lorant",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Korobe%C3%AFniki_music_sample.ogg",
+  "authorEn": "Maxime Lorant",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
 },
 "media/audio/rach_prelude.ogg": {
-"title": "File:Sergei Rachmaninoff performs Rachmaninoff's Prelude in C sharp minor, Op. 3.ogg",
-"author": "Sergei Rachmaninoff",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_performs_Rachmaninoff%27s_Prelude_in_C_sharp_minor,_Op._3.ogg"
+  "title": "File:Sergei Rachmaninoff performs Rachmaninoff's Prelude in C sharp minor, Op. 3.ogg",
+  "author": "Сергей Рахманинов, фортепиано · Edison, 1920",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_performs_Rachmaninoff%27s_Prelude_in_C_sharp_minor,_Op._3.ogg",
+  "authorEn": "Sergei Rachmaninoff, piano · Edison, 1920"
 },
 "media/audio/st_louis_blues.mp3": {
-"title": "File:St. Louis Blues March - Shades of Blue - United States Air Force Band of Mid-America.mp3",
-"author": "Composition: W. C. Handy; Transcription: Cecil T. Pomeroy; Performance: United S",
-"license": "Public domain",
-"page": "https://commons.wikimedia.org/wiki/File:St._Louis_Blues_March_-_Shades_of_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3"
+  "title": "File:St. Louis Blues March - Shades of Blue - United States Air Force Band of Mid-America.mp3",
+  "author": "Shades of Blue · Оркестр ВВС США Mid-America, 1997",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:St._Louis_Blues_March_-_Shades_of_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3",
+  "authorEn": "Shades of Blue · United States Air Force Band of Mid-America, 1997"
 },
 "media/audio/canon.ogg": {
-"title": "File:Pachelbel - Canon in D major, P. 37 (Guitar).ogg",
-"author": "Aitua",
-"license": "CC BY-SA 4.0",
-"page": "https://commons.wikimedia.org/wiki/File:Pachelbel_-_Canon_in_D_major,_P._37_(Guitar).ogg"
+  "title": "File:Pachelbel - Canon in D major, P. 37 (Guitar).ogg",
+  "author": "Aitua, гитара",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pachelbel_-_Canon_in_D_major,_P._37_(Guitar).ogg",
+  "authorEn": "Aitua, guitar",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
 },
 "img/photo/paper_china.jpg": {
 "title": "File:Five Steps of Papermaking - Step 3 - Casting the Paper Pulp - As described by Cai Lun in 105 CE.jpg",
@@ -1994,7 +2418,8 @@ SP.CREDITS = {
 },
 "media/video/v_road_of_life.webm": {
 "title": "File:CaminoDeLaVidaLeningrado.ogv",
-"author": "Department of Defense. Department of the Army. Office of the Chief Signal Office",
+"author": "Армия США, Управление начальника войск связи · ARC 36071 (111-OF-5)",
+"authorEn": "US Army, Office of the Chief Signal Officer · ARC 36071 (111-OF-5)",
 "license": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:CaminoDeLaVidaLeningrado.ogv"
 },
@@ -2053,10 +2478,10 @@ SP.CREDITS = {
 "page": "https://commons.wikimedia.org/wiki/File:Video-_cytoplasmic_streaming_in_Egeria_densa.webm"
 },
 "media/video/v_cpr.webm": {
-"title": "File:RCP.ogv",
-"author": "Primerosauxilios",
-"license": "CC BY-SA 3.0",
-"page": "https://commons.wikimedia.org/wiki/File:RCP.ogv"
+"title": "File:Hoe moet je reanimeren - EHBO.webm (07:37–08:01, silent excerpt, resized, 88% speed)",
+"author": "Universiteit van Nederland",
+"license": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Hoe_moet_je_reanimeren_-_EHBO.webm"
 },
 "media/video/v_mountain_rescue.webm": {
 "title": "File:USCG Short; Air Station Sitka Mountain Rescue.webm",
@@ -2090,7 +2515,7 @@ SP.CREDITS = {
 },
 "img/photo/soil_clay.jpg": {
 "title": "File:Nc-red-clay-soil-1.jpg",
-"author": "Flickr user Soil-Science.info / Dr. David Lindbo of the Department of Soil Scien",
+"author": "Soil-Science.info / Dr. David Lindbo, Department of Soil Science, NC State University",
 "license": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Nc-red-clay-soil-1.jpg"
 },
@@ -2204,13 +2629,13 @@ SP.CREDITS = {
 },
 "img/photo/skin_histology.jpg": {
 "title": "File:Epidermis, papillary dermis and reticular dermis.png",
-"author": "Original by Kilbad. Derivative by Mikael Häggström, M.D. Author info - Reusing i",
+"author": "Original by Kilbad. Derivative by Mikael Häggström, M.D.",
 "license": "CC0",
 "page": "https://commons.wikimedia.org/wiki/File:Epidermis,_papillary_dermis_and_reticular_dermis.png"
 },
 "img/photo/skin_fat.jpg": {
 "title": "File:Adipose tissue with crumpling artifact due to insufficient fixation.jpg",
-"author": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest:  Non",
+"author": "Mikael Häggström, M.D.",
 "license": "CC0",
 "page": "https://commons.wikimedia.org/wiki/File:Adipose_tissue_with_crumpling_artifact_due_to_insufficient_fixation.jpg"
 },
@@ -2648,7 +3073,8 @@ SP.CREDITS = {
 },
 "img/globe/belukha.jpg": {
 "title": "File:2006-07 altaj belucha.jpg",
-"author": "No machine-readable author provided. Vitecek~commonswiki assumed (based on copyr",
+"author": "Авторство предположительно принадлежит Vitecek~commonswiki",
+"authorEn": "Attributed to Vitecek~commonswiki",
 "license": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:2006-07_altaj_belucha.jpg"
 },
@@ -2714,7 +3140,8 @@ SP.CREDITS = {
 },
 "img/globe/everest.jpg": {
 "title": "File:Mount Everest as seen from Drukair2 PLW edit.jpg",
-"author": "Mount_Everest_as_seen_from_Drukair2.jpg: shrimpo1967\nderivative work: Papa Lima ",
+"author": "shrimpo1967 · обработка Papa Lima Whiskey 2",
+"authorEn": "shrimpo1967 · edited by Papa Lima Whiskey 2",
 "license": "CC BY-SA 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Mount_Everest_as_seen_from_Drukair2_PLW_edit.jpg"
 },
@@ -3380,7 +3807,7 @@ SP.CREDITS = {
 },
 "img/globe/monumentvalley_3.jpg": {
 "title": "File:Rocks at entrance of Monument Valley Arizona.JPG",
-"author": "This Photo was taken by Wolfgang Moroder.  \n\nFeel free to use my photos, but ple",
+"author": "Wolfgang Moroder",
 "license": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Rocks_at_entrance_of_Monument_Valley_Arizona.JPG"
 },

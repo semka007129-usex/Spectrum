@@ -178,6 +178,45 @@
   function picture() {
     return svgEl("svg",{viewBox:"0 0 540 170","aria-hidden":"true"});
   }
+  activities.set("69.12", () => {
+    const svg = svgEl("svg", {viewBox:"0 0 460 284", role:"img",
+      "aria-label":tr("В центре силуэт вазы. Слева и справа те же контуры образуют два лица в профиль.",
+        "The outline of a central vase also forms two faces in profile on either side.")});
+    svg.style.cursor = "default";
+    const middle = svgEl("rect", {width:460,height:284});
+    const edge = "M0 0 H148 Q167 18 174 47 Q177 58 175 66 C172 74 163 82 166 89 "+
+      "L192 125 Q196 133 188 135 L176 138 Q174 141 179 149 Q184 155 174 159 "+
+      "L167 160 Q179 162 178 168 Q178 172 171 176 Q165 181 170 190 "+
+      "C177 209 160 219 142 218 C119 216 110 226 110 240 Q110 262 152 284 H0 Z";
+    const left = svgEl("path", {d:edge}), right = svgEl("path", {d:edge, transform:"translate(460 0) scale(-1 1)"});
+    svg.append(middle, left, right);
+    const controls = buttons(), out = status();
+    const choices = [
+      ["Без подсказки|No hint", "#fff", "#223247",
+        "Попробуй перевести внимание с центра на края, не меняя рисунок.|Try shifting attention from the centre to the sides without changing the picture."],
+      ["Центр|Centre", "#116e85", "#ecf6f7",
+        "Проследи края вазы от широкого горлышка до основания.|Trace the vase from its broad rim to its base."],
+      ["Края|Sides", "#ecf6f7", "#116e85",
+        "Найди на каждом профиле нос, губы и подбородок. Обе границы остались на месте.|Find each nose, lips and chin. Neither boundary has moved."]
+    ];
+    function show(i) {
+      const [,vase,faces,msg] = choices[i];
+      middle.setAttribute("fill",vase);
+      left.setAttribute("fill",faces);
+      right.setAttribute("fill",faces);
+      Array.from(controls.children).forEach((btn,j) => {
+        btn.classList.toggle("primary", i===j);
+        btn.setAttribute("aria-pressed", String(i===j));
+      });
+      out.textContent = local(msg);
+    }
+    choices.forEach(([label],i) => controls.append(button(label,()=>show(i))));
+    show(0);
+    return panel("Один контур, два прочтения|One outline, two perceptions",
+      "Что ты замечаешь первым? Обрати внимание на белую область, затем на два тёмных силуэта. Для подсказки выбери область внизу.|What do you notice first? Look at the white area and then at the two dark silhouettes. Choose an area below for a hint.",
+      div("u-canvas",svg),controls,out);
+  });
+
   activities.set("69.13", () => {
     const field = div("u-canvas"), out = status();
     const label = tr("Промежуток внутри пар","Within-pair spacing");
@@ -292,7 +331,7 @@
     [1497,"Судебник Ивана III|Ivan III’s law code","После Угры прошло 17 лет.|Seventeen years had passed since the Ugra standoff."]
   ]);
   timeline("74.30","Повороты XX века|Turning points of the 20th century",1900,1960,1925,[
-    [1914,"Начало Первой мировой|World War I begins","После июньского кризиса война началась летом.|War began in summer after the June crisis."],
+    [1914,"Начало Первой мировой|World War I begins","28 июня в Сараеве убили эрцгерцога Франца Фердинанда. В ходе Июльского кризиса 28 июля Австро-Венгрия объявила войну Сербии.|Archduke Franz Ferdinand was assassinated in Sarajevo on 28 June. During the July Crisis, Austria-Hungary declared war on Serbia on 28 July."],
     [1918,"Перемирие с Германией|Armistice with Germany","В ноябре прекратились бои на Западном фронте.|Fighting on the Western Front ceased in November."],
     [1939,"Вторжение в Польшу|Invasion of Poland","Нападение нацистской Германии 1 сентября обычно считают началом Второй мировой войны.|Nazi Germany’s invasion on September 1 conventionally marks the start of World War II."],
     [1945,"Создание ООН|United Nations founded","Устав подписан в июне, вступил в силу в октябре.|The Charter was signed in June and took effect in October."],
@@ -301,10 +340,16 @@
 
   // In each case two independent choices change the conclusion.
   // Read the four outcomes by row, then by column.
-  function scenario(key, title, scenario, rows, columns, outcomes) {
+  function scenario(key, title, scenario, rows, columns, outcomes, {photo, chooseRuleFirst=false}={}) {
     activities.set(key, () => {
-      let row=0, col=0;
+      let row=chooseRuleFirst ? -1 : 0, col=row;
       const out = status(), first = buttons(), second = buttons();
+      const compareHint = div("whint",tr("Измени один выбор, оставив второй прежним. Что изменилось в выводе?","Change one choice while holding the other fixed. What changes in the conclusion?"));
+      const caption = photo && el("figcaption", {style:{marginTop:"7px", textAlign:"center", fontSize:"1rem"}});
+      const illustration = photo && el("figure", {style:{margin:"12px 0"}},
+        el("img", {src:photo.src, alt:local(photo.alt), width:1100, height:488,
+          style:{display:"block", width:"100%", maxWidth:"620px", height:"auto", margin:"0 auto", borderRadius:"10px"}}),
+        caption);
       const update = () => {
         for (const [group, index] of [[first,row],[second,col]]) {
           Array.from(group.children).forEach((btn,i)=>{
@@ -312,12 +357,22 @@
             btn.setAttribute("aria-pressed",String(i===index));
           });
         }
+        if (chooseRuleFirst) {
+          second.style.display = row<0 ? "none" : "";
+          compareHint.hidden = col<0;
+          if (row<0 || col<0) {
+            out.textContent = row<0
+              ? tr("Какое правило ты примешь, пока не знаешь своей роли?", "Which rule will you accept before you know your role?")
+              : tr("Теперь примерь по очереди обе роли.", "Now try each role in turn.");
+            return;
+          }
+        }
+        if (caption) caption.textContent = local(rows[row])+" · "+local(columns[col]);
         out.textContent = local(outcomes[row*2+col]);
       };
       rows.forEach((s,i)=>first.append(button(s,()=>{row=i;update();})));
       columns.forEach((s,i)=>second.append(button(s,()=>{col=i;update();})));
-      const box=panel(title,scenario,first,second,out,
-        div("whint",tr("Измени один выбор, оставив второй прежним. Что изменилось в выводе?","Change one choice while holding the other fixed. What changes in the conclusion?")));
+      const box=panel(title,scenario,illustration,first,second,out,compareHint);
       update();
       return box;
     });
@@ -332,14 +387,14 @@
       "Сочувствие подходит. Достаточно ли одного доброго намерения без действия?|Compassion qualifies. Would good intentions without action be enough?"
     ]);
   scenario("72.13","Мост в кадре|A bridge in the frame",
-    "На фотографии один и тот же мост. Выбери издание и подпись, затем сравни возможные прочтения.|The same bridge appears in every photograph. Change the publication and caption to explore possible readings.",
+    "Один снимок Тауэрского моста в Лондоне можно подписать по-разному. Выбери, где опубликовать фотографию и какую подпись дать. Как изменится смысл?|This photograph shows Tower Bridge in London. Choose where to publish it and which caption to use. How does that change its meaning?",
     ["Строительный журнал|Engineering magazine","Семейный альбом|Family album"],
     ["«Снова вместе»|“Together again”","«После долгой зимы»|“After a long winter”"],[
       "В журнале заголовок может намекать на восстановление сообщения между берегами.|In a magazine the caption might suggest a restored link between riverbanks.",
       "Возможная тема публикации связана с состоянием сооружения после холодов.|The article might address the condition of the structure after winter.",
       "В семейном альбоме мост может стать образом встречи после разлуки.|In a family album the bridge could suggest reunion after separation.",
       "Мост может напоминать о первой весенней прогулке. Для уверенного толкования нужна история снимка.|The bridge may recall a first spring walk. A firmer reading needs the photograph’s history."
-    ]);
+    ], {photo:{src:"img/photo/tower_bridge.jpg", alt:"Две башни Тауэрского моста и огни над Темзой в сумерках|The two towers of Tower Bridge and lights over the Thames at dusk"}});
   scenario("75.19","Найди сбой в решении|Locate the error",
     "Ученик раскрыл скобки в 3(x + 2). Выбери его запись и способ проверки.|A learner expands 3(x + 2). Choose a proposed expansion and test method.",
     ["3x + 2","3x + 6"], ["x = 0","x = 4"],[
@@ -349,14 +404,14 @@
       "Обе части дают 18. Правило умножает и x, и 2 на один множитель 3.|Both give 18. The rule multiplies both x and 2 by the same factor 3."
     ]);
   scenario("76.23","До распределения ролей|Before roles are assigned",
-    "Есть два учебных места. Одному участнику для доступа нужен перевод, другому нет. Выбери правило до раскрытия своей роли и сравни последствия.|Two seats are available. One participant needs translation for access and one does not. Choose a rule before checking both possible roles.",
+    "На занятии два участника. Один читает оригинал, другому нужен перевод. Выбери правило, не зная, кем ты окажешься, а затем сравни последствия для обоих.|There are two learners. One reads the original and the other needs a translation. Choose a rule without knowing which person you will be, then compare the effects on both.",
     ["Общий текст без перевода|One text, no translation","По запросу есть перевод|Translation on request"],
     ["Мне нужен перевод|I need translation","Я читаю оригинал|I read the original"],[
       "Место выделено, но материал остаётся недоступным. Какой риск пришлось бы принять до знания роли?|You have a seat but cannot access the material. What risk would you accept before knowing your role?",
       "У тебя есть доступ. Смог бы ты защитить правило, если бы роль досталась случайно?|You have access. Could you defend the rule if your role were assigned randomly?",
       "Перевод открывает доступ. При обсуждении ресурсов нужно учесть и стоимость его подготовки.|Translation opens access. Its preparation cost matters when discussing resources.",
       "Ты читаешь оригинал, а другой участник получает помощь. Что ты выбрал бы до распределения ролей?|You read the original while another participant gets support. What would you choose before assignment?"
-    ]);
+    ], {chooseRuleFirst:true});
 
 
   activities.set("77.25", () => {

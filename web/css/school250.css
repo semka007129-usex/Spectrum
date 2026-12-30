@@ -1,0 +1,40 @@
+/* Core curriculum · short investigations inside a standard lesson widget. */
+.s25-question {font-size:17px;font-weight:700;line-height:1.55;margin-bottom:12px}
+.s25-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.s25-actions button,.s25-bars button {border:1.5px solid var(--line);border-radius:11px;background:var(--paper);font:inherit;font-weight:700;line-height:1.4;padding:10px 15px;cursor:pointer;text-align:left;overflow-wrap:anywhere;min-width:0}
+.s25-actions button:hover,.s25-bars button:hover {border-color:var(--accent)}
+.s25-actions button[aria-pressed=true],.s25-bars button[aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft);color:#293b9b}
+.s25-actions button:focus-visible,.s25-range input:focus-visible,.s25-bars button:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.s25-response:not(:empty),.s25-output {margin-top:12px;padding:12px 15px;border-radius:10px;background:#fff2df;line-height:1.55}
+.s25-output {background:var(--accent-soft);color:#283570;font-weight:600;white-space:pre-line}
+.s25-response.right {background:var(--ok-soft);color:#165c27}
+.s25-sort {display:grid;grid-template-columns:minmax(0,1fr) minmax(auto,50%);align-items:center;gap:0 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.s25-sort .s25-actions {justify-content:flex-end}
+.s25-sort .s25-actions button {font-size:14px;padding:8px 12px}
+.s25-sort .s25-response {grid-column:1/-1}
+.s25-meter {padding-top:10px;font-weight:800;font-size:14px;color:var(--ink-2)}
+.s25-meter.complete {color:#17722c}
+.s25-model {border-radius:12px;background:var(--paper);overflow:hidden}
+.s25-model svg {display:block;width:100%;height:auto;font-family:var(--font);font-weight:700;font-size:21px}
+.s25-range {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0 0;font-weight:700}
+.s25-range input {accent-color:var(--accent);flex:1 0 100px;min-width:80px;cursor:pointer;margin:0;height:32px}
+.s25-range b {color:#293b9b;background:var(--accent-soft);padding:4px 10px;min-width:2.6em;border-radius:9px;text-align:center}
+.s25-bars {display:grid;gap:8px}
+.s25-bars button {display:grid;grid-template-columns:26% minmax(0,1fr) max(94px,16%);align-items:center;gap:12px;font-size:15px}
+.s25-track {border-radius:6px;background:#e4e0d6}
+.s25-track i {display:block;height:18px;border-radius:6px;background:var(--accent)}
+.s25-bars button:nth-child(3n+2) i {background:#0b8476}
+.s25-bars button:nth-child(3n+3) i {background:#c75410}
+.s25-bars button b {text-align:right}
+@media (max-width:620px){
+  .s25-sort {display:block}
+  .s25-sort .s25-actions {justify-content:flex-start;margin-top:8px}
+  .s25-actions button {font-size:14px;padding:8px 10px}
+  .s25-model svg {font-size:24px}
+  .s25-bars button {padding:8px;gap:8px;grid-template-columns:minmax(0,1fr) auto;font-size:14px}
+  .s25-track {grid-column:1/-1;grid-row:2}
+  .s25-track i {height:12px}
+}
+.s25-plane {touch-action:none;cursor:crosshair;user-select:none;max-width:680px;margin-inline:auto}
+.s25-plane svg {pointer-events:none}
+.s25-plane ~ .s25-range b {min-width:3.3em}

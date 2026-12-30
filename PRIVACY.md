@@ -2,7 +2,7 @@
 
 [English version](#spectrum-education-privacy-policy)
 
-Дата вступления в силу — 3 декабря 2026 г. Издатель — **mrsemkaz (Semka Z)**. Политика распространяется на Spectrum Education 2.0.0 для Windows (Microsoft Store и отдельный установщик) и переносную версию Spectrum Portable.
+Дата вступления в силу — 3 декабря 2026 г. Издатель — **mrsemkaz (Semka Z)**. Политика распространяется на Spectrum Education 2.5.0 для Windows (Microsoft Store и отдельный установщик) и переносную версию Spectrum Portable.
 
 ## Данные в приложении
 
@@ -19,7 +19,7 @@ Spectrum работает локально и не требует аккаунт
 Уроки и вложенные ресурсы, включая материалы глобуса, поставляются с приложением. Адрес spectrum.app внутри WebView2 сопоставлен с локальной папкой приложения. По выбору пользователя внешние ссылки открываются в браузере или другом приложении. Внешние сайты могут получать IP-адрес, технические сведения о запросе и данные, которые пользователь сам им предоставляет. У них действуют собственные правила конфиденциальности.
 
 - **Microsoft Store и WebView2.** Microsoft обслуживает загрузку и обновления версии из Store. Отдельный EXE-установщик может загрузить WebView2 с серверов Microsoft, если среда выполнения отсутствует. WebView2 может передавать Microsoft обязательные диагностические данные и сведения о сбоях. WebView2 включает Microsoft Defender SmartScreen, который передаёт сведения Microsoft для проверки безопасности. Параметры дополнительной диагностики доступны в Windows в разделе «Конфиденциальность и безопасность → Диагностика и отзывы». [Данные и конфиденциальность в WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy) · [Заявление о конфиденциальности Microsoft](https://privacy.microsoft.com/privacystatement)
-- **Озвучивание.** По запросу приложение передаёт учебный или словарный текст механизму синтеза речи. Если выбранный голос использует сетевой сервис, этот сервис может обработать переданный текст. Имя профиля и прогресс в этот текст не входят. Микрофон не используется.
+- **Озвучивание.** Английские записи для уроков и экзаменов воспроизводятся с устройства. Для других фрагментов, например словарных статей, приложение по запросу передаёт текст механизму синтеза речи. Если выбранный голос использует сетевой сервис, этот сервис может обработать переданный текст. Имя профиля и прогресс в этот текст не входят. Микрофон не используется.
 
 ## Хранение, удаление и контакт
 
@@ -33,7 +33,7 @@ Spectrum работает локально и не требует аккаунт
 
 # Spectrum Education Privacy Policy
 
-Effective December 3, 2026. Publisher: **mrsemkaz (Semka Z)**. This policy applies to Spectrum Education 2.0.0 for Windows (Microsoft Store and standalone installer) and Spectrum Portable.
+Effective December 3, 2026. Publisher: **mrsemkaz (Semka Z)**. This policy applies to Spectrum Education 2.5.0 for Windows (Microsoft Store and standalone installer) and Spectrum Portable.
 
 ## Data in the app
 
@@ -50,7 +50,7 @@ Spectrum runs locally and requires no account. The publisher does not automatica
 Lessons and bundled resources, including Globe materials, are supplied with the app. Within WebView2, spectrum.app maps to the app’s local files. Selecting an external link opens a website or another app on your device. External sites may receive your IP address, technical request data, and any information you provide to them. Their own privacy policies apply.
 
 - **Microsoft Store and WebView2.** Microsoft handles Store downloads and updates. If WebView2 is missing, the standalone EXE installer can download it from Microsoft. WebView2 may send required diagnostic data and crash information to Microsoft. WebView2 includes Microsoft Defender SmartScreen, which sends information to Microsoft for security checks. Optional diagnostics settings are available in Windows under Privacy & security → Diagnostics & feedback. [Data and privacy in WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy) · [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement)
-- **Read aloud.** When requested, the app passes learning or dictionary text to the speech synthesis engine. If the selected voice uses an online service, that service may process the text. Spectrum does not include your display name or progress in the speech text. The app does not use a microphone.
+- **Read aloud.** English recordings for lessons and practice exams play locally. When you select other text, such as a dictionary entry, the app may pass it to the speech synthesis engine. If the selected voice uses an online service, that service may process the text. Spectrum does not include your display name or progress in the speech text. The app does not use a microphone.
 
 ## Retention, deletion, and contact
 

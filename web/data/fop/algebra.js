@@ -5,7 +5,7 @@
 "use strict";
 (function () {
 
-const HOW = NOTE("1) Внимательно прочитай условие и запиши, что дано. 2) Выбери формулу или метод. 3) Реши по шагам, не пропуская преобразований. 4) Сделай **проверку**: подставь ответ в условие. 5) Убедись, что ответ отвечает на вопрос задачи.", "Как решать");
+const howToSolve = () => NOTE("1) Внимательно прочитай условие и запиши, что дано. 2) Выбери формулу или метод. 3) Реши по шагам, не пропуская преобразований. 4) Сделай **проверку**: подставь ответ в условие. 5) Убедись, что ответ отвечает на вопрос задачи.", "Как решать");
 
 /* ---------- Числа и вычисления ---------- */
 SP.extend("math511", { into: "Числа и вычисления", lessons: [
@@ -304,10 +304,10 @@ SP.extend("math511", { part: "Алгебра", sections: [{
       id: "pr-equations", title: "Практикум: уравнения, неравенства и системы", grade: "8–9",
       lead: "Решаем по алгоритмам квадратные и дробные уравнения, неравенства и системы — как в ОГЭ.",
       blocks: [
-        HOW,
+        howToSolve(),
         T(["Тип", "Формула или приём"], [["ax² + bx + c = 0", "D = b² − 4ac; x = (−b ± √D) / 2a"], ["Неполное ax² + c = 0", "x² = −c/a"], ["Неполное ax² + bx = 0", "x(ax + b) = 0"], ["Дробное уравнение", "умножить на общий знаменатель, проверить, что знаменатель ≠ 0"], ["Биквадратное x⁴ + px² + q = 0", "замена t = x² ≥ 0"]]),
         CALC({ title: "Калькулятор: дискриминант", f: "b*b-4*a*c", show: "b² − 4ac", out: ["D", "дискриминант", ""], digits: 2, inputs: [["a", "a", "", 1], ["b", "b", "", -5], ["c", "c", "", 6]] }),
-        CALC({ title: "Калькулятор: больший корень", f: "(-b+sqrt(b*b-4*a*c))/(2*a)", show: "(−b + √D) / 2a", out: ["x₁", "корень", ""], digits: 3, inputs: [["a", "a", "", 1], ["b", "b", "", -5], ["c", "c", "", 6]] }),
+        CALC({ title: "Калькулятор: больший корень", f: "(-b+sign(a)*sqrt(b*b-4*a*c))/(2*a)", show: "−b/(2a) + √D/(2|a|)", out: ["x₁", "корень", ""], digits: 3, inputs: [["a", "a", "", 1], ["b", "b", "", -5], ["c", "c", "", 6]] }),
         SOLVE("Реши уравнение (x² − 9)/(x − 3) = 0.", [["Числитель равен нулю", "x² − 9 = 0 ⇒ x = ±3"], ["Знаменатель ≠ 0", "x ≠ 3"], ["Ответ", "x = −3"]], "Дробное уравнение"),
         SOLVE("Реши уравнение x⁴ − 5x² + 4 = 0.", [["Замена", "t = x², t ≥ 0: t² − 5t + 4 = 0"], ["Корни", "t = 1, t = 4"], ["Обратная замена", "x² = 1 ⇒ x = ±1; x² = 4 ⇒ x = ±2"], ["Ответ", "−2; −1; 1; 2"]], "Биквадратное уравнение"),
       ],
@@ -325,7 +325,7 @@ SP.extend("math511", { part: "Алгебра", sections: [{
       id: "pr-probability", title: "Практикум: задачи на вероятность (ОГЭ и ЕГЭ)", grade: "8–11",
       lead: "Классическая вероятность, противоположные события, «хотя бы один раз» — решаем типовые задачи.",
       blocks: [
-        HOW,
+        howToSolve(),
         T(["Правило", "Формула", "Пример"], [["Классическая вероятность", "P = m / n", "кубик: P(6) = 1/6"], ["Противоположное событие", "P(не A) = 1 − P(A)", "P(не 6) = 5/6"], ["Сложение несовместных", "P(A или B) = P(A) + P(B)", "P(1 или 2) = 2/6"], ["Умножение независимых", "P(A и B) = P(A) · P(B)", "два орла подряд: 0,5 · 0,5 = 0,25"], ["«Хотя бы один раз»", "1 − P(ни разу)", "хотя бы один орёл из двух: 1 − 0,25 = 0,75"]]),
         W("dice", { title: "Подбрось кубик — проверь частоту" }),
         CALC({ title: "Калькулятор: классическая вероятность", f: "m/n", show: "m / n", out: ["P", "вероятность", ""], digits: 3, inputs: [["m", "благоприятных исходов", "", 3], ["n", "всех исходов", "", 25]] }),
@@ -346,7 +346,7 @@ SP.extend("math511", { part: "Алгебра", sections: [{
       id: "pr-derivative", title: "Практикум: производная на ЕГЭ — касательная, график, скорость", grade: "10–11",
       lead: "Геометрический и физический смысл производной: решаем задачи по графикам и формулам движения.",
       blocks: [
-        HOW,
+        howToSolve(),
         T(["Смысл", "Формула", "Что это значит"], [["Геометрический", "f′(x₀) = tg α = k", "производная — угловой коэффициент касательной в точке x₀"], ["Физический", "v(t) = x′(t), a(t) = v′(t)", "скорость — производная координаты, ускорение — производная скорости"], ["Уравнение касательной", "y = f(x₀) + f′(x₀)(x − x₀)", "прямая, касающаяся графика в точке x₀"]]),
         W("tangent", { fn: "x*x/4-2" }),
         T(["По графику производной f′", "Делаем вывод о функции f"], [["f′ > 0 (график выше оси x)", "f возрастает"], ["f′ < 0 (ниже оси x)", "f убывает"], ["f′ пересекает ось сверху вниз", "точка максимума f"], ["f′ пересекает ось снизу вверх", "точка минимума f"]]),
@@ -374,16 +374,16 @@ SP.gen("math511", ["ratio"], () => { const n = R(2, 6), p = R(3, 12) * 10, m = R
 SP.gen("math511", ["statistics"], () => { const xs = Array.from({ length: 5 }, () => R(1, 12)); const s = xs.reduce((a, b) => a + b, 0); return num(generatedPrompt("Find the arithmetic mean of {0}.")`Найди среднее арифметическое чисел: ${xs.join(", ")}.`, fmt(s / 5)); });
 SP.gen("math511", ["statistics"], () => { const xs = Array.from({ length: 5 }, () => R(1, 20)); const ys = xs.slice().sort((a, b) => a - b); return num(generatedPrompt("Find the median of {0}.")`Найди медиану ряда: ${xs.join(", ")}.`, ys[2]); });
 SP.gen("math511", ["algebraic-expr"], () => { const a = R(2, 5), b = R(1, 6), c = R(1, 4), d = R(1, 6), x = R(2, 9); return num(generatedPrompt("Evaluate {0}(x + {1}) − {2}(x − {3}) when x = {4}.")`Найди значение ${a}(x + ${b}) − ${c}(x − ${d}) при x = ${x}.`, a * (x + b) - c * (x - d)); });
-SP.gen("math511", ["polynomials", "factoring"], () => { const a = R(30, 80), b = R(1, 9); return num(generatedPrompt("Use the difference of squares to calculate {0}² − {1}².")`Вычисли с помощью формулы разности квадратов: ${a + b}² − ${a - b}²`, 4 * a * b); });
+SP.gen("math511", ["factoring"], () => { const a = R(30, 80), b = R(1, 9); return num(generatedPrompt("Use the difference of squares to calculate {0}² − {1}².")`Вычисли с помощью формулы разности квадратов: ${a + b}² − ${a - b}²`, 4 * a * b); });
 SP.gen("math511", ["rational-fractions"], () => { const k = R(2, 9), x = R(3, 15); return num(generatedPrompt("Evaluate (x² − {0}) / (x + {1}) when x = {2}.")`Найди значение дроби (x² − ${k * k}) / (x + ${k}) при x = ${x}.`, x - k); });
 SP.gen("math511", ["linear-systems"], () => { const x = R(-5, 9), y = R(-5, 9); return num(generatedPrompt("Solve the system x + y = {0}, x − y = {1}. Find x.")`Реши систему: x + y = ${x + y}, x − y = ${x - y}. Найди x.`, x); });
 SP.gen("math511", ["functions"], () => { const k = pick([6, 12, 24, 36]), x = pick([1, 2, 3, 4, 6].filter(v => k % v === 0)); return num(generatedPrompt("Find the value of y = {0}/x at x = {1}.")`Найди значение функции y = ${k}/x при x = ${x}.`, k / x); });
 SP.gen("math511", ["quad-ineq", "pr-equations"], () => { let p = R(-6, 6), q = R(-6, 6); if (p === q) q += 2; const lo = Math.min(p, q), hi = Math.max(p, q); return num(generatedPrompt("How many integer solutions satisfy (x − {0})(x − {1}) ≤ 0?")`Сколько целых решений у неравенства (x − ${lo < 0 ? "(" + lo + ")" : lo})(x − ${hi < 0 ? "(" + hi + ")" : hi}) ≤ 0?`, hi - lo + 1); });
-SP.gen("math511", ["trig-formulas"], () => { const [s, c] = pick([[0.6, 0.8], [0.8, 0.6], [0.28, 0.96]]); return num(generatedPrompt("Given sin α = {0} and cos α = {1}, find sin 2α.")`sin α = ${fmt(s)}, cos α = ${fmt(c)}. Найди sin 2α.`, fmt(2 * s * c)); });
+SP.gen("math511", ["trig-formulas"], () => { const [s, c] = pick([[0.6, 0.8], [0.8, 0.6], [0.28, 0.96]]); return num(generatedPrompt("Given sin α = {0} and cos α = {1}, find sin 2α.")`sin α = ${fmt(s)}, cos α = ${fmt(c)}. Найди sin 2α.`, String(Math.round(2 * s * c * 10000) / 10000).replace(".", ",")); });
 SP.gen("math511", ["exp-log-eq"], () => { const a = pick([2, 3, 5]), k = R(2, a === 2 ? 6 : 4), b = R(1, 3); return num(generatedPrompt("Solve {0}^(x + {1}) = {2}.")`Реши уравнение ${a}^(x + ${b}) = ${a ** (k + b)}.`, k, { pre: "x =" }); });
 SP.gen("math511", ["exp-log-eq"], () => { const a = pick([2, 3]), k = R(2, 4), b = R(1, 5); return num(generatedPrompt("Solve log{0}(x − {1}) = {2}.")`Реши уравнение log${a === 2 ? "₂" : "₃"}(x − ${b}) = ${k}.`, a ** k + b, { pre: "x =" }); });
 SP.gen("math511", ["func-study"], () => { const h = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]), k = R(-9, 9); return num(generatedPrompt("At what value of x is f(x) = x² {0} {1}x {2} {3} minimized?")`Найди точку минимума функции f(x) = x² ${-2 * h < 0 ? "−" : "+"} ${Math.abs(2 * h)}x ${h * h + k < 0 ? "−" : "+"} ${Math.abs(h * h + k)}.`, h, { pre: "x =" }); });
-SP.gen("math511", ["pr-probability"], () => { const n = R(20, 40), m = R(2, n - 2); const g = gcd(m, n); return num(generatedPrompt("A box has {0} balls, including {1} red balls. Find the probability of drawing a red ball. Give a fraction in lowest terms.")`В коробке ${n} шаров, из них ${m} красных. Найди вероятность достать красный шар. Ответ — несократимая дробь через косую черту.`, [frac(m, n), String(m / g) + "/" + String(n / g)]); });
-SP.gen("math511", ["pr-derivative"], () => { const a = R(1, 4), b = R(-5, 5), t = R(1, 4); return num(generatedPrompt("A point follows x(t) = {0}t² {1} {2}t. Find its velocity at t = {3}.")`Точка движется по закону x(t) = ${a}t² ${b < 0 ? "−" : "+"} ${Math.abs(b)}t. Найди скорость при t = ${t}.`, 2 * a * t + b, { post: "м/с" }); });
+SP.gen("math511", ["pr-probability"], () => { const n = R(20, 40), m = R(2, n - 2); return num(generatedPrompt("A box has {0} balls, including {1} red balls. Find the probability of drawing a red ball at random. Give a fraction in lowest terms.")`В коробке всего шаров — ${n}, из них красных — ${m}. Найди вероятность наугад достать красный шар. Ответ — несократимая дробь через косую черту.`, frac(m, n)); });
+SP.gen("math511", ["pr-derivative"], () => { const a = R(1, 4), b = R(-5, 5), t = R(1, 4); return num(generatedPrompt("Position in metres is x(t) = {0}t² {1} {2}t, with t in seconds. Find the signed velocity at t = {3} s.")`Координата в метрах задана формулой x(t) = ${a}t² ${b < 0 ? "−" : "+"} ${Math.abs(b)}t, время в секундах. Найди проекцию скорости при t = ${t} с.`, 2 * a * t + b, { post: "м/с" }); });
 
 })();

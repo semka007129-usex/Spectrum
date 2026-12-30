@@ -42,7 +42,7 @@ SP.higher.addFilms({
   ],
   "3.9": [
     "real_field_m102",
-    "Возьми два направления на шахматной доске за базис. Вырази один из ходов в клетках вдоль этих направлений.|Use two directions on the chessboard as a basis. Express one move in squares along those directions."
+    "Возьми за базис два независимых вектора — шаг на клетку вправо и шаг на клетку вверх по доске. Вырази один из ходов через эти шаги.|Use two independent vectors as a basis, one square to the right and one square up the board. Express a move in terms of these steps."
   ],
   "3.22": [
     "real_field_m39",
@@ -50,7 +50,7 @@ SP.higher.addFilms({
   ],
   "4.2": [
     "real_field_m82",
-    "Выбери нос и корму лодки в одном кадре. Как построить прямую, задающую её продольное направление?|Pick the bow and stern in a single frame. Construct a line representing the boat’s longitudinal direction."
+    "Ближе к концу ролика выбери кадр, в котором видны нос и корма лодки. Как провести прямую вдоль её продольной оси?|Near the end, find a frame showing both the bow and stern. How would you draw a line along the length of the boat?"
   ],
   "4.3": [
     "real_field_m190",
@@ -70,7 +70,7 @@ SP.higher.addFilms({
   ],
   "5.8": [
     "real_field_m99",
-    "Поле шахматной доски задают две координаты. Выбери три вертикали и две горизонтали. Сколько полей получится?|Two coordinates identify a square. Choose three files and two ranks. How many squares do they determine?"
+    "Примерно на шестой секунде хорошо видна шахматная доска. Поле задают две координаты. Выбери три вертикали и две горизонтали. Сколько разных полей получится на их пересечениях?|Pause around the sixth second for a close view of the board. Two coordinates identify a square. Choose three files and two ranks. How many distinct squares lie at their intersections?"
   ],
   "5.21": [
     "real_field_m90",
@@ -82,7 +82,7 @@ SP.higher.addFilms({
   ],
   "6.1": [
     "real_field_m109",
-    "Рассмотри бросок восьмигранной кости. При каком допущении можно присвоить каждой грани вероятность 1/8?|Observe a roll of an eight-sided die. What assumption would give each face probability 1/8?"
+    "Между второй и четвёртой секундами видна летящая восьмигранная кость. При каком предположении каждой грани можно приписать вероятность 1/8? Достаточно ли одного броска, чтобы это проверить?|Between the second and fourth seconds, watch the eight-sided die in flight. Under what assumption can each face be assigned probability 1/8? Could one roll verify that assumption?"
   ],
   "6.3": [
     "real_field_m107",
@@ -110,7 +110,7 @@ SP.higher.addFilms({
   ],
   "7.19": [
     "real_field_m124",
-    "Для систематической выборки выбери начальный кадр и далее бери каждый десятый. Учитывай, что видео ускорено.|Start at a chosen frame and select every tenth frame for a systematic sample. This is time-lapse footage."
+    "Случайно выбери один из первых десяти кадров, затем бери каждый десятый, начиная с него. Учти, что видео ускорено.|Pick one of the first ten frames at random and sample every tenth frame starting there. This is time-lapse footage."
   ],
   "8.2": [
     "real_field_m58",
@@ -118,7 +118,7 @@ SP.higher.addFilms({
   ],
   "8.23": [
     "real_field_m154",
-    "У наблюдаемого участка струны отметь закреплённые концы. Какие условия нужно задать для смещения на этих границах?|Identify the fixed ends of the vibrating section of string. What displacement conditions apply at those boundaries?"
+    "Найди опоры звучащего участка струны. В модели примем их неподвижными. Чему равно поперечное смещение струны на каждой опоре?|Locate the supports of the vibrating section of string. Treat them as fixed in the model. What is the transverse displacement at each support?"
   ],
   "8.30": [
     "real_field_m48",
@@ -130,15 +130,15 @@ SP.higher.addFilms({
   ],
   "9.9": [
     "real_field_m184",
-    "Представь развилку путей вершиной графа. Составь список соседних участков, считая их вершинами следующего уровня.|Model the railway junction as a vertex. List neighbouring sections represented by the next set of vertices."
+    "Представь развилку путей вершиной графа. За другие вершины прими ближайшие станции на каждой из ветвей. Кто войдёт в список соседей развилки?|Model the railway junction as a vertex. Represent the nearest station along each branch by another vertex. Which vertices go in the junction’s adjacency list?"
   ],
   "9.14": [
     "real_field_m190",
-    "Обозначь узлами примыкания дорог к кольцу. Сравни число дуг между двумя примыканиями при разных направлениях объезда.|Use junctions on the roundabout as vertices. Compare arc counts between two junctions for opposite routes."
+    "Обозначь примыкания дорог к кольцу вершинами. Сначала сравни длины двух путей между ними в неориентированной схеме. Затем расставь стрелки по движению машин. Какой путь останется допустимым?|Use the road junctions on the roundabout as vertices. First compare the two paths between them on an undirected diagram. Then add arrows following the traffic. Which path is still allowed?"
   ],
   "9.21": [
     "real_field_m245",
-    "В цепочке падение одной костяшки предшествует падению следующей. Запиши зависимости и проверь порядок для первых четырёх событий.|One domino falls before the next. Record the dependencies and check the ordering of the first four events."
+    "Проследи за одной непрерывной цепочкой домино. Падение одной костяшки предшествует падению следующей. Запиши зависимости и проверь порядок для четырёх последовательных событий.|Follow a single unbroken chain of dominoes. One domino falls before the next. Record the dependencies and check the order of four successive events."
   ],
   "10.3": [
     "real_field_m37",
@@ -170,7 +170,7 @@ SP.higher.addFilms({
   ],
   "11.28": [
     "real_field_m133",
-    "Для проверки фразы «все птицы в кадре летят» поищи хотя бы одну птицу, которая остаётся на месте.|To test “every bird in the frame is flying”, look for at least one stationary bird."
+    "Проверь фразу «все видимые птицы летят». Если в кадре есть птица, сидящая на берегу или воде, почему её достаточно для опровержения?|Test the claim “all visible birds are flying”. If a bird is resting on the shore or floating on the water, why would that one bird refute the claim?"
   ],
   "12.11": [
     "real_field_m227",
@@ -182,7 +182,7 @@ SP.higher.addFilms({
   ],
   "12.14": [
     "real_field_m0",
-    "Следи за одной кабинкой. Сравни положение точки в начале и через полный оборот. Запись ускорена в 10 раз.|Follow a gondola. Compare its initial position with its position one turn later. Footage is sped up tenfold."
+    "Проследи за кабиной на этом фрагменте движения. Предскажи, где она окажется, когда колесо завершит полный оборот. Запись ускорена в 10 раз.|Follow a gondola during this part of the ride. Predict its position once the wheel has completed a full turn. The footage is sped up tenfold."
   ],
   "12.16": [
     "real_field_m194",
@@ -194,7 +194,7 @@ SP.higher.addFilms({
   ],
   "90.15": [
     "real_field_c225",
-    "На последовательных срезах КТ грудной клетки проследи разделение трахеи на главные бронхи. Воздух в их просвете выглядит тёмным.|Follow the trachea into the main bronchi across successive chest CT slices. Air in the lumen appears dark."
+    "В начале серии срезов КТ грудной клетки проследи разделение трахеи на главные бронхи. Воздух в их просвете выглядит тёмным. Это клинический пример, поэтому не все тёмные области соответствуют бронхам.|Follow the division of the trachea into the main bronchi near the start of this chest CT series. Air appears dark inside the airways. This is a clinical example, so not every dark area represents a bronchus."
   ],
   "90.20": [
     "real_field_c54",
@@ -242,7 +242,7 @@ SP.higher.addFilms({
   ],
   "93.10": [
     "real_field_c210",
-    "Наблюдение на МКС. По мере перемешивания меняется окраска капли. Для описания распределения вещества в организме одной жидкой среды недостаточно.|A liquid drop on the space station changes colour as it mixes. A single fluid cannot describe the distribution of a substance throughout the body."
+    "В невесомости на МКС видна окрашенная капля. Её цвет даёт лишь грубое представление о распределении вещества в одной жидкости. Почему для описания перехода вещества из плазмы в ткани нужна более сложная модель?|A coloured droplet floats aboard the International Space Station. Its colour gives only a rough picture of distribution in one liquid. Why would movement from plasma into tissues need a more complex model?"
   ],
   "93.13": [
     "real_field_c93",
@@ -478,7 +478,7 @@ SP.higher.addFilms({
   ],
   "14.8": [
     "real_field_m28",
-    "Вид из вагончика на американских горках. Найди самый крутой изгиб пути. На таком участке радиус кривизны мал.|A roller coaster from a rider’s perspective. Look for the tightest bend in the track, where the radius of curvature is small."
+    "Посмотри первые шесть секунд поездки на американских горках. Различай поворот пути и наклон камеры. Чтобы сравнить кривизну количественно, нужно знать изменение направления движения на единицу пройденного пути.|Watch the first six seconds of the roller coaster ride. Distinguish a bend in the track from a tilt of the camera. To compare curvature quantitatively, we need the change of direction per unit of distance travelled."
   ],
   "14.12": [
     "real_field_m0",
@@ -530,7 +530,7 @@ SP.higher.addFilms({
   ],
   "18.4": [
     "real_sci_soap",
-    "Две световые волны отражаются от наружной и внутренней поверхностей стенки мыльного пузыря. Проследи, как при изменении толщины плёнки смещаются цветные полосы.|Light reflects from the outer and inner surfaces of a soap bubble’s film. Watch the coloured fringes shift as the film thickness changes."
+    "Свет отражается от двух поверхностей мыльной плёнки. При почти нормальном падении отражение от воздуха к плёнке добавляет сдвиг фазы π, а от плёнки к воздуху такого сдвига нет. Проследи, как меняются цветные полосы при изменении толщины.|Light reflects from both surfaces of the soap film. Near normal incidence, reflection from air to film adds a phase shift of π, while reflection from film to air does not. Watch the coloured fringes move as the thickness changes."
   ],
   "18.6": [
     "real_sci_sst",
@@ -538,7 +538,7 @@ SP.higher.addFilms({
   ],
   "18.21": [
     "real_sci_spectrum",
-    "На компакт-диске появляется радужная дуга. Близко расположенные витки дорожки работают как отражательная дифракционная решётка.|A rainbow arc appears on a compact disc. The closely spaced turns of its track act as a reflection diffraction grating."
+    "На компакт-диске виден цветной спектр. Близко расположенные витки дорожки работают как отражательная дифракционная решётка.|A coloured spectrum appears on the compact disc. The closely spaced turns of its track act as a reflection grating."
   ],
   "18.28": [
     "real_sci_moss",
@@ -578,7 +578,7 @@ SP.higher.addFilms({
   ],
   "21.3": [
     "real_sci_must",
-    "Из винограда отжимают сок. При спиртовом брожении его сахаров образуется этанол CH₃CH₂OH. Найди в формуле группу, характерную для спиртов.|Grapes are pressed for juice. Alcoholic fermentation of its sugars produces ethanol, CH₃CH₂OH. Find the group characteristic of alcohols in the formula."
+    "На кадрах переработки винограда видны ягоды и сок. При спиртовом брожении виноградных сахаров образуется этанол CH₃CH₂OH. Найди в формуле группу, характерную для спиртов.|The footage shows grapes and juice during processing. Alcoholic fermentation of grape sugars produces ethanol, CH₃CH₂OH. Find the group characteristic of alcohols in the formula."
   ],
   "21.18": [
     "real_sci_soda",
@@ -590,11 +590,11 @@ SP.higher.addFilms({
   ],
   "21.26": [
     "real_sci_vitamin",
-    "Кристаллы витамина C растут в поле зрения микроскопа. Хиральные центры определяют по четырём разным заместителям у атома углерода в молекуле аскорбиновой кислоты.|Vitamin C crystals grow under the microscope. Look for carbons with four different substituents in the ascorbic acid molecule to identify its chiral centres."
+    "Под микроскопом растут кристаллы витамина C. В молекуле L-аскорбиновой кислоты два стереоцентра. Их определяют по связям и пространственному расположению групп в молекуле. По форме кристалла на видео пересчитать их нельзя.|Vitamin C crystals grow under the microscope. L-ascorbic acid has two stereocentres. They are identified from the groups and their spatial arrangement in the molecule. The shape of a crystal in this video cannot tell us their number."
   ],
   "22.3": [
     "real_sci_copper",
-    "Железо в растворе сульфата меди меняет цвет. В ускоренной съёмке заметен красноватый налёт меди. Как изменилась степень окисления меди?|Iron changes colour in copper sulfate solution. A reddish copper deposit becomes visible in time lapse. How did the oxidation state of copper change?"
+    "На железе в растворе сульфата меди(II) появляется красноватый налёт металлической меди. Съёмка ускорена. Как изменилась степень окисления меди при переходе из Cu²⁺ в простое вещество?|A reddish deposit of copper metal appears on iron in copper(II) sulfate solution. The footage is sped up. How does copper’s oxidation state change as Cu²⁺ becomes elemental copper?"
   ],
   "22.4": [
     "real_sci_indicator",
@@ -618,7 +618,7 @@ SP.higher.addFilms({
   ],
   "23.17": [
     "real_sci_coffee",
-    "Кристаллы сахара исчезают с поверхности кофе. Столовый сахар — дисахарид сахароза. Какие два моносахарида входят в её состав?|Sugar crystals disappear from the surface of the coffee. Table sugar is the disaccharide sucrose. Which two monosaccharides make it up?"
+    "Кристаллы сахара исчезают с поверхности кофе. По этому наблюдению нельзя заключить, что сахароза распалась на глюкозу и фруктозу. Чем растворение отличается от гидролиза?|Sugar crystals disappear from the surface of the coffee. This observation alone does not show that sucrose has split into glucose and fructose. How does dissolving differ from hydrolysis?"
   ],
   "23.19": [
     "real_sci_cellulose",
@@ -630,7 +630,7 @@ SP.higher.addFilms({
   ],
   "24.12": [
     "real_sci_pollen",
-    "Пчела собирает пыльцу с волосков на теле. Пыльцевое зерно цветкового растения — мужской гаметофит. Сколько наборов хромосом в ядре его вегетативной клетки?|A bee gathers pollen from its body hairs. A flowering plant’s pollen grain is the male gametophyte. How many chromosome sets are in the nucleus of its vegetative cell?"
+    "Пчела собирает пыльцу с волосков на теле. У диплоидного цветкового растения пыльцевое зерно представляет гаплоидное мужское поколение, или гаметофит. Сколько наборов хромосом в ядре его вегетативной клетки?|A bee gathers pollen from its body hairs. In a diploid flowering plant the pollen grain represents the haploid male generation, or gametophyte. How many chromosome sets are in the nucleus of its vegetative cell?"
   ],
   "24.29": [
     "real_sci_bisonherd",
@@ -650,7 +650,7 @@ SP.higher.addFilms({
   ],
   "25.22": [
     "real_sci_euglena",
-    "Эвглены то вытягиваются, то округляются. Сравни изменение формы клетки с её перемещением при помощи жгутика. Сам жгутик различить трудно.|The Euglena cells elongate and round up. Compare changes in cell shape with movement driven by a flagellum. The flagellum itself is hard to see."
+    "Эвглены то вытягиваются, то округляются. Проследи отдельно за изменением формы и за перемещением клетки. Сам жгутик в этом видео различить трудно.|The Euglena cells elongate and round up. Track the changes in shape separately from the movement of each cell. The flagellum itself is hard to see in this video."
   ],
   "25.23": [
     "real_sci_diatom",
@@ -710,7 +710,7 @@ SP.higher.addFilms({
   ],
   "28.19": [
     "real_tech_sorter",
-    "В ведро попадают отбракованные кофейные плоды. Представьте такой отбор в программе. Какое условие позволит оставить в списке только плоды заданного цвета?|Rejected coffee cherries fall into the bucket. Model this selection in a program. What condition would retain only cherries of a particular colour in the list?"
+    "Рассмотрите цвет кофейных плодов в ведре. Представьте, что у каждой записи о плоде есть поле «цвет». Как оставить в списке только красные плоды?|Look at the colours of the coffee cherries in the bucket. Suppose each record has a colour field. How would you keep only red cherries in the list?"
   ],
   "29.1": [
     "real_field_m175",
@@ -762,7 +762,7 @@ SP.higher.addFilms({
   ],
   "32.7": [
     "real_tech_floppy",
-    "Запрос на чтение файла в итоге приводит в движение механизм дисковода. Драйвер связывает команды операционной системы с контроллером устройства.|A file read request ultimately sets the drive mechanism in motion. A driver connects operating system commands to the device controller."
+    "Посмотрите, как движется механизм при чтении данных с самой дискеты. Драйвер связывает запросы операционной системы с контроллером дисковода. Если нужные данные уже в памяти, повторное обращение к носителю может не понадобиться.|Watch the mechanism move as the drive reads the floppy disk. A driver connects operating system requests to the drive controller. If the data is already in memory, another read from the disk may be unnecessary."
   ],
   "32.8": [
     "real_tech_typing",
@@ -810,7 +810,7 @@ SP.higher.addFilms({
   ],
   "35.1": [
     "real_field_m36",
-    "Шлагбаум переезда опускается. Для четырёх состояний «открыт», «закрывается», «закрыт», «открывается» достаточно двух битов. Сколько понадобится при добавлении состояния «неисправен»?|The crossing barrier is lowering. Two bits can encode four states — open, closing, closed and opening. How many would you need to add a fault state?"
+    "Шлагбаум опускается. Для четырёх состояний «открыт», «закрывается», «закрыт», «открывается» хватит двух битов. Сколько битов всего потребуется для кода фиксированной длины, если добавить пятое состояние «неисправен»?|The crossing barrier is lowering. Two bits can encode four states, open, closing, closed and opening. What is the minimum total number of bits for a fixed-length code if we add a fifth state, faulty?"
   ],
   "35.13": [
     "real_tech_calc",
@@ -818,7 +818,7 @@ SP.higher.addFilms({
   ],
   "35.21": [
     "real_tech_conveyor",
-    "На производстве телефонов детали перемещаются между рабочими позициями. Как изменилась бы производительность, если бы каждая следующая деталь ждала завершения всех операций с предыдущей?|Parts move between stations on a phone production line. How would throughput change if each part had to wait for every operation on the previous part to finish?"
+    "Фрагмент пневматического конвейера на производстве телефонов. Представь, что несколько рабочих позиций одновременно обрабатывают разные детали. Что изменится, если каждую новую деталь запускать только после полного завершения предыдущей?|A pneumatic conveyor in a telephone factory. Imagine several workstations processing different parts at the same time. What would change if each new part had to wait until the previous one was completely finished?"
   ],
   "35.29": [
     "real_tech_harddisc",
@@ -854,11 +854,11 @@ SP.higher.addFilms({
   ],
   "37.28": [
     "real_field_m99",
-    "Посмотрите на ход в шахматной партии. При поиске методом минимакса для каждого своего хода игрок учитывает ответ соперника, наименее выгодный для себя.|Watch a move in the chess game. In minimax search, the player evaluates each candidate move against the opponent’s least favourable reply from the player’s perspective."
+    "Примерно на шестой секунде шахматист делает ход. Представь два возможных продолжения. В первом соперник может оставить тебе 3 или 8 очков, во втором — 4 или 6. Какой ход гарантирует больше очков при лучшем ответе соперника?|A player makes a chess move about six seconds into the clip. Imagine two continuations. In one, the opponent can leave you 3 or 8 points. In the other, 4 or 6. Which move guarantees more points against the opponent’s best reply?"
   ],
   "38.2": [
     "real_tech_sorter",
-    "В кадре видны плоды, отбракованные сортировщиком по цвету. Для модели с двумя классами «принять» и «отклонить» определите, что будет признаком, а что — ответом.|The footage shows coffee cherries rejected by a colour sorter. In a two-class model with “accept” and “reject” as outcomes, identify a feature and the target."
+    "В кадре плоды кофе, отбракованные сортировщиком по цвету. Для модели с двумя классами «принять» и «отклонить» определите, что будет признаком, а что — ответом.|The footage shows coffee cherries rejected by a colour sorter. In a two-class model with “accept” and “reject” as outcomes, identify a feature and the target."
   ],
   "38.5": [
     "real_field_m102",
@@ -870,7 +870,7 @@ SP.higher.addFilms({
   ],
   "38.27": [
     "real_tech_bikegears",
-    "Велосипедист удаляется к яркому выходу и становится меньше в кадре. Проверьте уже выбранную модель на таких сценах, отложенных до конца обучения.|The cyclist grows smaller in the frame while riding towards a bright exit. Test the chosen model on scenes like these, held out until training and selection are complete."
+    "Велосипедист удаляется к яркому выходу и становится меньше в кадре. Проверьте уже выбранную модель на таких сценах, отложенных до конца обучения и выбора настроек.|The cyclist grows smaller in the frame while riding towards a bright exit. Test the chosen model on scenes like these, held out until training and selection are complete."
   ],
   "39.9": [
     "real_tech_flaps",
@@ -886,7 +886,7 @@ SP.higher.addFilms({
   ],
   "39.27": [
     "real_field_m28",
-    "Во время поездки по американским горкам быстро меняются мелкие детали. Поставьте видео на паузу в повороте. Где при сильном сжатии легче заметить потерю текстуры?|Small details change rapidly on this roller coaster ride. Pause during a turn. Where would texture loss be easiest to spot under heavy compression?"
+    "Останови поездку на американских горках примерно на шестой секунде. Сравни детали травы и гладкой опоры. Где при сильном сжатии легче заметить потерю текстуры?|Pause the roller coaster ride around the sixth second. Compare the grass with the smooth surface of a support. Where would texture loss be easier to notice under heavy compression?"
   ],
   "40.1": [
     "real_tech_traffic",
@@ -906,11 +906,11 @@ SP.higher.addFilms({
   ],
   "41.1": [
     "real_tech_syringe",
-    "Проследите за звеньями картонной руки. Какие углы нужно задать независимо, чтобы описать её положение, если не учитывать раскрытие захвата?|Follow the links in the cardboard arm. Which angles must you specify independently to describe its configuration, ignoring the gripper opening?"
+    "Проследите за звеньями картонной руки. Представьте, что основание неподвижно, а два шарнира руки можно поворачивать независимо. Сколько углов нужно задать, если не учитывать раскрытие захвата?|Watch the links of the cardboard arm. Suppose the base is fixed and two arm joints rotate independently. How many angles must be specified if we ignore the gripper opening?"
   ],
   "41.6": [
     "real_tech_woodrobot",
-    "Выберите один шарнир деревянной руки и проследите за точкой на соседнем звене. При повороте относительно шарнира точка движется по дуге.|Choose a hinge on the wooden arm and track a point on the adjoining link. As the link rotates about the hinge, the point follows an arc relative to it."
+    "Выберите шарнир деревянной руки и точку на вращающемся звене в стороне от оси. Как движется эта точка относительно шарнира? Проследите её дугу.|Pick a hinge on the wooden arm and a point away from the axis on the rotating link. How does the point move relative to the hinge? Trace its arc."
   ],
   "41.8": [
     "real_tech_arm",
@@ -930,7 +930,7 @@ SP.higher.addFilms({
   ],
   "42.18": [
     "real_tech_stitch",
-    "В замедленной записи видны игла и челночный механизм. Наметьте границы местного вида, на котором можно показать эту часть без корпуса всей машины.|The slow-motion footage shows the needle and shuttle mechanism. Outline a local view that shows this part without drawing the whole machine housing."
+    "На замедленной записи видны игла и челночный механизм. Наметьте границы местного вида иглы и лапки. Зачем для скрытого за корпусом механизма мог бы понадобиться местный разрез?|The slow-motion footage shows the needle and shuttle mechanism. Outline a partial view of the needle and presser foot. Why might the mechanism hidden by the casing need a broken-out section?"
   ],
   "42.26": [
     "real_tech_solar",
@@ -970,7 +970,7 @@ SP.higher.addFilms({
   ],
   "45.6": [
     "real_field_l138",
-    "Гончар формует вазу на круге. Сравните пластичность влажной глины на этом этапе со свойствами керамики после обжига.|The potter shapes a vase on a wheel. Compare the plasticity of wet clay at this stage with the properties of the ceramic after firing."
+    "В первые секунды гончар формует вазу на круге. Сравни, как меняется форма влажной глины под рукой мастера и как вела бы себя уже обожжённая керамика.|In the first few seconds the potter shapes a vase on a wheel. Compare how wet clay responds to the potter’s hand with how fired ceramic would respond."
   ],
   "45.12": [
     "real_tech_icebubble",
@@ -998,7 +998,7 @@ SP.higher.addFilms({
   ],
   "46.30": [
     "real_tech_meter",
-    "На дисплее электросчётчика меняются показания и обозначения величин. Для расчёта расхода за сутки сравните один и тот же счётчик энергии в кВт·ч с интервалом 24 часа.|The meter cycles through readings and units. To find daily consumption, compare readings of the same energy register in kWh taken 24 hours apart."
+    "Посмотри на обозначение kVAh в конце ролика. Это киловольт-ампер-часы. Для расхода активной энергии нужны два показания одного и того же регистра в киловатт-часах (kWh) с интервалом 24 часа. Можно ли взять два разных экрана из этого ролика?|The display near the end reads kVAh, or kilovolt-ampere-hours. To find active energy used in a day, take two readings of the same kilowatt-hour (kWh) register 24 hours apart. Could two different screens from this clip serve that purpose?"
   ],
   "47.5": [
     "real_tech_redinfra",
@@ -1022,7 +1022,7 @@ SP.higher.addFilms({
   ],
   "48.10": [
     "real_tech_timer",
-    "Рядом с макетом таймера на конденсаторах запущен секундомер. Если порог срабатывания остаётся той же долей напряжения питания, как удвоение R повлияет на время заряда в идеальной RC-цепи?|A stopwatch runs beside a capacitor timer. With the threshold kept at the same fraction of the supply voltage, how would doubling R affect charge time in an ideal RC circuit?"
+    "Рядом с макетом таймера запущен секундомер. Представь, что разряженный конденсатор заряжается через резистор до заданной доли напряжения источника. Как изменится время до порога при удвоении R и прежней ёмкости?|A stopwatch runs beside a timer circuit. Imagine an initially uncharged capacitor charging through a resistor to a fixed fraction of the supply voltage. What happens to the time taken if R doubles and capacitance is unchanged?"
   ],
   "48.13": [
     "real_tech_inductors",
@@ -1062,7 +1062,7 @@ SP.higher.addFilms({
   ],
   "50.25": [
     "real_tech_ram",
-    "Прислушайтесь к повторяющимся ударам гидротарана. Импульсы давления позволяют поднять часть воды выше исходного уровня без электродвигателя.|Listen for the repeated beats of the hydraulic ram pump. Pressure pulses lift a portion of the water above the supply level without an electric motor."
+    "Слышны повторяющиеся удары гидротарана. Вода течёт вниз от источника. Быстрое торможение потока создаёт импульс давления. Часть воды поднимается выше источника за счёт энергии падающей воды.|Listen for the repeated beats of the ram pump. Water flows downhill from the supply. Rapid deceleration creates a pressure pulse. Energy from the falling water lifts part of the flow above the supply."
   ],
   "51.3": [
     "real_tech_sailing",
@@ -1074,11 +1074,11 @@ SP.higher.addFilms({
   ],
   "51.16": [
     "real_tech_flaps",
-    "На посадке видны отклонённые закрылки. Обсудите, как изменение формы крыла влияет на коэффициент подъёмной силы при том же угле атаки.|The flaps are extended for landing. Discuss how changing the wing shape affects the lift coefficient at the same angle of attack."
+    "При посадке видны отклонённые закрылки на задней кромке. Отклонение вниз увеличивает кривизну профиля. При том же небольшом угле атаки это обычно повышает коэффициент подъёмной силы. Найди на записи подвижную часть крыла.|Look for the extended flaps on the trailing edge during landing. Lowering the flaps increases camber and usually raises the lift coefficient at the same small angle of attack. Which part of the wing moves?"
   ],
   "51.29": [
     "real_tech_modelwing",
-    "Инженер NASA осматривает модель правой половины крыла в аэродинамической трубе. При геометрическом подобии отношение длины лопасти к хорде в выбранном сечении сохраняется.|A NASA engineer inspects a right half-wing model in a wind tunnel. Geometric similarity preserves the ratio of blade length to wing chord at a corresponding section."
+    "На стенде NASA видна модель крыла с винтами. Выбери две длины, например длину лопасти и хорду крыла в заданном сечении. Как изменится их отношение при равномерном увеличении модели?|This NASA test rig holds a wing model with propellers. Choose two lengths, such as a blade length and the wing chord at a specified section. How would their ratio change if the entire model were scaled up uniformly?"
   ],
   "52.5": [
     "real_tech_measuring",
@@ -1086,7 +1086,7 @@ SP.higher.addFilms({
   ],
   "52.7": [
     "real_tech_clock",
-    "Прислушайтесь к механизму часов. Измерьте время между первым и шестым одинаковыми щелчками регулярной серии и разделите на пять, чтобы получить средний интервал.|Listen to the clock mechanism. Measure the time from the first to the sixth matching click in a regular series and divide by five to obtain the mean interval."
+    "В первые семь секунд записи слышно чередование щелчков. Выбери один звук в каждой паре. Измерь время от первого такого щелчка до шестого и раздели на пять. Сколько интервалов ты бы измерил, остановившись на пятом?|In the first seven seconds, listen for alternating ticks and tocks. Follow just the ticks. Time the first to the sixth and divide by five to get the mean interval. How many intervals would you measure if you stopped on the fifth tick?"
   ],
   "52.8": [
     "real_tech_tube",
@@ -1094,11 +1094,11 @@ SP.higher.addFilms({
   ],
   "52.12": [
     "real_tech_meter",
-    "Остановите кадр на одном показании и найдите младший разряд. Его шаг показывает, насколько малое изменение может отобразить прибор в этом режиме.|Pause on a single reading and locate the least significant digit. Its step indicates the smallest change the instrument can display in this mode."
+    "Останови кадр с числом на дисплее и найди последний разряд. Можно ли по одному кадру узнать, меняется ли последняя цифра по единице или сразу по несколько единиц? Для проверки понадобятся соседние показания в одном режиме.|Pause on a numerical reading and locate the last digit. Can a single frame tell you whether it changes by one or in larger steps? To check, you need adjacent readings in the same mode."
   ],
   "53.1": [
     "real_tech_dish",
-    "Выберите ориентир на снимке и проследите за поворотом антенны. Для управления по азимуту нужен угол между заданным и текущим направлениями по горизонтали с учётом знака.|Choose a landmark in the frame and watch the dish turn. Azimuth control needs the signed horizontal angle between the target and current directions."
+    "Выбери неподвижный ориентир в кадре и проследи за поворотом антенны. Для управления по азимуту сравнивают заданное и текущее направления в горизонтальной плоскости. Почему важно знать знак угла поворота?|Choose a fixed landmark in the frame and watch the dish turn. Azimuth control compares the target and current directions in the horizontal plane. Why does the sign of the turn angle matter?"
   ],
   "53.6": [
     "real_field_m36",
@@ -1186,7 +1186,7 @@ SP.higher.addFilms({
   ],
   "57.8": [
     "real_soc_port",
-    "В терминале стоят контейнеры. Что нужно узнать о происхождении и месте назначения грузов, чтобы учесть их в чистом экспорте?|Containers stand at a terminal. What do you need to know about origin and destination to account for the goods in net exports?"
+    "Контейнеры в порту. Как отличить экспорт или импорт страны от простого транзита? Подумай, кто владеет товаром до и после сделки и в какой стране каждая сторона считается резидентом.|Containers at a port. How could you distinguish this country’s exports or imports from goods in transit? Consider who owns the goods before and after the transaction and where each party is resident."
   ],
   "57.30": [
     "real_soc_plough",
@@ -1214,7 +1214,7 @@ SP.higher.addFilms({
   ],
   "59.25": [
     "real_soc_exchange",
-    "За ведущей видны названия биржевых индексов. Какие два значения индекса нужны для расчёта процентного изменения за день?|Stock index names appear behind the presenter. Which two index values do you need to calculate a day’s percentage change?"
+    "За ведущей видны названия биржевых индексов. За какие два торговых дня нужно взять значения одного индекса при закрытии, чтобы рассчитать его дневное изменение в процентах?|Stock index names appear behind the presenter. Which two trading days’ closing values of the same index would you compare to calculate its daily percentage change?"
   ],
   "59.29": [
     "real_soc_wind",
@@ -1406,7 +1406,7 @@ SP.higher.addFilms({
   ],
   "71.20": [
     "real_soc_roosevelt",
-    "На съезде Демократической партии США 1932 года видны делегации. Как выдвижение кандидата связано с ролью партии на выборах?|Delegations gather at the 1932 US Democratic National Convention. How does nominating a candidate relate to a party’s electoral role?"
+    "Съезд Демократической партии США в Чикаго в 1932 году. Делегаты выдвинули Франклина Рузвельта кандидатом в президенты. Как выдвижение связано с ролью партии на выборах?|Delegates at the 1932 Democratic National Convention in Chicago nominated Franklin D. Roosevelt for president. How does nomination relate to a party’s role in elections?"
   ],
   "71.25": [
     "real_soc_debate",
@@ -1414,11 +1414,11 @@ SP.higher.addFilms({
   ],
   "71.30": [
     "real_soc_un",
-    "Делегации съехались для создания ООН. Для чего международной организации нужен учредительный документ, согласованный государствами?|Delegates gather to establish the UN. Why does an international organisation need a founding document agreed by its member states?"
+    "На конференции в Сан-Франциско делегаты подготовили Устав ООН. Его подписали 26 июня 1945 года, а в силу он вступил 24 октября того же года. Зачем организации учредительный документ?|Delegates at the San Francisco Conference drew up the UN Charter. It was signed on 26 June 1945 and entered into force on 24 October that year. Why does an organisation need a founding document?"
   ],
   "72.2": [
     "real_soc_dancefest",
-    "На Бали несут фигуру ого-ого. Что можно узнать из её внешнего облика и для чего понадобится объяснение участников праздника?|People in Bali carry an ogoh-ogoh figure. What can its appearance tell you, and what would you need participants to explain?"
+    "На Бали участники шествия несут большую фигуру, которую называют ogoh-ogoh. Что можно узнать по её внешнему виду, а о чём лучше спросить самих участников?|People in Bali carry an ogoh-ogoh figure. What can its appearance tell you, and what would you need participants to explain?"
   ],
   "72.4": [
     "real_soc_parade",
@@ -1478,7 +1478,7 @@ SP.higher.addFilms({
   ],
   "75.24": [
     "real_soc_pupils",
-    "В классе ученица встаёт для ответа. Где в подобной ситуации учитель может оставить паузу, чтобы обдумать вопрос успели все?|A student stands up to answer in class. Where could a teacher pause in a situation like this so everyone has time to think?"
+    "В классе идёт занятие. Представь, что учитель только что задал вопрос всей группе. В какой момент стоит сделать паузу, чтобы каждый успел обдумать ответ?|A class is in progress. Imagine the teacher has just asked the whole group a question. When could the teacher pause to give everyone time to think?"
   ],
   "76.24": [
     "real_soc_wheelchair",
@@ -1654,7 +1654,7 @@ SP.higher.addFilms({
   ],
   "101.27": [
     "real_field_c208",
-    "В стакане появляются пузырьки. Какой объём выделившегося газа и за какой промежуток времени следовало бы измерить для оценки средней скорости его выделения?|Bubbles appear in the glass. What change in gas volume and what time interval would you need to estimate the average rate of gas release?"
+    "В стакане появляются пузырьки. Как по изменению объёма собранного газа и времени оценить среднюю объёмную скорость его выделения при неизменных температуре и давлении?|Bubbles appear in the glass. At constant temperature and pressure, how could you use the change in collected gas volume and the elapsed time to estimate the average volume of gas released per second?"
   ],
   "102.4": [
     "real_sci_bisonherd",

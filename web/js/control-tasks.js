@@ -5,8 +5,7 @@
    1) числовые генераторы тренажёра (SP.gen) — те же темы, другие числа, ответ считается сам;
    2) «новые числа» в заданиях урока: сравнения, порядок чисел, чётность, примеры на действия;
    3) вопросы из материала урока (карточки, таблицы, сравнения, шаги, ленты времени, словарь);
-   4) задания урока в другой форме и в новых сочетаниях: «соотнеси вопрос и ответ»,
-      «что идёт после…», «что пропущено…», утверждения из разных тем вперемешку.
+   4) задания урока в другой форме с условием и вариантами из того же источника.
    Одинаковые задания (в том числе отличающиеся только запятыми и пробелами) отсеиваются,
    задание, совпадающее с заданием из урока, в контрольную не попадает.
    Числа и сочетания выбираются при запуске программы — у каждой попытки свой вариант.
@@ -15,17 +14,22 @@
 (function () {
 const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const plain = s => stripHtml(SP.md(String(s == null ? "" : s), false)).replace(/\s+/g, " ").trim();
-const clean = s => String(s).replace(/[*_]/g, "").trim();
-/** Подпись задания для поиска повторов: без знаков препинания, пробелов и регистра */
-const flat = x => String(x == null ? "" : x).toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9<>=+\-−×·:/%]+/g, "");
+/** При поиске повторов сохраняем различия в обозначениях аллелей. */
+const flat = x => SP.materialKey(x ?? "").replace(/[^~a-zA-Zа-я0-9<>=+\-−×·:/%]+/g, "");
 SP.taskSig = t => {
   const body = t.text || t.pairs || t.items || t.options || t.answer || "";
   const set = Array.isArray(body) ? body.map(x => flat(JSON.stringify(x))).sort().join("|") : flat(body);
   return t.type + "#" + flat(t.q) + "#" + set;
 };
 /** Подпись содержания (без вопроса): одна и та же начинка под разными формулировками — тоже повтор */
-const bodySig = t => { const s = SP.taskSig(t); return t.type + "#" + s.slice(s.lastIndexOf("#") + 1); };
+const bodySig = t => {
+  // У двух разных расчётов может совпасть численный ответ. Сравниваем
+  // условия, иначе ответ «5» из одного урока исключает все задачи с ответом «5».
+  if (t.type === "input" && /^[+−-]?\d+(?:[.,/]\d+)?$/.test(String([].concat(t.answer)[0]).trim()))
+    return "input:" + flat(t.q);
+  const s = SP.taskSig(t);
+  return t.type + "#" + s.slice(s.lastIndexOf("#") + 1);
+};
 
 const choice = (q, right, wrong, qEn) => {
   const opts = shuffle([String(right), ...[...new Set(wrong.map(String))].filter(w => w !== String(right)).slice(0, 3)]);
@@ -33,170 +37,180 @@ const choice = (q, right, wrong, qEn) => {
   return { type: "single", q, qEn, options: opts, answer: opts.indexOf(String(right)) };
 };
 const isInt = s => /^\d+$/.test(String(s).trim());
-/** Новое число той же «длины»: 7 → 0…9, 58 → 10…99, 347 → 100…999 */
-const like = n => { const d = String(n).length; return d === 1 ? R(1, 9) : R(Math.pow(10, d - 1), Math.pow(10, d) - 1); };
-
-/* ---------- 2. Новые числа в заданиях урока ---------- */
-const renumber = t => {
-  // порядок чисел: «Расставь по возрастанию/убыванию»
+// The generated problem must still practise the operation taught in this lesson.
+const reviewEn = format => Object.assign(format, {review:true});
+const renumber = (t,l) => {
+  const id = l.id;
+  const bound = ["intro","numbers10","compare"].includes(id) ? 10 : 100;
+  const integers = (n,low,high) => {
+    const values = new Set();
+    for (let i=0; values.size<n && i<80; i++) values.add(R(low,high));
+    return values.size===n ? [...values] : null;
+  };
   if (t.type === "order" && t.items.length >= 3 && t.items.every(isInt)) {
-    const src = t.items.map(Number), desc = src[0] > src[src.length - 1];
-    for (let k = 0; k < 20; k++) {
-      const xs = [...new Set(src.map(like))];
-      if (xs.length < src.length) continue;
-      xs.sort((a, b) => desc ? b - a : a - b);
-      if (xs.join() !== src.join()) return { type: "order", q: t.q, items: xs.map(String), _kind: "ord" };
-    }
-    return null;
+    const src = t.items.map(Number), desc = src[0] > src[src.length-1];
+    const xs=integers(src.length, id==="numbers1000"?100:0, id==="numbers1000"?999:bound);
+    if (!xs) return null;
+    xs.sort((a,b) => desc ? b-a : a-b);
+    return xs.join()===src.join()? null : {
+      type:"order", q:t.q, qEn:reviewEn(() => desc?"Order the numbers from greatest to least.":"Order the numbers from least to greatest."),
+      items:xs.map(String), _kind:"ord"
+    };
   }
-  // знаки сравнения: «5 [>] 3, 2 [<] 7, 4 [=] 4»
   if (t.type === "fill" && /^(\s*\d+\s*\[[<>=]\]\s*\d+\s*[,;·]?\s*)+$/.test(t.text)) {
-    const n = (t.text.match(/\[/g) || []).length, ops = shuffle(["<", ">", "="].concat(n > 3 ? ["<", ">"] : [])).slice(0, n);
-    const parts = ops.map(op => {
-      const d = R(1, 2), a = d === 1 ? R(1, 9) : R(10, 99);
-      let b = op === "=" ? a : like(a);
-      if (op === "<" && b <= a) b = a + R(1, 9);
-      if (op === ">" && b >= a) { b = Math.max(0, a - R(1, Math.min(9, a))); if (b >= a) b = a - 1; }
-      return `${a} [${op}] ${b}`;
+    const parts = shuffle(["<",">","="]).map(op => {
+      const a=R(0,bound-1), b=R(a+1,bound);
+      return op==="="? a+" [=] "+a : op==="<"? a+" [<] "+b : b+" [>] "+a;
     });
-    if (parts.some(p => /-/.test(p))) return null;
-    return { type: "fill", q: t.q, text: parts.join(", "), extra: t.extra, _kind: "cmp" };
+    return { type:"fill", q:t.q, qEn:reviewEn(() => "Insert the correct comparison signs."), text:parts.join(", "), extra:[], _kind:"cmp" };
   }
-  // чётные и нечётные числа
   if (t.type === "sort" && t.groups.length === 2 && t.items.every(x => isInt(x[0])) && t.groups.some(g => /^чётн/i.test(g)) && t.groups.some(g => /^нечётн/i.test(g))) {
-    const ev = t.groups.findIndex(g => /^чётн/i.test(g));
-    const xs = new Set();
-    for (let tries = 0; xs.size < t.items.length && tries < 100; tries++) xs.add(like(t.items[xs.size][0]));
-    if (xs.size < t.items.length) return null;
-    const items = [...xs].map(x => [String(x), x % 2 === 0 ? ev : 1 - ev]);
-    if (new Set(items.map(i => i[1])).size < 2) items[0] = [String(Number(items[0][0]) + 1), 1 - items[0][1]];
-    return { type: "sort", q: t.q, groups: t.groups, items, _kind: "par", _max: 1 };
+    const ev=t.groups.findIndex(g => /^чётн/i.test(g));
+    const xs=integers(t.items.length,1,99);
+    if (!xs) return null;
+    if (xs.every(x=>x%2===xs[0]%2)) xs[0]+=xs[0]===99?-1:1;
+    return { type:"sort", q:t.q, qEn:reviewEn(() => "Even or odd?"), groups:t.groups, items:xs.map(x=>[String(x),x%2===0?ev:1-ev]), _kind:"par", _max:1 };
   }
-  // «8 > 3» — верно или неверно
   if (t.type === "tf" && t.items.length >= 2 && t.items.every(([s]) => /^\s*\d+\s*[<>=]\s*\d+\s*$/.test(s))) {
-    return { type: "tf", q: t.q, _kind: "tfcmp", _max: 1, items: t.items.map(() => {
-      const a = like(R(1, 2) === 1 ? 5 : 50), b = like(a), op = pick(["<", ">", "="]);
-      const truth = op === "<" ? a < b : op === ">" ? a > b : a === b;
-      return [`${a} ${op} ${b}`, truth];
-    }) };
+    const xs=integers(t.items.length,0,bound);
+    if (!xs) return null;
+    const items=xs.map((a,i)=>{
+      const b=R(0,bound), good=a<b?"<":a>b?">":"=";
+      const right=i%2===0, op=right?good:pick(["<",">","="].filter(x=>x!==good));
+      return [a+" "+op+" "+b,right];
+    });
+    return { type:"tf",q:t.q,qEn:reviewEn(() => "True or false?"),items:shuffle(items),_kind:"tfcmp",_max:1 };
   }
-  // пример на одно действие в вопросе: «Вычисли 36 : 4», «Сколько будет 7 · 8?»
-  if ((t.type === "input" || t.type === "single") && t.q) {
-    const m = String(t.q).match(/(^|[^\d,.])(\d{1,4})\s*([+\-−×·*:])\s*(\d{1,4})(?![\d,.]|\s*[+\-−×·*:=]\s*\d)/);
-    const right = t.type === "input" ? [].concat(t.answer)[0] : t.options[t.answer];
-    if (!m || !isInt(right)) return null;
-    const op = m[3], a0 = +m[2], b0 = +m[4];
-    const calc = (a, b) => op === "+" ? a + b : /[-−]/.test(op) ? a - b : /[×·*]/.test(op) ? a * b : b && a % b === 0 ? a / b : NaN;
-    if (calc(a0, b0) !== +right) return null;
-    let a, b;
-    for (let k = 0; k < 30; k++) {
-      if (op === ":") { b = like(b0) || 2; const v = like(a0 / b0 || 1); a = b * v; }
-      else { a = like(a0); b = like(b0); if (/[-−]/.test(op) && b > a) [a, b] = [b, a]; }
-      if ((a !== a0 || b !== b0) && Number.isFinite(calc(a, b)) && calc(a, b) >= 0) break;
+  if ((t.type!=="input" && t.type!=="single") || !t.q) return null;
+  const m=String(t.q).match(/(^|[^\d,.])(\d{1,4})\s*([+\-−×·*:])\s*(\d{1,4})(?![\d,.]|\s*[+\-−×·*:=]\s*\d)/);
+  const right=t.type==="input"?[].concat(t.answer)[0]:t.options[t.answer];
+  if (!m || !isInt(right)) return null;
+  const op=m[3],a0=+m[2],b0=+m[4];
+  const calc=(a,b)=>op==="+"?a+b:/[-−]/.test(op)?a-b:/[×·*]/.test(op)?a*b:b&&a%b===0?a/b:NaN;
+  if (calc(a0,b0)!==+right) return null;
+  const like=n=>n===0?0:R(10**(String(n).length-1),10**String(n).length-1);
+  let a,b;
+  for (let k=0;k<32;k++) {
+    if (id==="make10") {
+      if (op==="+") { a=R(2,9); b=R(11-a,9); }
+      else { a=R(11,18); b=R(a-9,9); }
+    } else if (id==="mult10") {
+      b=b0>=10?b0:R(2,9);
+      if (op===":") a=b*(b===10?R(10,99)*10:R(1,9)*100);
+      else a=b===100?R(11,99):R(1,9)*10;
+    } else if (id==="numbers1000") {
+      a=R(1,8)*100; b=R(1,10-a/100)*100;
+    } else if (op===":") {
+      b=Math.max(2,like(b0)); a=b*like(a0/b0);
+      if (String(a).length!==String(a0).length) continue;
+    } else {
+      a=like(a0); b=like(b0);
+      if (/[-−]/.test(op) && b>a) [a,b]=[b,a];
+      if ((id==="mental"||id==="column") && (a+b>99 && op==="+" || a===b)) continue;
+      if (id==="column" && (op==="+" ? a%10+b%10<10 : a%10>=b%10)) continue;
     }
-    const v = calc(a, b);
-    if (!Number.isFinite(v) || v < 0 || (a === a0 && b === b0)) return null;
-    const q = t.q.replace(m[0], `${m[1]}${a} ${op} ${b}`);
-    if (t.type === "input") return { type: "input", q, answer: [String(v)], _kind: "ar" + op };
-    const near = [v + 1, v - 1, v + 10, v - 10, v + 2, v * 2].filter(x => x >= 0 && x !== v);
-    const c = choice(q, v, shuffle(near));
-    return c && Object.assign(c, { _kind: "ar" + op });
+    const v=calc(a,b);
+    if (!Number.isSafeInteger(v) || v<0 || (a===a0 && b===b0)) continue;
+    const expr=a+" "+op+" "+b, q=t.q.replace(m[0],m[1]+expr);
+    const qEn=reviewEn(()=>{
+      if (id==="graphics" || id==="coding" || id==="pr-numsys") {
+        const palette=id==="pr-numsys"?" The palette has 256 colours.":"";
+        return `A raster image is ${expr} pixels with 8 bits per pixel.${palette} How many bytes are needed for the uncompressed pixel data alone? Exclude headers and any palette.`;
+      }
+      if (id==="make10") return `Calculate ${expr} by bridging through ten.`;
+      if (id==="column-md") return (op===":"?"Use long division. ":"Use long multiplication. ")+expr;
+      if (id==="column") return "Calculate in columns. "+expr;
+      return "Calculate "+expr+".";
+    });
+    const kind="ar"+op;
+    if (t.type==="input") return {type:"input",q,qEn,answer:[String(v)],_kind:kind};
+    const near=[v+1,v-1,v+10,v-10,v+2,a,b].filter(x=>x>=0&&x!==v);
+    const c=choice(q,v,shuffle(near),qEn);
+    return c && Object.assign(c,{_kind:kind});
   }
   return null;
 };
 
-/* ---------- 4. Задание урока в другой форме ---------- */
-const reform = (t, sec) => {
-  const out = [];
-  const prompt = () => stripHtml(SP.md(t.q)).trim().replace(/[.?!:]+$/, "");
-  const englishPrompt = () => SP.courseText.fragment(prompt());
-  const term = value => SP.courseText.statement(clean(value));
-  if (t.type === "match" && t.pairs.length >= 3) out.push(() => {
-    const [a, d] = pick(t.pairs);
-    const pool = t.pairs.map(p => p[1]).filter(x => flat(x) !== flat(d));   // варианты — из того же задания, чтобы не было «лишних» подсказок
-    return choice(`Что соответствует ${SP.qq(clean(a))}?`, d, shuffle([...new Set(pool)]),
-      () => `What matches “${term(a)}”?`);
+/* Keep the original question, exemplars, emphasis and language together.
+   A fragment without its prompt (e.g. "correct?" or "15") is not a new task. */
+const reform = t => {
+  const out=[];
+  const original=()=>{
+    if (t.qEn) return t.qEn();
+    if (SP.practiceText.active()) return SP.practiceText.question(t);
+    if (/^math(?:14|511)\./.test(SP.app.current()?.params.key || "")) return SP.mathPrompt(t.q) || SP.courseText.statement(t.q);
+    return SP.courseText.statement(t.q);
+  };
+  const labels = role => vs => vs.map(x=>SP.practicePhrase(x,t,role));
+  const select = (q,en,good,bad,translate=labels()) => {
+    const c=choice(q,good,shuffle(bad),reviewEn(en));
+    return c && Object.assign(c,{reviewLabels:translate});
+  };
+  const distinct = xs => new Set(xs.map(SP.materialKey)).size===xs.length;
+  if (t.type==="match" && t.pairs.length>=2) {
+    const left=t.pairs.map(row=>row[0]),right=t.pairs.map(row=>row[1]);
+    if (distinct(left) && distinct(right)) out.push(()=>{
+      const [a,d]=pick(t.pairs);
+      return select(t.q+"  "+a+" → ?",()=>original()+"  "+SP.practicePhrase(a,t)+" → ?",d,right.filter(x=>x!==d));
+    });
+  }
+  if (t.type==="sort" && t.items.length>=3 && t.groups.length>=2) {
+    out.push(()=>{
+      const [x,g]=pick(t.items);
+      return select(t.q+" К какой группе относится "+SP.qq(x)+"?",
+        ()=>original()+" Which group does "+SP.enQuote(SP.practicePhrase(x,t))+" belong to?",t.groups[g],t.groups,labels("group"));
+    });
+    out.push(()=>{
+      const rows=shuffle(t.items).slice(0,3).map(([x,g],i) =>
+        [x,t.groups[i===0?(g+R(1,t.groups.length-1))%t.groups.length:g],i!==0]);
+      const items=shuffle(rows).map(([x,y,val])=>[x+" → "+y,val]);
+      return {type:"tf",q:t.q+" Проверь каждую пару.",qEn:reviewEn(()=>original()+" Check each pairing."),
+        items,reviewLabels:values=>values.map(v=>{
+          const [x,g]=rows.find(([x,g])=>x+" → "+g===v);
+          return SP.practicePhrase(x,t)+" → "+SP.practicePhrase(g,t,"group");
+        })};
+    });
+  }
+  if (t.type==="order" && t.items.length>=3 && !t.items.every(isInt)) {
+    out.push(()=>{
+      const k=R(0,t.items.length-2);
+      return select(t.q+" Что идёт сразу после "+SP.qq(t.items[k])+"?",
+        ()=>original()+" What comes immediately after "+SP.enQuote(SP.practicePhrase(t.items[k],t))+"?",
+        t.items[k+1],t.items.filter((_,i)=>i!==k && i!==k+1));
+    });
+    out.push(()=>select(t.q+" Что должно быть первым?",()=>original()+" What comes first?",t.items[0],t.items.slice(1)));
+  }
+  if (t.type==="tf" && t.q==="Верно или неверно?" && t.items.filter(x=>!x[1]).length===1) out.push(()=>{
+    const wrong=t.items.length>2 || Math.random()<0.5;
+    const good=t.items.find(x=>x[1]!==wrong)[0],bad=t.items.filter(x=>x[1]===wrong).map(x=>x[0]);
+    return select(wrong?"Какое утверждение неверно?":"Какое утверждение верно?",
+      ()=>wrong?"Which statement is false?":"Which statement is true?",good,bad);
   });
-  if (t.type === "sort" && t.items.length >= 3) out.push(() => {
-    const its = shuffle(t.items).slice(0, 3);
-    const items = its.map(([x, g], i) => i === 0 && t.groups.length > 1 ? [`${clean(x)} — ${t.groups[(g + R(1, t.groups.length - 1)) % t.groups.length]}`, false] : [`${clean(x)} — ${t.groups[g]}`, true]);
-    return { type: "tf", q: `Проверь, верно ли распределено: «${plain(t.q).replace(/[.?!:]+$/, "")}».`, items: shuffle(items) };
+  if (t.type==="multi" && t.options.length>=3) out.push(()=>({
+    type:"tf",q:t.q+" Отметь для каждого варианта, подходит ли он.",
+    qEn:reviewEn(()=>original()+" Mark each option true if it fits and false otherwise."),
+    items:shuffle(t.options.map((x,i)=>[x,t.answer.includes(i)])),reviewLabels:labels()
+  }));
+  // A single missing word still needs the entire sentence and any instructions.
+  // Programming exercises retain their own indentation in the original widget.
+  if (t.type==="fill" && !t.text.includes("\n")) out.push(()=>{
+    const parts=t.text.split(/\[([^\]]*)\]/), gaps=parts.filter((p,i)=>i%2);
+    const en=t.textEn?t.textEn.split(/\[([^\]]*)\]/):parts;
+    if (!gaps.length || en.length!==parts.length) return null;
+    const words=gaps.concat(t.extra||[]), english=en.filter((p,i)=>i%2).concat(t.extraEn||t.extra||[]);
+    const id=R(0,gaps.length-1), blank="**⟨…⟩**";
+    const show=(a,english)=>a.map((x,i)=>i===2*id+1?blank:english?exerciseSymbols(x):x).join("");
+    const translate=vs=>vs.map(x=>SP.courseText.english?exerciseSymbols(english[words.indexOf(x)]):x);
+    return select(t.q+" "+show(parts,false),()=>original()+" "+show(en,true),words[id],words.filter(x=>x!==words[id]),translate);
   });
-  if (t.type === "sort" && t.items.length >= 3 && t.groups.length >= 2) out.push(() => {
-    const [x, g] = pick(t.items);
-    return choice(`${plain(t.q).replace(/[.?!:]+$/, "")}: куда отнести ${SP.qq(clean(x))}?`, t.groups[g], t.groups,
-      () => `${englishPrompt()}. Which group does “${term(x)}” belong to?`);
-  });
-  if (t.type === "order" && t.items.length >= 3 && !t.items.every(isInt)) out.push(() => {
-    const k = R(0, t.items.length - 2);
-    return choice(`${plain(t.q).replace(/[.?!:]+$/, "")}: что идёт сразу после ${SP.qq(clean(t.items[k]))}?`, t.items[k + 1], t.items.filter((_, i) => i !== k && i !== k + 1),
-      () => `${englishPrompt()}. What comes immediately after “${term(t.items[k])}”?`);
-  });
-  if (t.type === "order" && t.items.length >= 3 && !t.items.every(isInt)) out.push(() =>
-    choice(`${plain(t.q).replace(/[.?!:]+$/, "")}: что должно быть первым?`, t.items[0], t.items.slice(1),
-      () => `${englishPrompt()}. What comes first?`));
-  if (t.type === "multi" && t.options.length >= 3) out.push(() => {
-    const good = t.answer.map(i => t.options[i]), bad = t.options.filter((_, i) => !t.answer.includes(i));
+  if (t.type==="pick" && !t.pickGroups) out.push(()=>{
+    const tokens=t.text.split(/\s+/).map(w=>w.replace(/^[«"(]+|[.,!?:;»")…—]+$/g,"")).filter(Boolean);
+    const good=[...new Set(tokens.filter(w=>/^\*.+\*$/.test(w)).map(w=>w.replace(/\*/g,"")))];
+    const bad=shuffle([...new Set(tokens.filter(w=>/^[а-яёa-z-]{2,}$/i.test(w) && !good.includes(w)))]);
     if (!good.length || !bad.length) return null;
-    const right = pick(good);
-    return { type: "tf", q: `«${plain(t.q).replace(/[.?!:]+$/, "")}» — верно ли, что подходит каждый вариант?`, items: shuffle([[clean(right), true], ...shuffle(bad).slice(0, 2).map(x => [clean(x), false]), ...(good.length > 1 ? [[clean(pick(good.filter(x => x !== right))), true]] : [])]) };
-  });
-  if (t.type === "fill") out.push(() => {
-    const parts = t.text.split(/\[([^\]]*)\]/);
-    const gaps = parts.map((p, i) => i % 2 ? p : null).map((p, i) => [p, i]).filter(x => x[0] != null);
-    if (!gaps.length) return null;
-    const [ans, gi] = pick(gaps);
-    let s = parts.map((p, i) => i % 2 ? (i === gi ? "⟨…⟩" : p) : p).join("").replace(/\{(\w+):([^{}|]*)\}/g, "$2");
-    const at = s.indexOf("⟨…⟩");
-    let from = Math.max(0, at - 45), to = Math.min(s.length, at + 45);
-    while (from > 0 && /\S/.test(s[from - 1])) from--;
-    while (to < s.length && /\S/.test(s[to])) to++;
-    const ctx = (from > 0 ? "…" : "") + s.slice(from, to).replace(/\n+/g, " ").trim() + (to < s.length ? "…" : "");
-    const pool = [...gaps.map(g => g[0]), ...(t.extra || [])].filter(x => x !== ans);
-    if (!pool.length) return null;
-    return choice(`Что нужно вставить вместо ⟨…⟩? ${plain(ctx).replace("⟨…⟩", "**⟨…⟩**")}`, ans, shuffle([...new Set(pool)]),
-      () => {
-        if (t.textEn) {
-          const complete = t.textEn.split(/\[([^\]]*)\]/);
-          if (complete.length === parts.length) {
-            complete[gi] = "**⟨…⟩**";
-            return "What goes in the blank? " + complete.join("");
-          }
-        }
-        const fragments = ctx.split("⟨…⟩");
-        const translated = fragments.map(part => SP.courseText.fragment(part.trim()));
-        return "What goes in the blank? " + translated.join(" **⟨…⟩** ");
-      });
-  });
-  if (t.type === "pick") out.push(() => {
-    const toks = t.text.split(/\s+/).map(w => w.replace(/^[«"(]+|[.,!?:;»")…—]+$/g, "")).filter(Boolean);
-    const good = [...new Set(toks.filter(w => /^\*.+\*$/.test(w)).map(w => w.replace(/\*/g, "")))];
-    const bad = [...new Set(toks.filter(w => !/\*/.test(w) && /^[а-яёa-z-]{3,}$/i.test(w)))];
-    if (!good.length || bad.length < 2) return null;
-    const g = shuffle(good).slice(0, Math.min(3, good.length)), b = shuffle(bad).slice(0, Math.max(2, 5 - g.length));
-    const opts = shuffle([...g, ...b]);
-    return { type: "multi", q: plain(t.q), options: opts, answer: g.map(x => opts.indexOf(x)) };
-  });
-  return out;
-};
-
-/* ---------- Сочетания заданий из разных тем раздела ---------- */
-const mixes = sec => {
-  const out = [];
-  const qa = sec.qa.filter(([q, a]) => q.length <= 80 && a.length <= 32);
-  if (qa.length >= 3) out.push(() => {
-    const seen = new Set(), ps = shuffle(qa).filter(([, a]) => !seen.has(flat(a)) && seen.add(flat(a))).slice(0, R(3, 4));
-    return ps.length >= 3 ? { type: "match", q: "Соотнеси вопрос и ответ.", pairs: ps, _kind: "mix-qa", _max: 1 } : null;
-  });
-  if (sec.tf.length >= 4) out.push(() => {
-    const seen = new Set(), its = shuffle(sec.tf).filter(([s]) => !seen.has(flat(s)) && seen.add(flat(s))).slice(0, 4);
-    if (its.length < 3 || new Set(its.map(x => x[2])).size < 2) return null;
-    return { type: "tf", q: "Верно или неверно? (утверждения из разных тем раздела)", items: its.map(x => [x[0], x[1]]), _kind: "mix-tf", _max: 1 };
-  });
-  if (sec.pairs.length >= 5) out.push(() => {
-    const seen = new Set(), ps = shuffle(sec.pairs).filter(([a, d]) => !seen.has(flat(a)) && !seen.has(flat(d)) && seen.add(flat(a)) && seen.add(flat(d))).slice(0, 4);
-    if (ps.length < 3 || new Set(ps.map(p => p[2])).size < 2) return null;
-    return { type: "match", q: "Соотнеси левую и правую колонки (из разных тем раздела).", pairs: ps.map(p => [p[0], p[1]]), _kind: "mix-pairs", _max: 1 };
+    const sentence=t.text.replace(/\*/g,""), options=shuffle([...good,...bad.slice(0,4)]);
+    return {type:"multi",q:t.q+" "+sentence,qEn:reviewEn(()=>original()+" "+sentence),
+      options,answer:good.map(x=>options.indexOf(x)),reviewLabels:vs=>vs};
   });
   return out;
 };
@@ -234,9 +248,9 @@ SP.freshTasks = function (s, ls, n, shift) {
   const out = [];
   const add = (t, topic) => {
     if (!valid(t)) return false;
-    const k = SP.taskSig(t), b = bodySig(t), qk = flat(t.q);
+    const k = SP.taskSig(t), b = bodySig(t), qk = flat(t.q) + (t.reviewLabels ? "#" + flat(topic) : "");
     if (banned.has(k) || banned.has(b) || sig.has(k) || body.has(b)) return false;
-    if (qCount[qk]) return false;                 // одна и та же формулировка — один раз («Расставь по возрастанию»)
+    if (qCount[qk]) return false;                 // общие инструкции к разным темам допустимы только при разном содержании
     const fam = (String(t.q).match(/^Соотнеси по таблице урока: (.+?) →/) || [])[1];   // одна таблица с разными столбцами — один раз
     if (fam && kinds["tbl" + flat(fam)]) return false;
     const kind = t._kind, max = t._max || 2;      // и не больше двух заданий одного вида (сравнения, порядок чисел…)
@@ -249,56 +263,42 @@ SP.freshTasks = function (s, ls, n, shift) {
     out.push(t);
     return true;
   };
-  // общий «склад» раздела для сочетаний
-  const sec = { pairs: [], qa: [], tf: [] };
-  ls.forEach((l, li) => {
-    for (const t of l.tasks || []) {
-      if (t.type === "match") sec.pairs.push(...t.pairs.map(([a, d]) => [clean(a), clean(d), li]));
-      if (t.type === "tf") sec.tf.push(...t.items.map(([x, v]) => [clean(x), v, li]));
-      const q = plain(t.q);
-      if (t.type === "single" && /[?]\s*$/.test(q) && q.length <= 80 && !/\.\.\.|…|_/.test(q) && t.options[t.answer] != null) sec.qa.push([q, clean(t.options[t.answer])]);
-      if (t.type === "input" && /[?]\s*$/.test(q) && q.length <= 80) sec.qa.push([q, clean([].concat(t.answer)[0])]);
-    }
-  });
-  // источники заданий по каждой теме
-  const gsrc = new Set([s.id, ...ls.map(l => (l.keyAs || "").split(".")[0]).filter(Boolean)]);
-  // генератор берётся, если он про эти темы: «общие» (даты со всего курса и т. п.) — только когда в работе большая часть их тем
-  const idsLs = new Set(ls.map(l => l.id));
-  const gens = [...gsrc].flatMap(id => SP.GEN[id] || []).filter(g => g.at.filter(a => idsLs.has(a)).length * 2 >= g.at.length);
+  // Give every topic its own turn, including in the final test. An item without
+  // its source diagram, table or sentence would not be a valid stand-alone task.
+  const gens = SP.generatorsFor(s, ls);
   const srcs = ls.map(l => {
-    const mine = gens.filter(g => g.at.includes(l.id));
-    const tasks = shuffle(l.tasks || []);
+    const mine=SP.generatorsFor(s,[l]);
+    const tasks=l.school250 ? [] : shuffle((l.tasks||[]).filter(t=>!t.svg && !t.dataTable));
+    const numbers=tasks.filter(t=>renumber(t,l));
     return {
       l,
-      fresh: [...mine.map(g => () => Object.assign(g.make() || {}, { _kind: "g" + gens.indexOf(g), _max: 1 })), ...tasks.map(t => () => renumber(t))],   // новые числа
-      mat: (SP.trainerFromLesson ? SP.trainerFromLesson(l, ls) : []).map((f, fi) => () => Object.assign(f() || {}, { _kind: "m" + l.id + fi, _max: 1 })),   // из материала урока
-      form: tasks.filter(t => !renumber(t)).flatMap(t => reform(t, sec)),             // в другой форме (числовые — только с новыми числами)
+      fresh: [...mine.map(g => () => Object.assign(g.make() || {}, { _kind: "g" + gens.indexOf(g), _max: 1 })), ...numbers.map(t => () => renumber(t,l))],
+      mat: SP.trainerFromLesson(l).map((f,fi) => () => Object.assign(f() || {}, { _kind: "m:" + l.id + ":" + (f.family ?? fi), _max: 1 })),
+      form: tasks.filter(t=>!numbers.includes(t)).flatMap((t,i) => reform(t).map(f=>
+        () => Object.assign(f() || {}, {_kind:"f:"+l.id+":"+i, _max:1}))),
+      extra: (l.reviewVariants || []).map((f,i)=>()=>Object.assign(f(),{_kind:"v:"+l.id+":"+i,_max:1}))
     };
   });
-  const mx = mixes(sec);
-  const tryOne = (fs, topic) => {
-    for (const f of shuffle(fs)) { let t = null; try { t = f(); } catch (e) { t = null; } if (add(t, topic)) return true; }
+  const tryOne = (fs,topic) => {
+    for (const f of shuffle(fs)) {
+      try { if (add(f(),topic)) return true; }
+      catch (e) { console.warn("control",s.id,topic,e); }
+    }
     return false;
   };
   const order = ls.map((_, i) => (i + (shift || 0)) % ls.length);
-  let round = 0, guard = 0;
-  while (out.length < n && guard++ < 12) {
-    let added = 0;
+  for (let round=0; round<12 && out.length<n; round++) {
+    let added=0;
     for (const i of order) {
-      if (out.length >= n) break;
-      const x = srcs[i], topic = x.l.title;
-      // чередуем источники: на чётных кругах — новые числа, затем материал, затем другая форма
-      const seq = round % 2 === 0 ? [x.fresh, x.mat, x.form] : [x.mat, x.form, x.fresh];
-      if (seq.some(fs => fs.length && tryOne(fs, topic))) added++;
-      if (mx.length && out.length < n && out.length % 6 === 5) tryOne(mx, "весь раздел");
+      if (out.length>=n) break;
+      const x=srcs[i], topic=x.l.title;
+      const seq = round%2===0 ? [x.fresh,x.mat,x.form,x.extra] : [x.mat,x.form,x.extra,x.fresh];
+      for (let attempt=0; attempt<(round===0?4:1); attempt++) {
+        if (seq.some(fs=>fs.length && tryOne(fs,topic))) { added++; break; }
+      }
     }
-    round++;
-    if (!added && guard > 3) break;
+    if (!added && round>=3) break;
   }
-  // запас: темы, где ничего нового не собралось, — сочетания раздела
-  let tries = 0;
-  while (out.length < n && mx.length && tries++ < 10) tryOne(mx, "весь раздел");
-  // по порядку тем раздела; сочетания «весь раздел» — в конце
   const at = t => { const i = ls.findIndex(l => t.topic === l.title); return i < 0 ? ls.length : i; };
   return out.map((t, i) => [t, at(t), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]).slice(0, n);
 };

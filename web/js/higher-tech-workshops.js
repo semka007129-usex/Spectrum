@@ -98,7 +98,7 @@
         select(initial);
         return () => index;
       }
-      const frame = create({ intro, output, rect, dot, path, segment, label, range, button, options });
+      const frame = create({ intro, output, draw, rect, dot, path, segment, label, range, button, options });
       function render() {
         figure.replaceChildren();
         frame();
@@ -371,6 +371,82 @@
     };
   });
 
+  register("35.18", "Lru", ({ intro, button, rect, label, output }) => {
+    intro(tr("Что останется в кэше?", "What stays in the cache?"),
+      tr("В кэше два места. Прочти блоки A, B, A, затем C. Какой блок вытеснит C? Проверь, что изменится, если не повторять A.",
+        "There are two slots. Read A, B, A, then C. Which block does C evict? Try again without the second A."));
+    const entries = [], log = [];
+    let hits = 0, misses = 0, evicted = "";
+    for (const item of ["A", "B", "C"]) button(tr("Читать ", "Read ") + item, () => {
+      const i = entries.indexOf(item);
+      evicted = "";
+      if (i !== -1) {
+        hits++;
+        entries.splice(i, 1);
+      } else {
+        misses++;
+        if (entries.length === 2) evicted = entries.shift();
+      }
+      entries.push(item);
+      log.push({ item, hit: i !== -1 });
+      if (log.length > 8) log.shift();
+    });
+    button(tr("Сначала", "Reset"), () => {
+      log.length = entries.length = hits = misses = 0;
+      evicted = "";
+    });
+    return () => {
+      label(215, 16, tr("Последние обращения", "Recent reads"), ink, 14);
+      log.forEach(({item, hit}, i) => {
+        const x = 215 + 50 * (i - (log.length - 1) / 2);
+        rect(x - 22, 24, 44, 30, hit ? mint : amber);
+        label(x, 45, item + (hit ? " ✓" : " ×"), hit ? teal : gold, 15);
+      });
+      const positions = entries.length === 1 ? ["", entries[0]] : entries;
+      [tr("Читали раньше", "Read earlier"), tr("Читали последним", "Most recent")].forEach((caption, i) => {
+        const x = 129 + 172 * i;
+        label(x, 83, caption, ink, 15);
+        rect(x - 72, 94, 144, 52, positions[i] ? pale : "white", 8, line);
+        label(x, 128, positions[i] || "—", blue, 24);
+      });
+      const last = log[log.length - 1];
+      const decision = !last ? tr("Кэш пуст", "Cache empty") : last.item +
+        (last.hit ? tr(" · попадание ✓", " · hit ✓") : tr(" · промах ×", " · miss ×"));
+      output(decision + (evicted ? tr(" · вытеснен ", " · evicted ") + evicted : "") +
+        tr(" · попаданий ", " · hits ") + hits + tr(" · промахов ", " · misses ") + misses,
+        tr("Слева внизу блок, который LRU вытеснит при следующем промахе в полном кэше. Справа тот, к которому обратились последним.",
+          "Once both slots are full, LRU evicts the block on the left on the next miss. The most recently read block is on the right.") +
+        tr(" Содержимое кэша · ", " Now cached · ") + (entries.join(", ") || "—") + ".");
+    };
+  });
+
+  register("36.12", "Flex", ({ intro, range, label, rect, segment, output }) => {
+    intro(tr("Кому достанется свободное место?", "Who gets the free space?"),
+      tr("Четыре элемента с нулевой базой делят 360 px без промежутков и ограничений. Меняй flex-grow сразу у всех элементов. При каком наименьшем значении они заполнят всю строку?",
+        "Four items with zero basis share 360 px with no gaps or size constraints. Find the smallest equal flex-grow value that uses all the space."));
+    const grow = range("flex-grow", 0, 1, 0.125, 0.125);
+    return () => {
+      const total = 4 * grow(), size = 360 * Math.min(total, 1) / 4;
+      label(215, 25, tr("Ширина контейнера 360 px", "Container width 360 px"), ink, 16);
+      rect(35, 44, 360, 55, amber, 0);
+      if (size) for (let i = 0; i < 4; i++) {
+        const x = 35 + size * i;
+        rect(x, 44, size, 55, i % 2 ? teal : blue, 0);
+        label(x + size / 2, 77, size, "white", 15);
+      }
+      segment(35, 110, 395, 110, ink, 1.5);
+      for (let i = 0; i <= 4; i++) segment(35 + 90 * i, 106, 35 + 90 * i, 115, ink, 1.5);
+      label(215, 139, tr("Сумма коэффициентов ", "Sum of grow factors ") + fmt(total, 3), ink, 16);
+      output(tr("Каждому ", "Each item ") + size + tr(" px · осталось ", " px · unused ") + (360 - 4 * size) + " px",
+        total === 1 ? tr("Верно. Четыре раза по 0,25 дают единицу. Все 360 пикселей распределены.",
+          "Correct. Four times 0.25 is one. All 360 pixels are allocated.") :
+        total < 1 ? tr("Сумма меньше единицы. Каждый элемент получает свою долю от 360 px. Светлый участок остаётся пустым.",
+          "The sum is below one. Each item takes its fraction of 360 px. The light area stays empty.") :
+          tr("Место уже разделено поровну. Уменьшай коэффициент до границы, после которой появится остаток.",
+            "All the space is shared equally. Lower the factor to the point just before unused space appears."));
+    };
+  });
+
   register("37.13", "Frontier", ({ intro, range, label, segment, dot, output }) => {
     intro(tr("Следующая вершина A*", "Next A* node"),
       tr("У A оценка остатка 4, у B она равна 2. Подбери цены пути до вершин, при которых оценки f совпадут.",
@@ -446,10 +522,45 @@
     };
   });
 
+  register("39.13", "Bilinear", ({ intro, range, label, rect, dot, segment, output }) => {
+    intro(tr("Четыре отсчёта одного канала", "Four samples of one channel"),
+      tr("Значения в углах заданы по шкале от 0 до 100. Найди значение на четверти ширины слева и на трёх четвертях высоты сверху. Сравни с центром.",
+        "Corner values use a scale of 0 to 100. Find the value a quarter of the way from the left and three quarters of the way down. Compare it with the centre."));
+    const x = range(tr("От левого края", "From left"), 0, 100, 50, 5, "%");
+    const y = range(tr("От верхнего края", "From top"), 0, 100, 50, 5, "%");
+    const shade = c => "hsl(0 0% " + c + "%)";
+    return () => {
+      const u = x() / 100, v = y() / 100;
+      const top = 100 * u, bottom = 80 * (1 - u) + 20 * u;
+      const value = top * (1 - v) + bottom * v;
+      const px = 55 + 172 * u, py = 24 + 110 * v;
+      rect(55, 24, 172, 110, pale, 0, line);
+      segment(55, 24, 227, 24, blue, 3);
+      segment(55, 134, 227, 134, blue, 3);
+      segment(px, 24, px, 134, teal, 3);
+      for (const [cy, left, right, c] of [[24, 0, 100, top], [134, 80, 20, bottom]]) {
+        label(39, cy + 6, left, ink, 16, "end");
+        label(241, cy + 6, right, ink, 16, "start");
+        dot(px, cy, 7, shade(c), blue);
+      }
+      segment(px, py, 305, py, gold, 1.5, "4 4");
+      dot(px, py, 8, shade(value), gold);
+      label(362, 30, fmt(top), blue, 17);
+      label(362, 140, fmt(bottom), blue, 17);
+      rect(310, 48, 104, 62, shade(value), 7, gold);
+      label(362, 86, fmt(value), value > 46 ? "#000" : "#fff", 20);
+      output(tr("Верх ", "Top ") + fmt(top) + tr(" · низ ", " · bottom ") + fmt(bottom) +
+        tr(" · результат ", " · result ") + fmt(value),
+        (x() === 25 && y() === 75 ? tr("Верно. ", "Correct. ") : "") +
+        fmt(top) + " × " + fmt(1 - v) + " + " + fmt(bottom) + " × " + fmt(v) + " = " + fmt(value) +
+        tr(". Образец справа показывает уровень серого.", ". The swatch on the right shows the grey level."));
+    };
+  });
+
   register("40.23", "Cases", ({ intro, range, button, rect, label, segment, dot, output }) => {
     intro(tr("Набор проверок для формы", "Test a form"),
-      tr("Форма принимает целые числа от 1 до 10. Собери по одному тесту на каждую из трёх областей.",
-        "A form accepts integers from 1 through 10. Add one test for each of the three regions."));
+      tr("Форма принимает целые числа от 1 до 10, а при выходе за разные границы выдаёт разные сообщения. Подбери по одному тесту на каждую реакцию.",
+        "A form accepts integers from 1 through 10. It shows different messages for values below and above this range. Add one test for each response."));
     const input = range(tr("Тестовое значение", "Test value"), -4, 15, 5);
     const cases = new Set(), group = x => x < 1 ? 0 : x <= 10 ? 1 : 2;
     button(tr("Добавить тест", "Add test"), () => cases.add(input()));
@@ -467,7 +578,7 @@
       for (const n of cases) dot(x(n), 115, 6, blue);
       label(x(input()), 142, "↑", gold, 22);
       output(tr("Покрытие ", "Coverage ") + covered.size + " / 3  ·  " + input() + " → " +
-        (group(input()) === 1 ? tr("Принять", "Accept") : tr("Отклонить", "Reject")),
+        (group(input()) === 1 ? tr("Принять", "Accept") : group(input()) === 0 ? tr("Слишком мало", "Too low") : tr("Слишком много", "Too high")),
         covered.size === 3 ? tr("Все классы покрыты. Теперь проверь отдельно границы 0, 1, 10 и 11.", "All classes covered. Test the boundaries 0, 1, 10 and 11 separately.") :
           tr("Два значения из одного класса дают одинаковое ожидаемое поведение.", "Two values from one class have the same expected behavior."));
     };
@@ -475,8 +586,8 @@
 
   register("41.17", "Robot", ({ intro, range, label, segment, dot, output }) => {
     intro(tr("Два звена манипулятора", "Two-link robot arm"),
-      tr("Звенья длиной 6 и 4 см. Поставь конец в точку (6, 4). Второй угол задаётся относительно первого звена.",
-        "The links are 6 and 4 cm long. Reach (6, 4). The second angle is relative to the first link."));
+      tr("Длины звеньев 6 и 4 см. Задай оба угла равными нулю и предскажи координаты конца. Затем найди углы для точки (6, 4) см. Угол α отсчитывается от оси x, β — от первого звена.",
+        "The links are 6 and 4 cm long. Set both angles to zero and predict the tip coordinates. Then find angles that reach (6, 4) cm. Measure α from the x-axis and β from the first link."));
     const a = range(tr("Плечо α", "Shoulder α"), -25, 70, 25, 5, "°");
     const b = range(tr("Локоть β", "Elbow β"), -90, 110, 30, 5, "°");
     return () => {
@@ -507,10 +618,41 @@
     };
   });
 
+  register("42.31", "Washer", ({ intro, range, label, rect, dot, segment, output }) => {
+    intro(tr("Шайба в двух проекциях", "Two views of a washer"),
+      tr("Наружный диаметр 36 мм. Установи толщину 8 мм и отверстие диаметром 18 мм. Что изменится на каждом виде, если теперь увеличить только толщину?",
+        "The outside diameter is 36 mm. Set the thickness to 8 mm and the hole diameter to 18 mm. What changes in each view if you then increase only the thickness?"));
+    const bore = range(tr("Диаметр отверстия", "Hole diameter"), 6, 24, 12, 2, mm());
+    const height = range(tr("Толщина", "Thickness"), 4, 16, 10, 2, mm());
+    return () => {
+      const r = 1.5 * bore(), h = 1.5 * height();
+      label(104, 19, tr("Вдоль оси", "Along the axis"));
+      label(314, 19, tr("Поперёк оси", "Across the axis"));
+      dot(104, 88, 54, pale, ink);
+      dot(104, 88, r, "white", ink);
+      const axis = (x1, y1, x2, y2) => segment(x1, y1, x2, y2, teal, 1, "14 4 2 4");
+      axis(41, 88, 167, 88);
+      axis(104, 25, 104, 151);
+      rect(260, 88 - h, 108, 2 * h, pale, 0, ink);
+      axis(314, 81 - h, 314, 95 + h);
+      for (const x of [314 - r, 314 + r]) {
+        segment(x, 88 - h, x, 88 + h, ink, 1, "5 3");
+      }
+      label(314, 44, "Ø" + bore() + mm(), blue);
+      segment(378, 88 - h, 378, 88 + h, teal, 2);
+      for (const y of [88 - h, 88 + h]) segment(373, y, 383, y, teal);
+      label(314, 142, height() + mm(), teal);
+      output("Ø" + bore() + mm() + tr("  ·  толщина ", "  ·  thickness ") + height() + mm(),
+        (bore() === 18 && height() === 8 ? tr("Верно. ", "Correct. ") : "") +
+        tr("Диаметр отверстия задаёт размер внутренней окружности на первом виде и расстояние между штриховыми линиями на втором. Толщина задаёт высоту прямоугольника.",
+          "Changing the bore diameter changes the inner circle in the axial view and the spacing between the dashed lines in the side view. The height of the rectangle shows the thickness."));
+    };
+  });
+
   register("42.26", "Chain", ({ intro, range, segment, rect, label, output }) => {
-    intro(tr("Размерная цепь на чертеже", "Dimension chain"),
-      tr("Размести два участка на детали длиной 100 мм так, чтобы остаток C был равен 18 мм.",
-        "Fit two spans on a 100 mm part so that the remaining span C is 18 mm."));
+    intro(tr("Схема размерной цепи", "Dimension chain diagram"),
+      tr("Длина детали 100 мм. Подбери A и B так, чтобы остаток C был равен 18 мм. Звёздочкой отмечен справочный размер, полученный расчётом.",
+        "Choose A and B on a 100 mm part so the remaining span C is 18 mm. An asterisk marks the calculated reference dimension."));
     const a = range("A", 15, 50, 28, 1, mm()), b = range("B", 15, 45, 37, 1, mm());
     return () => {
       const c = 100 - a() - b();
@@ -520,7 +662,7 @@
         rect(s, 54, t - s, 51, [pale, mint, amber][i], 0, ink);
         label(mid, 85, "ABC"[i], ink, 15);
         segment(s, 36, t, 36, ink, 1.4);
-        label(mid, 28, value, i === 2 ? gold : ink, 14);
+        label(mid, 28, i === 2 ? value + "*" : value, i === 2 ? gold : ink, 14);
       });
       bounds.forEach((v, i) => {
         segment(v, 31, v, 51, ink, 1);
@@ -589,6 +731,40 @@
     };
   });
 
+  register("45.12", "Grain", ({ intro, range, options, draw, label, segment, rect, dot, output }) => {
+    intro(tr("Измерение зерна на микрофотографии", "Measuring a grain on a micrograph"),
+      tr("Справа увеличен выделенный участок сплава ВТ22. Оцени длину синего отрезка по линейке 30 мкм и выставь её ползунком. Сравни три отрезка внутри одного зерна.",
+        "The detail on the right enlarges the marked region of a VT22 alloy. Use the 30 μm scale to estimate the blue length, then set the slider. Compare three intercepts across one grain."));
+    const microns = units("мкм", "μm");
+    const guess = range(tr("Оценка длины", "Length estimate"), 5, 95, 30, 1, microns);
+    const choice = options([tr("Верхний", "Upper"), tr("Средний", "Middle"), tr("Нижний", "Lower")]);
+    // Image coordinates in the 960 × 718 copy. The original 30 μm scale bar spans about 111 px.
+    const chords = [[200, 560, 851], [260, 567, 783], [300, 611, 688]];
+    return () => {
+      const [y, a, b] = chords[choice()], scale = 30 / 111, answer = (b - a) * scale;
+      const shot = { href: "img/photo/grainVT.jpg", preserveAspectRatio: "none" };
+      draw("image", { ...shot, x: 4, y: 4, width: 192, height: 143.6 });
+      rect(104, 18, 80, 56, "none", 0, "#ffe076");
+      const inset = draw("svg", { x: 214, y: 4, width: 210, height: 147, viewBox: "500 70 400 280", overflow: "hidden" });
+      inset.append(svgEl("image", { ...shot, x: 0, y: 0, width: 960, height: 718 }));
+      const X = p => 214 + (p - 500) * 0.525, Y = 4 + (y - 70) * 0.525;
+      segment(X(a), Y, X(b), Y, "white", 5);
+      segment(X(a), Y, X(b), Y, blue, 3);
+      for (const x of [a,b]) dot(X(x), Y, 3.5, blue, "white");
+      rect(220, 9, 144, 23, "white", 4);
+      segment(228, 21, 228 + 111 * 0.525, 21, ink, 4);
+      label(325, 25, "30" + microns, ink, 13);
+      const near = Math.abs(guess() - answer) <= 2;
+      output(near ? tr("Верно в пределах 2 мкм. ", "Within 2 μm. ") +
+        (b - a) + " × 30 / 111 ≈ " + Math.round(answer) + microns :
+        tr("Длина в пикселях исходного снимка ≈ ", "Length in source pixels ≈ ") + (b - a) +
+        tr(". Масштабная линейка занимает 111 пикселей.", ". The scale bar spans 111 pixels."),
+        tr("Длина зависит от положения линии. Одного отрезка мало для оценки среднего размера зёрен. Снимок и его фрагмент",
+          "Intercept length varies with line position. A single intercept cannot give a reliable average grain size. Photo and detail") +
+          " · Edward Pleshakov, CrystalGrain.jpg · Wikimedia Commons · CC BY 3.0");
+    };
+  });
+
   register("45.15", "Vacancy", ({ intro, button, dot, label, segment, output }) => {
     intro(tr("Вакансия в решётке", "A vacancy in a lattice"),
       tr("Перемести пустой узел из центра к кольцу за четыре шага. Соседний атом переходит на свободное место.",
@@ -617,6 +793,35 @@
         (x === 6 && y === 1 ? tr("Цель достигнута. ", "Target reached. ") : "") +
         tr("Стрелка задаёт движение вакансии. Оранжевый атом движется навстречу. Схема показывает возможные переходы.",
           "Arrows move the vacancy. The orange atom moves the opposite way. This model shows possible jumps."));
+    };
+  });
+
+  register("46.31", "Circuit", ({ intro, range, options, label, segment, path, dot, output }) => {
+    intro(tr("Когда загорится лампа?", "When will the lamp light?"),
+      tr("Найди разрыв на схеме. Замкни ключ. В этой модели через лампу пойдёт постоянный ток 2 А. За какое время через неё пройдёт заряд 6 Кл?",
+        "Find the gap in the circuit. Close the switch. In this model, a steady current of 2 A will flow through the lamp. How long will it take for 6 C of charge to pass through?"));
+    const t = range(tr("Время", "Time"), 1, 5, 1, 1, units("с", "s"));
+    const closed = options([tr("Ключ разомкнут", "Open switch"), tr("Ключ замкнут", "Closed switch")]);
+    return () => {
+      const current = 2 * closed(), charge = current * t(), wire = closed() ? teal : ink;
+      path("M83 69V39H186M246 39H342V60M342 104V132H83V89", wire, 3);
+      segment(60, 69, 106, 69, ink, 3);
+      segment(70, 89, 96, 89, ink, 6);
+      label(43, 73, "+", gold, 20); label(43, 96, "−", ink, 20);
+      label(128, 84, "6" + units("В", "V"));
+      dot(186, 39, 4, wire); dot(246, 39, 4, wire);
+      segment(186, 39, closed() ? 246 : 239, closed() ? 39 : 13, wire, 3);
+      label(214, 64, closed() ? "0" + units("В", "V") : "6" + units("В", "V"), wire);
+      dot(342, 82, 22, closed() ? "#ffe97d" : "white", ink);
+      path("M327 67L357 97M327 97L357 67", ink, 2.5);
+      if (closed()) path("M274 32L285 39L274 46M176 125L165 132L176 139", teal, 3);
+      label(214, 105, "I = " + current + units("А", "A"), wire, 18);
+      output("Q = " + current + units("А", "A") + " × " + t() + units("с", "s") + " = " + charge + units("Кл", "C"),
+        closed() ? (charge === 6 ? tr("Верно. ", "Correct. ") : "") +
+          tr("Стрелки показывают условное направление тока во внешней цепи от плюса к минусу. Между контактами идеального замкнутого ключа напряжение равно нулю.",
+            "Arrows show conventional current in the external circuit from positive to negative. The voltage across an ideal closed switch is zero.") :
+          tr("Ветвь разомкнута, лампа не горит. Между контактами ключа есть напряжение источника, хотя тока нет.",
+            "The path is open and the lamp is off. The source voltage appears across the switch even though no current flows."));
     };
   });
 
@@ -665,8 +870,68 @@
       label(225, 141, tr("Интервал 1 с", "1 s interval"), ink, 14);
       output("T" + evaluated(1000 / rate()) + units("мс", "ms") + "   ·   t₁" + evaluated(1000 * d / rate()) +
         units("мс", "ms") + "   ·   " + tr("Среднее", "Mean") + evaluated(5 * d) + units("В", "V"),
-        tr("Пунктир показывает среднее 5D, где D — доля периода на высоком уровне. При фиксированном D частота его не меняет.",
-          "The dashed mean equals 5D, where D is the fraction of time high. Changing frequency at fixed D leaves it unchanged."));
+        d === 0.4 ? tr("Верно. 5 В × 0,4 = 2 В. Измени частоту при прежнем заполнении. Среднее за период не изменится.",
+          "Correct. 5 V × 0.4 = 2 V. Change the frequency while keeping the duty cycle fixed. The mean over a period stays the same.") :
+          tr("Пунктир показывает среднее. Умножь 5 В на долю периода, в течение которой сигнал равен 5 В. " +
+            (d < 0.4 ? "Увеличь заполнение." : "Уменьши заполнение."),
+            "The dashed line shows the mean. Multiply 5 V by the fraction of a period spent at 5 V. " +
+            (d < 0.4 ? "Increase the duty cycle." : "Decrease the duty cycle.")));
+    };
+  });
+
+  register("48.31", "Nodes", ({ intro, button, rect, segment, path, label, dot, output }) => {
+    intro(tr("Сравни две схемы", "Compare two schematics"),
+      tr("Слева оба резистора соединяют узлы A и B. Сравни их выводы с правой схемой. Совпадают ли соединения?",
+        "On the left both resistors connect nodes A and B. Trace their terminals in the right diagram. Are the connections the same?"));
+    let parallel = true, answer = null;
+    button(tr("Да", "Yes"), () => { answer = true; });
+    button(tr("Нет", "No"), () => { answer = false; });
+    button(tr("Сменить правую схему", "Change right diagram"), () => { parallel = !parallel; answer = null; });
+    return () => {
+      const pin = (x, y, name, color, dy) => {
+        dot(x, y, 4, color);
+        label(x, y + dy, name, color, 16);
+      };
+      const resistor = (x, y, name) => {
+        rect(x - 25, y - 11, 50, 22, "white", 1, ink, 2);
+        label(x, y + 5, name, ink, 15);
+      };
+      segment(215, 8, 215, 150, line, 1.5, "4 5");
+      path("M58 57V34H156V57", blue, 3);
+      path("M58 99V122H156V99", teal, 3);
+      pin(107, 34, "A", blue, -12);
+      pin(107, 122, "B", teal, 22);
+      [58, 156].forEach((x, i) => {
+        rect(x - 11, 57, 22, 42, "white", 1, ink, 2);
+        label(x + (i ? 29 : -29), 83, i ? "R₂" : "R₁", ink, 15);
+      });
+      if (parallel) {
+        path("M298 42H249V114H298", blue, 3);
+        path("M348 42H397V114H348", teal, 3);
+        dot(249, 78, 4, blue); label(232, 83, "A", blue, 16);
+        dot(397, 78, 4, teal); label(414, 83, "B", teal, 16);
+        resistor(323, 42, "R₂");
+        resistor(323, 114, "R₁");
+      } else {
+        segment(237, 78, 257, 78, blue, 3);
+        segment(307, 78, 339, 78, violet, 3);
+        segment(389, 78, 409, 78, teal, 3);
+        pin(237, 78, "A", blue, -12);
+        pin(323, 78, "C", violet, -12);
+        pin(409, 78, "B", teal, -12);
+        resistor(282, 78, "R₁");
+        resistor(364, 78, "R₂");
+      }
+      const net = tr("Справа", "Right diagram") + "   " +
+        (parallel ? "R₁ (A, B)   ·   R₂ (A, B)" : "R₁ (A, C)   ·   R₂ (C, B)");
+      const verdict = answer === null ? "" : answer === parallel ? tr("Верно. ", "Correct. ") : tr("Проверь ещё раз. ", "Check again. ");
+      output(verdict + net, answer === null ?
+        tr("Цветная линия без разрыва обозначает один узел. Прямоугольник разделяет узлы.",
+          "An unbroken colored wire represents a single node. A resistor, shown as a rectangle, separates nodes.") :
+        parallel ? tr("В обоих рисунках каждый резистор соединяет A и B. Это параллельное соединение. Поворот и перестановка ветвей его не меняют.",
+          "Each resistor connects A and B in both drawings. The branches are parallel even after rotation and rearrangement.") :
+        tr("Справа резисторы соединены последовательно. Между ними появился узел C без ответвлений. Слева такого узла нет.",
+          "On the right the resistors are in series. They share a new node C with no other branch. The left circuit has no such node."));
     };
   });
 
@@ -697,17 +962,26 @@
         label(368, y + 6, (i ? "C" : "S") + " = " + v, color, 18);
       });
       output(a + " + " + b + " = " + c + s + "₂   ·   2C + S = " + (2 * c + s),
-        tr("XOR даёт младший бит S. AND даёт перенос C в следующий разряд.", "XOR gives the low bit S. AND gives carry C into the next position."));
+        c ? tr("Верно. При A = B = 1 единица переносится в следующий разряд, а в младшем остаётся ноль.",
+          "Correct. With A = B = 1 the carry goes to the next position and the low bit is zero.") :
+          tr("XOR даёт бит суммы S. Осмотри входы элемента AND. Когда оба будут равны единице, появится перенос C.",
+            "XOR gives the sum bit S. Check the AND inputs. Carry C appears when both inputs are one."));
     };
   });
 
-  register("49.27", "Spring", ({ intro, range, label, segment, path, rect, output }) => {
+  register("49.27", "Spring", ({ intro, range, button, label, segment, path, rect, output }) => {
     intro(tr("Пружина под нагрузкой", "Spring under load"),
-      tr("Жёсткость k задана в Н/мм. Получи сжатие 6 мм двумя разными комбинациями силы и жёсткости.",
-        "Stiffness k is in N/mm. Produce 6 mm of compression with two different force and stiffness combinations."));
+      tr("Жёсткость k задана в Н/мм. Подбери и запиши две разные пары F и k, при которых пружина сожмётся на 6 мм.",
+        "Stiffness k is in N/mm. Find and record two different pairs of F and k that give 6 mm of compression."));
     const force = range("F", 0, 60, 36, 1, units("Н", "N")), k = range("k", 3, 12, 4, 1, units("Н/мм", "N/mm"));
+    const pairs = [];
+    const record = button(tr("Записать пару", "Record pair"), () => { pairs.push([force(), k()]); });
+    const clear = button(tr("Очистить записи", "Clear records"), () => { pairs.length = 0; });
     return () => {
       const dx = force() / k(), end = 353 - dx * 7;
+      const duplicate = pairs.some(([f, stiffness]) => f === force() && stiffness === k());
+      record.disabled = dx !== 6 || duplicate || pairs.length === 2;
+      clear.disabled = !pairs.length;
       rect(49, 26, 13, 105, ink, 2);
       list(7, i => segment(49, 30 + 15 * i, 37, 39 + i * 15, ink, 1.5));
       let d = "M62 78H77";
@@ -717,21 +991,27 @@
       segment(353, 26, 353, 142, gold, 1.5, "4 5");
       if (force() > 0) {
         const x = end + 16;
-        segment(x, 78, x + 17 + force() * 1.5, 78, gold, 3);
+        segment(x, 78, x + 17 + force() * 1.15, 78, gold, 3);
         path("M" + (x + 9) + " 71l-9 7 9 7", gold, 3);
       }
       segment(end, 134, 353, 134, teal, 2.5);
       label(203, 29, "F = " + force() + units("Н", "N"), gold, 17);
       label(143, 140, "Δx = " + fmt(dx) + mm(), teal, 16);
+      const hint = pairs.length === 2 ? tr("Верно. Обе пары дают сжатие 6 мм. ", "Correct. Both pairs give 6 mm compression. ") :
+        duplicate ? tr("Эта пара уже записана. Измени жёсткость и подбери другую силу. ", "Already recorded. Change the stiffness and find another force. ") :
+        dx === 6 ? tr("Получено 6 мм. Запиши пару. ", "6 mm reached. Record this pair. ") :
+        k() > 10 ? tr("Для такой жёсткости даже 60 Н мало. Уменьши k. ", "Even 60 N is too little for this stiffness. Reduce k. ") :
+        tr("При выбранной жёсткости нужна сила F = k × 6 мм. ", "At this stiffness the required force is F = k × 6 mm. ");
+      const results = pairs.map(([f, stiffness]) => "(" + f + units("Н", "N") + ", " + stiffness + units("Н/мм", "N/mm") + ")");
       output("Δx = F / k = " + force() + " / " + k() + evaluated(dx) + mm(),
-        (dx === 6 ? tr("Получено 6 мм. ", "6 mm reached. ") : "") +
-        tr("Пунктир отмечает свободное положение. Модель линейная, без начального натяга и смыкания витков.",
+        hint + (results.length ? tr("Записано ", "Recorded ") + results.join("   ·   ") + ". " : "") +
+        tr("Пунктир отмечает свободное положение. Модель линейная, без преднагрузки и смыкания витков.",
           "Dashes mark the unloaded position. This linear model ignores preload and coil contact."));
     };
   });
 
   register("50.14", "Float", ({ intro, range, rect, label, segment, output }) => {
-    intro(tr("Как глубоко погружён брусок", "How deep does a block float"),
+    intro(tr("Как глубоко погружён брусок?", "How much of the block is submerged?"),
       tr("Однородный брусок свободно плавает. Подбери плотности так, чтобы над поверхностью осталась четверть объёма.",
         "A uniform block floats freely. Find densities that leave a quarter of its volume above the surface."));
     const density = units("кг/м³", "kg/m³");
@@ -756,6 +1036,48 @@
     };
   });
 
+  register("50.28", "Pump", ({ intro, range, options, label, segment, path, dot, output }) => {
+    intro(tr("Где пересекутся кривые?", "Where do the curves meet?"),
+      tr("Подбери расход Q, при котором насос даёт ровно нужный сети напор. Затем увеличь высоту подъёма и найди новую рабочую точку.",
+        "Find the flow Q where pump head matches system demand. Then increase the lift and find the new operating point."));
+    const flow = range(tr("Расход Q", "Flow Q"), 0, 6, 2, 0.5, units("л/с", "L/s"));
+    const m = units("м", "m");
+    const heads = [1.25, 6, 10.25];
+    const level = options(heads.map(h => tr("Подъём ", "Lift ") + fmt(h) + m), 1);
+    const X = q => 50 + 41 * q, Y = h => 129 - 5 * h;
+    return () => {
+      const q = flow(), base = heads[level()];
+      const pump = x => 20 - 2 * x, system = x => base + 0.5 * x + 0.25 * x * x;
+      const hp = pump(q), hs = system(q), difference = hp - hs;
+      [0, 5, 10, 15, 20].forEach(h => {
+        segment(X(0), Y(h), X(6), Y(h), h ? pale : ink, 1.4);
+        label(39, Y(h) + 4, h, ink, 12, "end");
+      });
+      segment(X(0), Y(0), X(0), Y(23), ink, 1.4);
+      label(27, 15, "H," + m, ink, 13);
+      for (let i = 0; i <= 6; i++) label(X(i), 146, i, ink, 13);
+      label(359, 146, "Q," + units("л/с", "L/s"), ink, 13);
+      segment(X(0), Y(pump(0)), X(6), Y(pump(6)), blue, 3);
+      // The exact quadratic passes through both end points. Its initial slope is 0.5.
+      path("M50 " + Y(base) + "Q173 " + Y(base + 1.5) + " 296 " + Y(system(6)), teal, 3, "none", "7 4");
+      segment(X(q), 11, X(q), Y(0), gold, 1.5, "4 3");
+      dot(X(q), Y(hp), 5, blue);
+      dot(X(q), Y(hs), difference ? 4 : 7, difference ? "white" : "none", teal, 2.5);
+      segment(310, 28, 334, 28, blue, 3);
+      segment(310, 83, 334, 83, teal, 3, "6 4");
+      label(342, 33, tr("Насос", "Pump"), blue, 15, "start");
+      label(342, 88, tr("Сеть", "System"), teal, 15, "start");
+      label(360, 57, fmt(hp, 4) + m, blue, 17);
+      label(360, 112, fmt(hs, 4) + m, teal, 17);
+      const hint = !difference ? tr("Рабочая точка найдена. ", "Operating point found. ") :
+        difference > 0 ? tr("Напор насоса больше требуемого. Увеличь расход. ", "Pump head exceeds demand. Increase flow. ") :
+          tr("Напора насоса не хватает. Уменьши расход. ", "Pump head is too low. Decrease flow. ");
+      output(tr("Разность напоров", "Head difference") + "   " + fmt(hp, 4) + " − " + fmt(hs, 4) + " = " + fmt(difference, 4) + m,
+        hint + tr("Здесь Q в л/с, напор в метрах. Насос даёт 20 − 2Q. Сеть требует ", "Here Q is in L/s and head in meters. The pump supplies 20 − 2Q. The system needs ") +
+        fmt(base) + " + Q/2 + Q²/4.");
+    };
+  });
+
   register("51.8", "Wing", ({ intro, range, segment, rect, label, output }) => {
     intro(tr("Крыло с постоянной площадью", "A wing of constant area"),
       tr("Вид сверху. Площадь прямоугольного крыла 8 м². Удвой начальный размах 4 м и сравни удлинение.",
@@ -775,8 +1097,78 @@
       label(x - 25, 86, "c", blue, 17);
       label(215, 146, "S = 8 " + tr("м²", "m²"), teal);
       output("c = S / b" + evaluated(chord) + units("м", "m") + "   ·   AR = b² / S" + evaluated(b * b / 8, 3),
-        tr("При удвоении размаха хорда c уменьшается вдвое. Удлинение вырастает в четыре раза при той же площади.",
-          "Doubling span halves chord c. Aspect ratio becomes four times as large for the same area."));
+        tr("При размахе 4 м хорда равна 2 м, удлинение равно 2. " + (b === 8 ? "Верно, теперь хорда вдвое меньше, а удлинение в четыре раза больше." : "Установи размах 8 м для сравнения."),
+          "At a 4 m span the chord is 2 m and the aspect ratio is 2. " + (b === 8 ? "Correct. The chord has halved and the aspect ratio has quadrupled." : "Set the span to 8 m to compare.")));
+    };
+  });
+
+  register("51.18", "Wake", ({ intro, options, path, segment, label, dot, output }) => {
+    intro(tr("За уступом", "Behind a step"),
+      tr("Внешний поток идёт вправо. Выбирай датчики от стенки к середине канала. Где воздух движется против основного потока?",
+        "The outer flow goes to the right. Try the sensors from the wall toward the center of the channel. Where does air move against the main flow?"));
+    const names = ["A", "B", "C", "D", "E"];
+    const sensor = options(names, 3);
+    const ys = [122, 113, 92, 54, 18], speeds = [-0.8, -0.4, 0.6, 3, 5];
+    return () => {
+      const i = sensor(), y = ys[i], u = speeds[i];
+      path("M8 70H117V134H422V151H8Z", ink, 1.5, line);
+      path("M117 70C214 70 261 88 311 111S355 134 396 134H117Z", "none", 0, amber);
+      // A schematic streamline pattern, not a velocity-field solver.
+      path("M117 70C214 70 261 88 311 111S355 134 396 134", gold, 1.8, "none", "5 4");
+      path("M10 19C169 13 266 16 418 34M10 49C237 48 294 54 418 88", blue, 2);
+      path("M66 12L74 17L66 22M66 44L74 49L66 54", blue, 2);
+      path("M213 86C260 86 305 125 231 125C126 125 128 86 213 86Z", gold, 2);
+      path("M157 90L166 93L162 102M258 117L253 124L262 128", gold, 2);
+      label(62, 103, tr("Уступ", "Step"), ink, 15);
+      label(62, 122, tr("Схема", "Sketch"), ink, 12);
+      segment(209, 9, 209, 134, ink, 1, "2 4");
+      ys.forEach((v, j) => dot(209, v, j === i ? 5 : 3, j === i ? ink : "white", ink));
+      const x = u < 0 ? 168 : 250, dir = Math.sign(u), color = u < 0 ? gold : teal;
+      segment(209 + dir * 6, y, x, y, color, 3.5);
+      path("M" + (x - dir * 7) + " " + (y - 5) + "L" + x + " " + y + "L" + (x - dir * 7) + " " + (y + 5), color, 3);
+      dot(x + dir * 16, y, 10, ink);
+      label(x + dir * 16, y + 4.5, names[i], "white", 13);
+      output(names[i] + "   ·   u = " + (u > 0 ? "+" : "−") + fmt(Math.abs(u)) + units("м/с", "m/s") +
+        (u < 0 ? tr("   ← влево", "   ← left") : tr("   → вправо", "   → right")),
+        (u < 0 ? tr("Здесь есть обратное течение. ", "There is reverse flow here. ") :
+          tr("Здесь горизонтальная скорость положительна. ", "Horizontal velocity is positive here. ")) +
+        tr("Стрелка показывает знак скорости, длина условна. Пунктир отделяет область рециркуляции. Данные учебные.",
+          "The arrow gives the direction only. The dashed curve bounds the recirculation region. These are illustrative readings."));
+    };
+  });
+
+  register("51.24", "Polar", ({ intro, range, label, segment, path, dot, output }) => {
+    intro(tr("Наклон луча и качество", "Slope and lift-to-drag ratio"),
+      tr("Подбери CL, при котором луч из начала координат имеет самый большой наклон. Чем круче луч, тем больше подъёмной силы приходится на единицу сопротивления.",
+        "Adjust CL to make the line from the origin as steep as possible. A steeper line means more lift per unit of drag."));
+    const slider = range("CL", 0, 1.2, 0.3, 0.05);
+    const X = d => 45 + 1800 * d, Y = l => 130 - 95 * l;
+    return () => {
+      const cl = slider(), cd = 0.02 + 0.08 * cl * cl;
+      [0, 0.5, 1].forEach(l => {
+        segment(X(0), Y(l), X(0.14), Y(l), l ? line : ink, 1.3);
+        label(34, Y(l) + 4, fmt(l), ink, 12, "end");
+      });
+      [0.02, 0.06, 0.1, 0.14].forEach(d => {
+        segment(X(d), Y(0), X(d), Y(1.2), pale, 1.3);
+        label(X(d), 148, fmt(d), ink, 12);
+      });
+      label(24, 17, "CL", ink, 14);
+      label(326, 135, "CD", ink, 14);
+      segment(X(0), Y(0), X(0), Y(1.26), ink, 1.4);
+      path("M81 130Q81 73 " + X(0.02 + 0.08 * 1.2 ** 2) + " " + Y(1.2), blue, 3);
+      const k = cl / cd, end = Math.min(0.14, 1.24 / Math.max(k, 1));
+      segment(X(0), Y(0), X(end), Y(end * k), gold, 2.5);
+      segment(X(cd), Y(cl), X(cd), Y(0), teal, 1.4, "3 4");
+      dot(X(cd), Y(cl), 5, "white", teal);
+      label(360, 32, tr("Поляра", "Polar"), blue);
+      label(360, 71, "CL / CD", gold);
+      label(360, 95, fmt(k, 3), gold, 19);
+      output("CD = " + fmt(0.02) + " + " + fmt(0.08) + " × " + fmt(cl) + "² = " + fmt(cd, 4) + "   ·   L/D" + evaluated(k, 3),
+        cl === 0.5 ? tr("Максимум найден. Луч касается поляры. Здесь постоянный и квадратичный члены равны.",
+          "Maximum found. The line touches the polar. The constant and quadratic terms are equal here.") :
+          cl < 0.5 ? tr("Увеличь CL на один шаг и сравни отношения.", "Increase CL by one step and compare the ratios.") :
+            tr("Уменьши CL на один шаг и сравни отношения.", "Decrease CL by one step and compare the ratios."));
     };
   });
 
@@ -792,18 +1184,64 @@
       segment(42, 128, 293, 128, ink);
       label(25, 134, "0", ink, 13);
       label(21, 28, "100", ink, 13);
-      label(283, 147, "100", ink, 13);
+      label(285, 147, "100", ink, 13);
+      segment(x(50), 128, x(50), 132, ink, 1.5);
+      label(x(50), 147, "50", ink, 13);
       const q = p(), d = delta(q);
       segment(x(q), y(q + d), x(q), 128, gold, 2, "3 4");
       [1, -1].forEach((sign, i) => {
         const c = i ? teal : violet;
-        path(list(51, j => (j ? "L" : "M") + x(2 * j) + " " + y(2 * j + sign * delta(2 * j))).join(""), c, 2.5);
+        path("M42 128Q" + x(50) + " " + y(50 + sign * 10) + " 285 24", c, 2.5, "none", i ? "6 3" : "none");
         dot(x(q), y(q + sign * d), 4, c, "white");
         label(359, 54 + 43 * i, (i ? "↓ " : "↑ ") + fmt(q + sign * d) + unit, c, 15);
       });
       output("Δ = " + fmt(q + d) + " − " + fmt(q - d) + " = " + fmt(2 * d) + unit,
-        tr("По горизонтали отложено опорное давление, по вертикали показание. Здесь две учебные ветви p ± 0,002p(100 − p).",
-          "Horizontal axis shows reference pressure, vertical axis shows the reading. The model branches are p ± 0.002p(100 − p)."));
+        (q === 50 ? tr("Максимум найден. ", "Maximum found. ") :
+          q < 50 ? tr("Увеличь давление и сравни разности. ", "Increase pressure and compare the differences. ") :
+            tr("Уменьши давление и сравни разности. ", "Decrease pressure and compare the differences. ")) +
+        tr("По горизонтали отложено давление p, по вертикали показание, оба в кПа. Здесь показания на подъёме и спуске задаёт модель p ± 0,002p(100 − p).",
+          "The horizontal axis gives reference pressure p and the vertical axis the reading, both in kPa. The rising and falling branches follow the model p ± 0.002p(100 − p)."));
+    };
+  });
+
+  register("53.31", "Tank", ({ intro, range, options, path, segment, label, rect, dot, output }) => {
+    intro(tr("Удержи уровень воды", "Keep the water level steady"),
+      tr("Цель — отметка 10. Из бака каждую минуту уходит 2 л. Сравни два режима, меняя начальный уровень и время. Когда бак вернётся к цели?",
+        "The target is mark 10. Two liters drain out each minute. Vary the starting level and time, then compare both modes. When does the tank return to its target?"));
+    const start = range(tr("Начальный уровень", "Initial level"), 5, 15, 8);
+    const time = range(tr("Прошло", "Elapsed time"), 0, 6, 1, 1, units("мин", "min"));
+    const mode = options([tr("Постоянный приток", "Fixed inflow"), tr("По датчику", "Use the sensor")], 1);
+    return () => {
+      const auto = mode(), t = time();
+      const inflow = h => 2 + (auto ? Math.sign(10 - h) : 0);
+      const levels = [start()];
+      for (let j = 0; j < 6; j++) levels.push(levels[j] + inflow(levels[j]) - 2);
+      const h = levels[t], q = inflow(h);
+      const y = v => 136 - v * 7.6, x = i => 181 + 37 * i;
+      rect(27, y(h), 94, 136 - y(h), "#9dddf6", 0);
+      path("M26 11V136H122V11", ink, 3);
+      segment(24, y(10), 130, y(10), gold, 2, "6 4");
+      label(14, y(10) + 4, "10", gold, 12);
+      label(73, (y(h) + 136) / 2 + 6, h, ink, 18);
+      label(74, 152, tr("Уровень", "Level"), ink, 13);
+      [5, 10, 15].forEach(v => {
+        segment(x(0), y(v), x(6), y(v), v === 10 ? gold : line, 1.5, v === 10 ? "6 4" : "none");
+        label(169, y(v) + 4, v, v === 10 ? gold : ink, 12, "end");
+      });
+      path("M181 12V136H407", ink, 1.4);
+      label(373, 130, tr("Минуты", "Minutes"), ink, 13);
+      segment(x(t), 12, x(t), 136, teal, 1.5, "2 4");
+      path(levels.map((v, j) => (j ? "L" : "M") + x(j) + " " + y(v)).join(""), blue, 2.4);
+      levels.forEach((v, j) => {
+        dot(x(j), y(v), j === t ? 6 : 3.5, j === t ? teal : blue, "white");
+        label(x(j), 152, j, ink, 12);
+      });
+      output(tr("За следующую минуту", "Over the next minute") + "   " + h + " + " + q + " − 2 = " + (h + q - 2),
+        (h === 10 ? tr("Цель достигнута. ", "At the target. ") :
+          auto ? tr("Уровень приближается к цели. ", "The level is moving toward the target. ") :
+            tr("Уровень не меняется. Включи датчик. ", "The level stays fixed. Try the sensor. ")) +
+        tr("Одно деление — 1 л. Без датчика поступает 2 л в минуту. С датчиком каждую минуту выбираем приток. Ниже цели подаём 3 л, на цели 2 л, выше цели 1 л.",
+          "Each division holds 1 L. Fixed inflow is 2 L per minute. With the sensor we choose the inflow each minute, adding 3 L below target, 2 L at target or 1 L above it."));
     };
   });
 
@@ -826,10 +1264,12 @@
         if (!(i % 2)) label(x(i), 151, i, ink, 12);
       });
       output("eₖ₊₁ = a · eₖ    ·    e₁₀" + evaluated(samples[10], 10), (Math.abs(a) < 1 ?
-        tr("Модуль убывает к нулю.", "Magnitude decays to zero.") : Math.abs(a) === 1 ?
+        tr("Модуль стремится к нулю.", "Magnitude decays to zero.") : Math.abs(a) === 1 ?
           tr("Модуль остаётся равным единице.", "Magnitude stays at one.") :
           tr("Модуль растёт. Масштаб вертикальной оси увеличен.", "Magnitude grows. The vertical scale expands.")) +
-        tr(" Отрицательный множитель меняет знак на каждом шаге.", " A negative multiplier alternates the sign."));
+        (a < 0 ? tr(" Знак меняется на каждом шаге.", " The sign alternates with every step.") :
+          a === 0 ? tr(" Уже на первом шаге отклонение равно нулю.", " Deviation reaches zero on the first step.") :
+            tr(" Все значения положительны.", " All values are positive.")));
     };
   });
 

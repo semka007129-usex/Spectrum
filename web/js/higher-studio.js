@@ -13,10 +13,10 @@
     compare:["Сравни два случая","Compare two cases"]
   };
   u.studioLabel=key=>{
-    const raw=u.visuals?.[key];
-    if(!raw)return "";
+    const raw=u.visuals?.[key], lesson=u.additional.get(key);
+    if(!raw&&!lesson)return "";
     if(u.series?.[key])return tr("Диаграмма","Chart");
-    const mode=raw.slice(0,raw.indexOf("|"));
+    const mode=lesson?.mode||raw.slice(0,raw.indexOf("|"));
     const names={
       dial:["Модель","Model"],path:["По шагам","Walkthrough"],layers:["Слои","Layers"],
       match:["Связи","Connections"],cards:["Карточки","Flashcards"],
@@ -26,13 +26,18 @@
   };
   u.studio=l=>{
     const key=l.subject.n+"."+l.id, data=u.visuals[key];
+    const lesson=u.additional.get(key);
+    const raw=u.series[key], chart=raw&&{label:tr(raw[0],raw[1]),values:raw[2]};
+    if(lesson) {
+      const rows=lesson[SP.i18n.language].slice(14).map(s=>s.split("~"));
+      return {heading:l.title,mode:lesson.mode,rows,chart};
+    }
     if(!data)return null;
     const [mode,...parts]=data.split("|");
     const rows=parts.map(p=>{
       const [a,b,c,d]=p.split("~");
       return [tr(a,c),tr(b,d)];
     });
-    const raw=u.series[key], chart=raw&&{label:tr(raw[0],raw[1]),values:raw[2]};
     return {heading:l.title,mode,rows,chart};
   };
   const button=(text,action,cls="btn small")=>el("button",{type:"button",class:cls,text,onclick:action});

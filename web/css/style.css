@@ -348,7 +348,7 @@ input, textarea { font-family: inherit; user-select: text; }
 
 .note { position: relative; padding: 16px 20px 16px 58px; border-radius: var(--radius); background: var(--accent-soft); margin: 0 0 22px; }
 .note::before { content: "!"; position: absolute; left: 18px; top: 16px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px; line-height: 1; }
-.note .nt { display: block; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+.note .nt { display: block; font-weight: 800; font-size: 13px; letter-spacing: .035em; color: var(--accent); margin-bottom: 2px; }
 .note.fact { background: #fff4e0; } .note.fact::before { content: "i"; background: var(--warn); font-family: var(--serif); } .note.fact .nt { color: #c26a00; }
 .note.warn { background: var(--bad-soft); } .note.warn::before { background: var(--bad); } .note.warn .nt { color: var(--bad); }
 .note.ok { background: var(--ok-soft); } .note.ok::before { content: "✓"; background: var(--ok); } .note.ok .nt { color: var(--ok); }
@@ -367,7 +367,8 @@ table.t tr:hover td { background: #fbfaf6; }
 .figure img { width: 100%; border-radius: var(--radius); display: block; box-shadow: var(--shadow); cursor: zoom-in; }
 
 .widget { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px; position: relative; box-shadow: var(--shadow); font-size: 15.5px; line-height: 1.5; }
-.widget .wt { font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+/* A lesson title may contain a unit or formula. Preserve mL, kW and μm. */
+.widget .wt { font-size: 13px; font-weight: 800; letter-spacing: .035em; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
 .widget .wt::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--spectrum); }
 .widget canvas { display: block; width: 100%; }
 .widget svg.fig { display: block; width: 100%; height: auto; }

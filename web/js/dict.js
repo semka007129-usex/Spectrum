@@ -236,7 +236,13 @@ SP.dictSuggest = function (d, mode, raw) {
     return out.filter(x => !seen.has(x.i) && seen.add(x.i)).slice(0, 8);
   }
   const res = [];
-  const ex = d.exact.get(q);
+  let ex = d.exact.get(q);
+  if (d.id === "en" && ex != null) {
+    // IT and it, May and may share a search key. Prefer the spelling entered.
+    for (let i = ex; i < d.keys.length && d.keys[i] === q; i++) {
+      if (d.words[i][0] === raw.trim()) { ex = i; break; }
+    }
+  }
   if (ex != null) res.push({ i: ex });
   for (let k = SP.dictLower(d.keys, q); k < d.keys.length && d.keys[k].startsWith(q) && res.length < 8; k++) if (k !== ex) res.push({ i: k });
   return res;

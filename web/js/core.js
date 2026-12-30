@@ -4,7 +4,7 @@
 "use strict";
 
 window.SP = window.SP || {};
-SP.version = "2.0.0";
+SP.version = "2.5.0";
 // Если браузер не сообщает характеристики устройства, сохраняем обычное качество.
 SP.lowPower = navigator.hardwareConcurrency <= 2 || navigator.deviceMemory <= 2;
 document.documentElement.classList.toggle("low-power", SP.lowPower);
@@ -39,7 +39,13 @@ function el(tag, attrs, ...kids) {
     if (k === "class") e.className = v;
     else if (k === "html") e.innerHTML = v;
     else if (k === "text") e.textContent = v;
-    else if (k === "style" && typeof v === "object") Object.assign(e.style, v);
+    else if (k === "style" && typeof v === "object") {
+      // CSS custom properties such as --w and --events have no IDL setters.
+      for (const [name, value] of Object.entries(v)) {
+        if (name.startsWith("--")) e.style.setProperty(name, value);
+        else e.style[name] = value;
+      }
+    }
     else if (k.startsWith("on")) e.addEventListener(k.slice(2).toLowerCase(), v);
     else e.setAttribute(k, v === true ? "" : v);
   }
@@ -63,6 +69,16 @@ function shuffleNot(a) { if (a.length < 2) return a.slice(); let s; let n = 0; d
 function norm(s) {
   return String(s).toLowerCase().replace(/ё/g, "е").replace(/[−–]/g, "-").replace(/́/g, "").replace(/\s+/g, " ").replace(/(\d),(\d)/g, "$1.$2").replace(/[«»"".!?]+$/g, "").trim();
 }
+// Case is part of an allele symbol. This is only for comparing task material,
+// not for matching free-form text entered by a learner.
+SP.materialKey = function (value) {
+  const text = String(value).trim();
+  if (!/[AaBb]/.test(text)) return norm(text);
+  if (/^[AaBb]$/.test(text)) return text;
+  return norm(text.replace(/(?<![A-Za-z])(?:[Aa]{2}(?:[Bb]{2})?|[Bb]{2}|[AaBb](?=\s+из\s+|[»”"]))/g,
+    (symbol, at) => /[A-Za-z]/.test(text[at + symbol.length] || "")
+      ? symbol : symbol.replace(/[AB]/g, letter => "~" + letter)));
+};
 function plural(n, one, few, many) { const a = Math.abs(n) % 100, b = a % 10; if (a > 10 && a < 20) return many; if (b > 1 && b < 5) return few; if (b === 1) return one; return many; }
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function stripHtml(s) { const d = document.createElement("div"); d.innerHTML = s; return d.textContent; }
@@ -284,6 +300,7 @@ SP.finalize = function () {
     }
   }
   for (const def of SP.subjects) {
+    SP.sequence.arrange(def);
     for (const part of def.parts) for (const sec of part.sections) {
       const ls = sec.lessons.filter(l => !l.control);
       if (!sec.noControl && ls.length >= 2 && SP.makeControl) sec.lessons.push(SP.makeControl(def, sec, ls));
@@ -330,7 +347,9 @@ SP.md = function (s, localize = true) {
     // Emphasis can move in English; links, formulas, and instructional markup must stay intact.
     const markup = text => (text.match(/<\/?[A-Za-z][\w:-]*(?=[\s\/>])[^>]*>|\{(?:math|code|fr|m|r|u1|u2|dash|dd|wave):[^{}]*\}|\{\w+:|[{}|]/g) || []).join("\n");
     if (reviewed !== undefined || markup(s) === markup(translated)) {
-      s = (translated.match(/\*\*/g)?.length || 0) % 2 === 0 ? translated : translated.replace(/\*\*/g, "");
+      // A single ** between operands is Python exponentiation, not broken bold text.
+      const power = /(?:^|[\w)\]])\s*\*\*\s+[\w(—-]/.test(s);
+      s = power || (translated.match(/\*\*/g)?.length || 0) % 2 === 0 ? translated : translated.replace(/\*\*/g, "");
     }
   }
   s = s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
@@ -348,7 +367,7 @@ SP.md = function (s, localize = true) {
         case "green": return `<span class="c-green">${a}</span>`;
         case "acc": return `<span class="c-acc">${a}</span>`;
         case "math": return `<span class="math">${localize ? (SP.measurements?.numberUnits(a) ?? a) : a}</span>`;
-        case "code": return `<span class="mono">${a.replace(/\//g, "∕")}</span>`; // ∕ — чтобы не превращалось в дробь
+        case "code": return `<span class="mono">${a.replace(/\//g, "&#47;")}</span>`; // Сохраняем обычный / при копировании и не форматируем код как дробь.
         case "m": return SP.morph(a + (b ? "|" + b : ""));
         case "fr": { const [n, d] = a.split("/"); return SP.frac(n, d); }
         default: return m;
@@ -546,7 +565,7 @@ SP.stopAllSounds = function () {
   SP.audio?.leave();
   if (SP.lessonAudio) { try { SP.lessonAudio.pause(); } catch (e) { } SP.lessonAudio = null; }
   $$("audio, video").forEach(m => { try { m.pause(); } catch (e) { } });
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  SP.stopSpeech?.();
 };
 
 /* ---------- Роутер страниц ---------- */

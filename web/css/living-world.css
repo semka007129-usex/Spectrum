@@ -106,3 +106,9 @@
   .lw-card:hover { transform: none; }
   .lw-dialog { animation: none; }
 }
+
+.lw-tax-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:22px 0 10px; }
+.lw-tax-head h4 { margin:0; }
+.lw-toggle[aria-pressed="true"] { border-color:var(--accent); background:var(--accent); color:white; }
+.lw-taxonomy dt { overflow-wrap:anywhere; }
+.lw-dialog .lw-tax-help { margin:8px 0 0; font-size:13px; line-height:1.55; color:var(--ink-2); }

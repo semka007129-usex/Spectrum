@@ -69,9 +69,9 @@ SP.subject({
       lessons: [
         {
           id: "articles", title: "Артикли a, an, the", grade: "3–5",
-          lead: "Маленькие слова, которых нет в русском, но без которых не обходится ни одна английская фраза.",
+          lead: "Когда перед существительным нужны a, an или the, а когда артикль не ставят?",
           blocks: [
-            W("compare", { a: { t: "a / an — неопределённый", items: ["«какой-то, один из»", "только с ед. числом", "**a** перед согласным звуком: a cat", "**an** перед гласным звуком: an apple, an hour"] }, b: { t: "the — определённый", items: ["«тот самый, известный»", "с ед. и мн. числом", "the sun, the moon (единственные)", "the cat (о котором уже говорили)"] } }),
+            W("compare", { a: { t: "a / an — неопределённый", items: ["«какой-то, один из»", "с исчисляемым существительным в единственном числе", "**a** перед согласным звуком: a cat", "**an** перед гласным звуком: an apple, an hour"] }, b: { t: "the — определённый", items: ["«тот самый, известный»", "с ед. и мн. числом", "the sun, the moon (единственные)", "the cat (о котором уже говорили)"] } }),
             P("«I have **a** cat. **The** cat is black.» — впервые говорим о кошке: **a**. Дальше она уже известна: **the**."),
             NOTE("Важен **звук**, а не буква: **an** hour (h не читается), но **a** university (звук [j])!", "Ловушка"),
             T(["Без артикля", "Пример"], [["с именами и названиями городов", "Anna, Moscow"], ["с неисчисляемыми в общем смысле", "I like milk."], ["со множественным в общем смысле", "Cats are cute."], ["с приём пищи, видами спорта", "have breakfast, play football"]]),
@@ -88,8 +88,8 @@ SP.subject({
           id: "plural", title: "Множественное число и притяжательный падеж", grade: "3–5",
           lead: "One cat — two cats. One mouse — two… mice!",
           blocks: [
-            P("Обычно множественное число образуется добавлением **-s**: cat → cat**s**, book → book**s**. После s, sh, ch, x, o — **-es**: box → box**es**, watch → watch**es**."),
-            T(["Правило", "Пример"], [["+ s", "dog → dogs"], ["+ es (s, sh, ch, x, o)", "bus → buses, tomato → tomatoes"], ["y после согласной → ies", "baby → babies, city → cities"], ["f / fe → ves", "wolf → wolves, knife → knives"]]),
+            P("Обычно добавляют -s, как в cats и books. После s, sh, x и ch со звуком [tʃ] обычно пишут -es, как в boxes и watches. У слов на o и f есть разные варианты. Сравни tomatoes и photos, wolves и roofs."),
+            T(["Правило", "Пример"], [["+ s", "dog → dogs"], ["-es у некоторых слов", "bus → buses, tomato → tomatoes"], ["y после согласной → ies", "baby → babies, city → cities"], ["в некоторых словах f / fe → ves", "wolf → wolves, knife → knives"]]),
             CARDS([["man", "men"], ["woman", "women"], ["child", "children"], ["tooth", "teeth"], ["foot", "feet"], ["mouse", "mice"], ["sheep", "sheep"], ["fish", "fish"]], "Исключения · переверни"),
             H("Притяжательный падеж"),
             P("Чтобы сказать, **чьё** что-то, добавляем **'s**: Tom**'s** bike — велосипед Тома. Если слово уже кончается на -s во множественном числе — только апостроф: my parents**'** house."),

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="912" height="600">
+<defs>
+ <linearGradient id="a" x2="0.2" y2="1"><stop stop-color="#f8a6bb"/><stop offset="1" stop-color="#d34d66"/></linearGradient>
+ <linearGradient id="b" x2="0" y2="1"><stop stop-color="#b2de77"/><stop offset="1" stop-color="#337449"/></linearGradient>
+ <g id="petal">
+ <path fill="url(#a)" d="M385 405Q245 313 190 259C120 178 122 67 179 56S314 93 345 208L382 344Z"/>
+ <path fill="#ffc7b6" d="M382 400Q186 371 150 263C126 193 174 189 225 234S326 338 382 400"/>
+ <path fill="#378054" d="M390 398Q248 340 177 363Q266 360 311 409Q363 442 381 411"/>
+ <path d="M360 394Q281 237 260 155" fill="none" stroke="#799637" stroke-width="9"/>
+ <ellipse rx="18" ry="38" fill="#dc8610" transform="translate(259 148) rotate(-17)"/>
+ <path d="M249 112Q268 143 270 182" fill="none" stroke="#fec84c" stroke-width="6"/>
+ <g fill="#cc7400"><circle cx="233" cy="122" r="4"/><circle cx="235" cy="108" r="3"/><circle cx="225" cy="133" r="4"/></g>
+ </g>
+</defs>
+<rect width="760" height="500" fill="#fff9ef"/>
+<use href="#petal"/><use href="#petal" transform="translate(760 0) scale(-1 1)"/>
+<path stroke="#397752" stroke-width="29" d="M380 398V500"/>
+<path fill="url(#b)" stroke="#508043" stroke-width="3" d="M367 70Q371 222 332 299C279 424 481 424 428 299Q389 222 393 70Z"/>
+<path fill="#fff1cd" d="M380 226Q372 280 350 312C318 383 442 383 410 312Q388 280 380 226"/>
+<g fill="#9db645" stroke="#698a42" stroke-width="2"><ellipse rx="10" ry="14" cx="380" cy="295"/><ellipse rx="11" ry="15" cx="363" cy="333"/><ellipse rx="11" ry="15" cx="397" cy="333"/></g>
+<path fill="#448658" d="M381 54C317 25 333 101 380 84C427 101 443 25 381 54"/>
+<g fill="none" stroke="#233d4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M380 66L451 31H610M381 198H616M415 335L523 314H615M256 155H113M291 259H115M214 318L153 360H110M492 385L552 425H615"/></g>
+<g fill="#233d4b" font-family="Arial,sans-serif" font-size="29" font-weight="bold" text-anchor="middle">
+<circle cx="636" cy="31" r="23"/><circle cx="636" cy="198" r="23"/><circle cx="636" cy="314" r="23"/><circle cx="90" cy="155" r="23"/><circle cx="90" cy="259" r="23"/><circle cx="90" cy="360" r="23"/><circle cx="636" cy="425" r="23"/>
+<g fill="white"><text x="636" y="41">1</text><text x="636" y="208">2</text><text x="636" y="324">3</text><text x="90" y="165">4</text><text x="90" y="269">5</text><text x="90" y="370">6</text><text x="636" y="435">7</text></g></g></svg>

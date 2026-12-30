@@ -775,6 +775,8 @@ SP.mathPrompt = (() => {
   ];
   const decimal = value => value.replace(/(\d),(?=\d)/g, "$1.");
   return source => {
+    const reviewed = SP.i18n.revision(source);
+    if (reviewed !== undefined) return reviewed;
     if (!source || !/[А-Яа-яЁё]/.test(source)) return source;
     const values = [];
     const key = source.replace(/\d+/g, n => { values.push(n); return "#"; });
@@ -2111,6 +2113,8 @@ SP.mathLabel = (() => {
     "1 л = 1 дм³": "1 L = 1 dm³"
   };
   return value => {
+    const reviewed = SP.i18n.revision(value);
+    if (reviewed !== undefined) return reviewed;
     if (typeof value !== "string") return value;
     if (Object.hasOwn(labels, value)) return labels[value];
     if (!/[А-Яа-яЁё]/.test(value)) return value.replace(/(\d),(?=\d)/g, "$1.");

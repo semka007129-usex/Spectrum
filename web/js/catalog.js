@@ -22,7 +22,7 @@ SP.CATALOG = [
   { id: "english", title: "Английский язык", icon: "english", color: "#1c7ed6", grades: "5–11 класс", group: G5, desc: "Времена глагола, грамматика, словообразование, письмо, ОГЭ и ЕГЭ." },
   { id: "informatics", title: "Информатика", icon: "informatics", color: "#1098ad", grades: "5–11 класс", group: G5, desc: "Информация и кодирование, системы счисления, логика, алгоритмы и программирование." },
   { id: "history", title: "История", icon: "history", color: "#a0522d", grades: "5–11 класс", group: G5, desc: "От первобытности до наших дней: история мира и история России." },
-  { id: "social", title: "Обществознание", icon: "social", color: "#e8590c", grades: "6–11 класс", group: G5, desc: "Человек и общество, экономика, политика, право и социальные отношения." },
+  { id: "social", title: "Обществознание", icon: "social", color: "#e8590c", grades: "9–11 класс", group: G5, desc: "Человек и общество, экономика, политика, право и социальные отношения." },
   { id: "geography", title: "География", icon: "geography", color: "#0ca678", grades: "5–11 класс", group: G5, desc: "Земля как планета, карта, оболочки Земли, материки, Россия и мир." },
   { id: "biology", title: "Биология", icon: "biology", color: "#5c940d", grades: "5–11 класс", group: G5, desc: "Клетка, растения, животные, человек, генетика, эволюция и экология." },
   { id: "physics", title: "Физика", icon: "physics", color: "#364fc7", grades: "7–11 класс", group: G5, desc: "Движение и силы, энергия, тепло, электричество, свет, атом и космос." },
